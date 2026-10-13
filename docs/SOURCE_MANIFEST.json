@@ -1,0 +1,211 @@
+{
+  "schema": "pon_fault_prediction_documentation_snapshot_v1",
+  "as_of": "2026-10-13",
+  "timezone": "Asia/Hong_Kong",
+  "repository": "FosingC/pon-fault-prediction",
+  "upload_scope": "documentation_and_source_checksums_only",
+  "source_package": {
+    "filename": "splitter_model_validation_v1_partial_june_selection.zip",
+    "sha256": "f64f1f5105db0f23b31fa63af1abd49ac22aa8e6f0d5d715b736ddd977ab6918",
+    "bytes": 65355,
+    "contents": [
+      {
+        "path": "splitter_model_validation/LOCAL_VALIDATION.json",
+        "bytes": 2455,
+        "sha256": "6cacc7a97e587d58a247caa22f2340ae75779987f15f7b35fcbe387a435d619e"
+      },
+      {
+        "path": "splitter_model_validation/README_CN.md",
+        "bytes": 14287,
+        "sha256": "dce3c6dbd951ea8f9a15c87aae87a063e4325884c90724f785df4c49386a2ce6"
+      },
+      {
+        "path": "splitter_model_validation/benchmark.py",
+        "bytes": 41963,
+        "sha256": "3f591935d63c0fb633f1bcce851f254d2c816d81ef4dbcdefefacd7f1fe2d559"
+      },
+      {
+        "path": "splitter_model_validation/code_migrations.json",
+        "bytes": 4778,
+        "sha256": "11707c6567fe3baa2c978a82c5425dba9a13f925d02f15eac8e3c88aff53b25a"
+      },
+      {
+        "path": "splitter_model_validation/common_io.py",
+        "bytes": 33448,
+        "sha256": "9ffea489c033be43ca2eddd3341a18d1d08b4a2bc89fc43d6d09f6ee5c400c99"
+      },
+      {
+        "path": "splitter_model_validation/load_model.py",
+        "bytes": 1857,
+        "sha256": "ed7aa6b269d01a347ed4a7311002219d7cf71eab8ca234b07e03180c1dc74424"
+      },
+      {
+        "path": "splitter_model_validation/model_backends.py",
+        "bytes": 24212,
+        "sha256": "357bd6b3b93b6b09924fd70326628fd91c2ddf07e5a37a1d43737386bc22b54d"
+      },
+      {
+        "path": "splitter_model_validation/replay_reports.py",
+        "bytes": 44981,
+        "sha256": "95164c55e7dd7cf1078bb7fad2216d086fd3ab6859be2b00ec8d036babe04359"
+      },
+      {
+        "path": "splitter_model_validation/requirements.txt",
+        "bytes": 61,
+        "sha256": "e9516df863d34cb68556c23624b8a4c9c1d23fcc949cedf4a4058769b3f1bd4c"
+      },
+      {
+        "path": "splitter_model_validation/run_all.sh",
+        "bytes": 321,
+        "sha256": "74f81283dad6c954bd46b192ed40e0d7faad5bd52e020ce47a04576c5d57e8ff"
+      },
+      {
+        "path": "splitter_model_validation/run_august.sh",
+        "bytes": 1005,
+        "sha256": "22039a7e11572ee10264faf9c95d4eaf4391d7d584435dfb34701fa160594632"
+      },
+      {
+        "path": "splitter_model_validation/run_baseline.sh",
+        "bytes": 1096,
+        "sha256": "1871b2cdfcad0ec4dbde89f7745e30d1d403d45bb9943ac564524d15fe49f69d"
+      },
+      {
+        "path": "splitter_model_validation/run_benchmark.sh",
+        "bytes": 1985,
+        "sha256": "6cb1c7315f8934aa5df5bcda36d9a089631f14702161afb0d0b647c89ece8ef1"
+      },
+      {
+        "path": "splitter_model_validation/run_experiments.py",
+        "bytes": 6401,
+        "sha256": "b1cb0c7be2312cafc487faa0dfa789d0e9651c52fb3bf28e468585e29f507fd4"
+      },
+      {
+        "path": "splitter_model_validation/test_benchmark.py",
+        "bytes": 1054,
+        "sha256": "19ca09152345243f6831f119483e8c2871a851ccf62e21a8a0f59379ac8cb883"
+      },
+      {
+        "path": "splitter_model_validation/test_integration.py",
+        "bytes": 15038,
+        "sha256": "7c779865f32ff04c91210ff2e0c03a4409407749e3002f0abf641ef02e8ffba2"
+      },
+      {
+        "path": "splitter_model_validation/test_model_backends.py",
+        "bytes": 10621,
+        "sha256": "a1efb535fe9cb3b41bafed77111284f019aba2f371322f50385be071267e4cb6"
+      },
+      {
+        "path": "splitter_model_validation/test_replay_reports.py",
+        "bytes": 6488,
+        "sha256": "dd01f0c2a474f9370a7e7da6b96e00ab9a2074ce9c84ea79f93f4573f1a66d59"
+      }
+    ]
+  },
+  "source_references": [
+    {
+      "filename": "PLAN.md",
+      "sha256": "b7b1225a37cf19dc3339290875ebc40cea0845ceed1ae788b6e027a6a37f31ef"
+    },
+    {
+      "filename": "PON_Splitter_原模型流程总结_20261007.md",
+      "sha256": "335576e6d2b617da86ef288f313004e06c68c1314bf53e654781c21a23714310"
+    }
+  ],
+  "verified_local_code_directories": [
+    "aaoe/splitter_topology_multimonth",
+    "aaoe/splitter_multimonth_pipeline",
+    "aaoe/full_network_model_eval",
+    "aaoe/splitter_stage_signal_experiment",
+    "splitter_model_validation_v1_bundle/splitter_model_validation"
+  ],
+  "server_engine_dependencies_not_copied_to_this_repository": [
+    "experiment_common.py",
+    "feature_engine.py",
+    "continuous_replay.py",
+    "full_network_eval.py",
+    "train_expanded_ranking.py",
+    "original_training.py",
+    "training_protocol.py"
+  ],
+  "validation_evidence": {
+    "current_patch_status": "maintenance_patch_static_checks_passed; full_suite_not_rerun",
+    "current_patch_checks": [
+      "All Python source files parse with ast.parse",
+      "Exact code manifest matches this validation record",
+      "Registered code migration chain is contiguous from the initial release",
+      "Synthetic June sensitivity check excludes unscored mapped events from hit-rate denominators"
+    ],
+    "previous_release_validation": {
+      "status": "local_validation_passed",
+      "tests": 17,
+      "elapsed_seconds": 47.073,
+      "python": "3.9.13",
+      "dependencies": {
+        "numpy": "1.21.5",
+        "pandas": "1.4.4",
+        "scikit_learn": "1.0.2",
+        "threadpoolctl": "2.2.0"
+      }
+    },
+    "remote_execution_of_current_patch_confirmed": false
+  },
+  "protocol_roles": {
+    "rolling_selection": [
+      "march",
+      "april"
+    ],
+    "sensitivity_only": [
+      "june"
+    ],
+    "development_selection_and_guard": [
+      "july"
+    ],
+    "development_replay": [
+      "august"
+    ]
+  },
+  "june_exception": {
+    "expected_primary_anchors": 50,
+    "scored_primary_anchors": 47,
+    "missing_raw_day": "2026-06-08",
+    "missing_raw_slots": [
+      73,
+      76,
+      77
+    ],
+    "missing_primary_anchors": [
+      "2026-06-08 20:00:00",
+      "2026-06-09 07:45:00",
+      "2026-06-09 17:00:00"
+    ],
+    "missing_anchors_count_as_misses": false,
+    "selection_eligible": false
+  },
+  "documentation_files": [
+    {
+      "path": "README.md",
+      "bytes": 2751,
+      "sha256": "cbafb30900a0a28991ced14e25b98c52dede7bfb533b12856d3e4fecf5609886"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "bytes": 9287,
+      "sha256": "47f1559236f9b1567e75776bb92f5ba148103c3a00778eb1d18a968020e114c1"
+    },
+    {
+      "path": "docs/EXPERIMENT_PROTOCOL.md",
+      "bytes": 6337,
+      "sha256": "bee568a9b0a5bb3061f33cf7210e87379ad3cb56e84889dd5ba7bdaa691fb512"
+    },
+    {
+      "path": "docs/HANDOFF.md",
+      "bytes": 7145,
+      "sha256": "869561d13eae96183a4bd6326a0be576455817c8f3e38652cb798c7d55ab217c"
+    },
+    {
+      "path": "docs/RUNBOOK.md",
+      "bytes": 5369,
+      "sha256": "0e6c42d932df39cad54136c30e00fd855dafb00708e671048348c5c38dff9f54"
+    }
+  ]
+}
