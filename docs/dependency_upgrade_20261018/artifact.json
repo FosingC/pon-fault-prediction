@@ -1,0 +1,12 @@
+{
+  "file": "pon_dependency_upgrade_20261018_review.zip",
+  "bytes": 1974583,
+  "sha256": "d451c630f645031b257de2428b6867babafa166aecda5bb4210330d98ac7d6e6",
+  "zip_crc": "passed",
+  "files": 279,
+  "candidate_source_files": 132,
+  "source_manifest": "all hashes verified",
+  "forbidden_data_or_environment_files": [],
+  "symlinks": [],
+  "status": "local candidate; production replacement pending missing engine and server verification"
+}

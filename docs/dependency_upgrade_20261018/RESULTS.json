@@ -1,0 +1,1245 @@
+{
+  "date": "2026-10-18",
+  "timezone": "Asia/Shanghai",
+  "scope": "local_project_sources_and_isolated_candidate_environments",
+  "production_release_approved": false,
+  "release_blockers": [
+    "Missing original_model_jun_aug_extension/engine: four integration tests unavailable",
+    "No production model/cache/raw assets or SSH: cross-version prediction and full replay parity unverified",
+    "Linux Python3.11 wheel resolution only; actual runtime/glibc/GPU not verified"
+  ],
+  "batches": {
+    "baseline": {
+      "python": "3.9.0 (v3.9.0:9cf6752276, Oct  5 2020, 11:29:23) \n[Clang 6.0 (clang-600.0.57)]",
+      "suites": [
+        {
+          "suite": "validation",
+          "directory": "splitter_model_validation_v1_bundle/splitter_model_validation",
+          "exit_code": 1,
+          "seconds": 9.299,
+          "skipped": 4,
+          "discovered_tests": 17
+        },
+        {
+          "suite": "topology",
+          "directory": "aaoe/splitter_topology_multimonth",
+          "exit_code": 0,
+          "seconds": 0.381,
+          "skipped": 0,
+          "discovered_tests": 27
+        },
+        {
+          "suite": "pipeline",
+          "directory": "aaoe/splitter_multimonth_pipeline",
+          "exit_code": 0,
+          "seconds": 5.511,
+          "skipped": 0,
+          "discovered_tests": 24
+        },
+        {
+          "suite": "full_network",
+          "directory": "aaoe/full_network_model_eval",
+          "exit_code": 0,
+          "seconds": 2.356,
+          "skipped": 0,
+          "discovered_tests": 5
+        },
+        {
+          "suite": "stage",
+          "directory": "aaoe/splitter_stage_signal_experiment",
+          "exit_code": 0,
+          "seconds": 1.78,
+          "skipped": 1,
+          "discovered_tests": 26
+        },
+        {
+          "suite": "monitor",
+          "directory": "splitter_experiment_monitor_bundle/splitter_experiment_monitor",
+          "exit_code": 0,
+          "seconds": 5.785,
+          "skipped": 0,
+          "discovered_tests": 38
+        },
+        {
+          "suite": "replay_demo",
+          "directory": "splitter_replay_demo_bundle",
+          "exit_code": 0,
+          "seconds": 0.138,
+          "skipped": 0,
+          "discovered_tests": 6
+        },
+        {
+          "suite": "showcase",
+          "directory": "pon_splitter_showcase_v1",
+          "exit_code": 1,
+          "seconds": 0.105,
+          "skipped": 0,
+          "discovered_tests": 0
+        }
+      ],
+      "available_suites_passed": false,
+      "complete_without_skips": false,
+      "discovered_tests": 143,
+      "skipped_tests": 5
+    },
+    "batch0": {
+      "python": "3.9.0 (v3.9.0:9cf6752276, Oct  5 2020, 11:29:23) \n[Clang 6.0 (clang-600.0.57)]",
+      "suites": [
+        {
+          "suite": "validation",
+          "directory": "splitter_model_validation_v1_bundle/splitter_model_validation",
+          "exit_code": 0,
+          "seconds": 1.691,
+          "skipped": 4,
+          "discovered_tests": 17
+        },
+        {
+          "suite": "topology",
+          "directory": "aaoe/splitter_topology_multimonth",
+          "exit_code": 0,
+          "seconds": 0.312,
+          "skipped": 0,
+          "discovered_tests": 27
+        },
+        {
+          "suite": "pipeline",
+          "directory": "aaoe/splitter_multimonth_pipeline",
+          "exit_code": 0,
+          "seconds": 5.176,
+          "skipped": 0,
+          "discovered_tests": 24
+        },
+        {
+          "suite": "full_network",
+          "directory": "aaoe/full_network_model_eval",
+          "exit_code": 0,
+          "seconds": 2.305,
+          "skipped": 0,
+          "discovered_tests": 5
+        },
+        {
+          "suite": "stage",
+          "directory": "aaoe/splitter_stage_signal_experiment",
+          "exit_code": 0,
+          "seconds": 1.769,
+          "skipped": 1,
+          "discovered_tests": 26
+        },
+        {
+          "suite": "monitor",
+          "directory": "splitter_experiment_monitor_bundle/splitter_experiment_monitor",
+          "exit_code": 0,
+          "seconds": 5.617,
+          "skipped": 0,
+          "discovered_tests": 38
+        },
+        {
+          "suite": "replay_demo",
+          "directory": "splitter_replay_demo_bundle",
+          "exit_code": 0,
+          "seconds": 0.139,
+          "skipped": 0,
+          "discovered_tests": 6
+        },
+        {
+          "suite": "showcase",
+          "directory": "pon_splitter_showcase_v1",
+          "exit_code": 0,
+          "seconds": 0.63,
+          "skipped": 0,
+          "discovered_tests": 3
+        }
+      ],
+      "available_suites_passed": true,
+      "complete_without_skips": false,
+      "discovered_tests": 146,
+      "skipped_tests": 5
+    },
+    "batch1-monitor": {
+      "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]",
+      "suites": [
+        {
+          "suite": "monitor",
+          "directory": "splitter_experiment_monitor_bundle/splitter_experiment_monitor",
+          "exit_code": 0,
+          "seconds": 6.701,
+          "skipped": 0,
+          "discovered_tests": 38
+        }
+      ],
+      "available_suites_passed": true,
+      "complete_without_skips": true,
+      "discovered_tests": 38,
+      "skipped_tests": 0
+    },
+    "batch1-rest": {
+      "python": "3.9.0 (v3.9.0:9cf6752276, Oct  5 2020, 11:29:23) \n[Clang 6.0 (clang-600.0.57)]",
+      "suites": [
+        {
+          "suite": "validation",
+          "directory": "splitter_model_validation_v1_bundle/splitter_model_validation",
+          "exit_code": 0,
+          "seconds": 1.67,
+          "skipped": 4,
+          "discovered_tests": 17
+        },
+        {
+          "suite": "topology",
+          "directory": "aaoe/splitter_topology_multimonth",
+          "exit_code": 0,
+          "seconds": 0.302,
+          "skipped": 0,
+          "discovered_tests": 27
+        },
+        {
+          "suite": "pipeline",
+          "directory": "aaoe/splitter_multimonth_pipeline",
+          "exit_code": 0,
+          "seconds": 5.148,
+          "skipped": 0,
+          "discovered_tests": 24
+        },
+        {
+          "suite": "full_network",
+          "directory": "aaoe/full_network_model_eval",
+          "exit_code": 0,
+          "seconds": 2.284,
+          "skipped": 0,
+          "discovered_tests": 5
+        },
+        {
+          "suite": "stage",
+          "directory": "aaoe/splitter_stage_signal_experiment",
+          "exit_code": 0,
+          "seconds": 1.737,
+          "skipped": 1,
+          "discovered_tests": 26
+        },
+        {
+          "suite": "replay_demo",
+          "directory": "splitter_replay_demo_bundle",
+          "exit_code": 0,
+          "seconds": 0.135,
+          "skipped": 0,
+          "discovered_tests": 6
+        },
+        {
+          "suite": "showcase",
+          "directory": "pon_splitter_showcase_v1",
+          "exit_code": 0,
+          "seconds": 0.645,
+          "skipped": 0,
+          "discovered_tests": 3
+        }
+      ],
+      "available_suites_passed": true,
+      "complete_without_skips": false,
+      "discovered_tests": 108,
+      "skipped_tests": 5
+    },
+    "batch2-fixed": {
+      "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]",
+      "suites": [
+        {
+          "suite": "validation",
+          "directory": "splitter_model_validation_v1_bundle/splitter_model_validation",
+          "exit_code": 0,
+          "seconds": 1.254,
+          "skipped": 4,
+          "discovered_tests": 18
+        },
+        {
+          "suite": "topology",
+          "directory": "aaoe/splitter_topology_multimonth",
+          "exit_code": 0,
+          "seconds": 0.424,
+          "skipped": 0,
+          "discovered_tests": 27
+        },
+        {
+          "suite": "pipeline",
+          "directory": "aaoe/splitter_multimonth_pipeline",
+          "exit_code": 0,
+          "seconds": 3.18,
+          "skipped": 0,
+          "discovered_tests": 24
+        },
+        {
+          "suite": "full_network",
+          "directory": "aaoe/full_network_model_eval",
+          "exit_code": 0,
+          "seconds": 2.225,
+          "skipped": 0,
+          "discovered_tests": 5
+        },
+        {
+          "suite": "stage",
+          "directory": "aaoe/splitter_stage_signal_experiment",
+          "exit_code": 0,
+          "seconds": 1.27,
+          "skipped": 1,
+          "discovered_tests": 26
+        },
+        {
+          "suite": "monitor",
+          "directory": "splitter_experiment_monitor_bundle/splitter_experiment_monitor",
+          "exit_code": 0,
+          "seconds": 5.494,
+          "skipped": 0,
+          "discovered_tests": 38
+        },
+        {
+          "suite": "replay_demo",
+          "directory": "splitter_replay_demo_bundle",
+          "exit_code": 0,
+          "seconds": 0.14,
+          "skipped": 0,
+          "discovered_tests": 6
+        },
+        {
+          "suite": "showcase",
+          "directory": "pon_splitter_showcase_v1",
+          "exit_code": 0,
+          "seconds": 0.602,
+          "skipped": 0,
+          "discovered_tests": 3
+        }
+      ],
+      "available_suites_passed": true,
+      "complete_without_skips": false,
+      "discovered_tests": 147,
+      "skipped_tests": 5
+    },
+    "batch2-future-errors": {
+      "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]",
+      "suites": [
+        {
+          "suite": "validation",
+          "directory": "splitter_model_validation_v1_bundle/splitter_model_validation",
+          "exit_code": 0,
+          "seconds": 1.447,
+          "skipped": 4,
+          "discovered_tests": 18
+        },
+        {
+          "suite": "topology",
+          "directory": "aaoe/splitter_topology_multimonth",
+          "exit_code": 0,
+          "seconds": 0.264,
+          "skipped": 0,
+          "discovered_tests": 27
+        },
+        {
+          "suite": "pipeline",
+          "directory": "aaoe/splitter_multimonth_pipeline",
+          "exit_code": 0,
+          "seconds": 3.163,
+          "skipped": 0,
+          "discovered_tests": 24
+        },
+        {
+          "suite": "full_network",
+          "directory": "aaoe/full_network_model_eval",
+          "exit_code": 0,
+          "seconds": 2.229,
+          "skipped": 0,
+          "discovered_tests": 5
+        },
+        {
+          "suite": "stage",
+          "directory": "aaoe/splitter_stage_signal_experiment",
+          "exit_code": 0,
+          "seconds": 1.264,
+          "skipped": 1,
+          "discovered_tests": 26
+        },
+        {
+          "suite": "monitor",
+          "directory": "splitter_experiment_monitor_bundle/splitter_experiment_monitor",
+          "exit_code": 0,
+          "seconds": 5.5,
+          "skipped": 0,
+          "discovered_tests": 38
+        },
+        {
+          "suite": "replay_demo",
+          "directory": "splitter_replay_demo_bundle",
+          "exit_code": 0,
+          "seconds": 0.137,
+          "skipped": 0,
+          "discovered_tests": 6
+        },
+        {
+          "suite": "showcase",
+          "directory": "pon_splitter_showcase_v1",
+          "exit_code": 0,
+          "seconds": 0.598,
+          "skipped": 0,
+          "discovered_tests": 3
+        }
+      ],
+      "available_suites_passed": true,
+      "complete_without_skips": false,
+      "discovered_tests": 147,
+      "skipped_tests": 5
+    },
+    "batch2-initial": {
+      "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]",
+      "suites": [
+        {
+          "suite": "validation",
+          "directory": "splitter_model_validation_v1_bundle/splitter_model_validation",
+          "exit_code": 1,
+          "seconds": 33.971,
+          "skipped": 4,
+          "discovered_tests": 17
+        },
+        {
+          "suite": "topology",
+          "directory": "aaoe/splitter_topology_multimonth",
+          "exit_code": 0,
+          "seconds": 0.275,
+          "skipped": 0,
+          "discovered_tests": 27
+        },
+        {
+          "suite": "pipeline",
+          "directory": "aaoe/splitter_multimonth_pipeline",
+          "exit_code": 1,
+          "seconds": 3.0,
+          "skipped": 0,
+          "discovered_tests": 24
+        },
+        {
+          "suite": "full_network",
+          "directory": "aaoe/full_network_model_eval",
+          "exit_code": 0,
+          "seconds": 2.234,
+          "skipped": 0,
+          "discovered_tests": 5
+        },
+        {
+          "suite": "stage",
+          "directory": "aaoe/splitter_stage_signal_experiment",
+          "exit_code": 0,
+          "seconds": 1.264,
+          "skipped": 1,
+          "discovered_tests": 26
+        },
+        {
+          "suite": "monitor",
+          "directory": "splitter_experiment_monitor_bundle/splitter_experiment_monitor",
+          "exit_code": 0,
+          "seconds": 5.66,
+          "skipped": 0,
+          "discovered_tests": 38
+        },
+        {
+          "suite": "replay_demo",
+          "directory": "splitter_replay_demo_bundle",
+          "exit_code": 0,
+          "seconds": 0.137,
+          "skipped": 0,
+          "discovered_tests": 6
+        },
+        {
+          "suite": "showcase",
+          "directory": "pon_splitter_showcase_v1",
+          "exit_code": 0,
+          "seconds": 0.595,
+          "skipped": 0,
+          "discovered_tests": 3
+        }
+      ],
+      "available_suites_passed": false,
+      "complete_without_skips": false,
+      "discovered_tests": 146,
+      "skipped_tests": 5
+    },
+    "batch2-old-runtime-compat": {
+      "python": "3.9.0 (v3.9.0:9cf6752276, Oct  5 2020, 11:29:23) \n[Clang 6.0 (clang-600.0.57)]",
+      "suites": [
+        {
+          "suite": "validation",
+          "directory": "splitter_model_validation_v1_bundle/splitter_model_validation",
+          "exit_code": 0,
+          "seconds": 1.771,
+          "skipped": 4,
+          "discovered_tests": 18
+        },
+        {
+          "suite": "topology",
+          "directory": "aaoe/splitter_topology_multimonth",
+          "exit_code": 0,
+          "seconds": 0.35,
+          "skipped": 0,
+          "discovered_tests": 27
+        },
+        {
+          "suite": "pipeline",
+          "directory": "aaoe/splitter_multimonth_pipeline",
+          "exit_code": 0,
+          "seconds": 5.266,
+          "skipped": 0,
+          "discovered_tests": 24
+        },
+        {
+          "suite": "full_network",
+          "directory": "aaoe/full_network_model_eval",
+          "exit_code": 0,
+          "seconds": 2.407,
+          "skipped": 0,
+          "discovered_tests": 5
+        },
+        {
+          "suite": "stage",
+          "directory": "aaoe/splitter_stage_signal_experiment",
+          "exit_code": 0,
+          "seconds": 1.778,
+          "skipped": 1,
+          "discovered_tests": 26
+        },
+        {
+          "suite": "monitor",
+          "directory": "splitter_experiment_monitor_bundle/splitter_experiment_monitor",
+          "exit_code": 0,
+          "seconds": 5.725,
+          "skipped": 0,
+          "discovered_tests": 38
+        },
+        {
+          "suite": "replay_demo",
+          "directory": "splitter_replay_demo_bundle",
+          "exit_code": 0,
+          "seconds": 0.144,
+          "skipped": 0,
+          "discovered_tests": 6
+        },
+        {
+          "suite": "showcase",
+          "directory": "pon_splitter_showcase_v1",
+          "exit_code": 0,
+          "seconds": 0.641,
+          "skipped": 0,
+          "discovered_tests": 3
+        }
+      ],
+      "available_suites_passed": true,
+      "complete_without_skips": false,
+      "discovered_tests": 147,
+      "skipped_tests": 5
+    },
+    "batch3-final": {
+      "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]",
+      "suites": [
+        {
+          "suite": "validation",
+          "directory": "splitter_model_validation_v1_bundle/splitter_model_validation",
+          "exit_code": 0,
+          "seconds": 1.583,
+          "skipped": 4,
+          "discovered_tests": 18
+        },
+        {
+          "suite": "topology",
+          "directory": "aaoe/splitter_topology_multimonth",
+          "exit_code": 0,
+          "seconds": 0.275,
+          "skipped": 0,
+          "discovered_tests": 27
+        },
+        {
+          "suite": "pipeline",
+          "directory": "aaoe/splitter_multimonth_pipeline",
+          "exit_code": 0,
+          "seconds": 3.403,
+          "skipped": 0,
+          "discovered_tests": 24
+        },
+        {
+          "suite": "full_network",
+          "directory": "aaoe/full_network_model_eval",
+          "exit_code": 0,
+          "seconds": 2.305,
+          "skipped": 0,
+          "discovered_tests": 5
+        },
+        {
+          "suite": "stage",
+          "directory": "aaoe/splitter_stage_signal_experiment",
+          "exit_code": 0,
+          "seconds": 7.27,
+          "skipped": 0,
+          "discovered_tests": 26
+        },
+        {
+          "suite": "monitor",
+          "directory": "splitter_experiment_monitor_bundle/splitter_experiment_monitor",
+          "exit_code": 0,
+          "seconds": 5.597,
+          "skipped": 0,
+          "discovered_tests": 38
+        },
+        {
+          "suite": "replay_demo",
+          "directory": "splitter_replay_demo_bundle",
+          "exit_code": 0,
+          "seconds": 0.25,
+          "skipped": 0,
+          "discovered_tests": 6
+        },
+        {
+          "suite": "showcase",
+          "directory": "pon_splitter_showcase_v1",
+          "exit_code": 0,
+          "seconds": 0.608,
+          "skipped": 0,
+          "discovered_tests": 3
+        }
+      ],
+      "available_suites_passed": true,
+      "complete_without_skips": false,
+      "discovered_tests": 147,
+      "skipped_tests": 4
+    },
+    "historical-baseline": {
+      "python": "3.9.0 (v3.9.0:9cf6752276, Oct  5 2020, 11:29:23) \n[Clang 6.0 (clang-600.0.57)]",
+      "suites": [
+        {
+          "suite": "coverage_v1",
+          "directory": "aaoe/pon_om_coverage_v1",
+          "exit_code": 0,
+          "seconds": 1.709,
+          "skipped": 0,
+          "discovered_tests": 28
+        },
+        {
+          "suite": "group_v2",
+          "directory": "aaoe/pon_om_group_v2",
+          "exit_code": 0,
+          "seconds": 3.695,
+          "skipped": 0,
+          "discovered_tests": 54
+        },
+        {
+          "suite": "group_parallel",
+          "directory": "aaoe/pon_om_group_v2_parallel",
+          "exit_code": 0,
+          "seconds": 5.771,
+          "skipped": 0,
+          "discovered_tests": 57
+        },
+        {
+          "suite": "group_resume",
+          "directory": "aaoe/pon_om_group_v2_resume",
+          "exit_code": 0,
+          "seconds": 9.646,
+          "skipped": 0,
+          "discovered_tests": 61
+        },
+        {
+          "suite": "full_validation_v1",
+          "directory": "aaoe/pon_om_full_validation_v1",
+          "exit_code": 0,
+          "seconds": 2.055,
+          "skipped": 0,
+          "discovered_tests": 37
+        },
+        {
+          "suite": "cache_pilot",
+          "directory": "aaoe/pon_om_cache_pilot",
+          "exit_code": 0,
+          "seconds": 1.286,
+          "skipped": 0,
+          "discovered_tests": 3
+        },
+        {
+          "suite": "cache_pilot_fixed",
+          "directory": "aaoe/pon_om_cache_pilot_fixed",
+          "exit_code": 0,
+          "seconds": 1.212,
+          "skipped": 0,
+          "discovered_tests": 5
+        },
+        {
+          "suite": "cache_experiment",
+          "directory": "aaoe/pon_om_cache_experiment",
+          "exit_code": 0,
+          "seconds": 5.194,
+          "skipped": 0,
+          "discovered_tests": 4
+        },
+        {
+          "suite": "cache_peer",
+          "directory": "aaoe/pon_om_cache_experiment_peer",
+          "exit_code": 0,
+          "seconds": 9.007,
+          "skipped": 0,
+          "discovered_tests": 6
+        },
+        {
+          "suite": "january_rolling",
+          "directory": "aaoe/pon_om_january_rolling",
+          "exit_code": 0,
+          "seconds": 8.788,
+          "skipped": 1,
+          "discovered_tests": 14
+        },
+        {
+          "suite": "january_mapper",
+          "directory": "aaoe/january_onu_splitter_mapper",
+          "exit_code": 0,
+          "seconds": 0.139,
+          "skipped": 0,
+          "discovered_tests": 10
+        },
+        {
+          "suite": "january_labels",
+          "directory": "aaoe/january_splitter_labels",
+          "exit_code": 0,
+          "seconds": 0.37,
+          "skipped": 0,
+          "discovered_tests": 5
+        }
+      ],
+      "available_suites_passed": true,
+      "complete_without_skips": false,
+      "discovered_tests": 284,
+      "skipped_tests": 1
+    },
+    "historical-modern": {
+      "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]",
+      "suites": [
+        {
+          "suite": "coverage_v1",
+          "directory": "aaoe/pon_om_coverage_v1",
+          "exit_code": 0,
+          "seconds": 1.334,
+          "skipped": 0,
+          "discovered_tests": 28
+        },
+        {
+          "suite": "group_v2",
+          "directory": "aaoe/pon_om_group_v2",
+          "exit_code": 0,
+          "seconds": 2.536,
+          "skipped": 0,
+          "discovered_tests": 54
+        },
+        {
+          "suite": "group_parallel",
+          "directory": "aaoe/pon_om_group_v2_parallel",
+          "exit_code": 0,
+          "seconds": 4.162,
+          "skipped": 0,
+          "discovered_tests": 57
+        },
+        {
+          "suite": "group_resume",
+          "directory": "aaoe/pon_om_group_v2_resume",
+          "exit_code": 0,
+          "seconds": 6.75,
+          "skipped": 0,
+          "discovered_tests": 61
+        },
+        {
+          "suite": "full_validation_v1",
+          "directory": "aaoe/pon_om_full_validation_v1",
+          "exit_code": 0,
+          "seconds": 1.523,
+          "skipped": 0,
+          "discovered_tests": 37
+        },
+        {
+          "suite": "cache_pilot",
+          "directory": "aaoe/pon_om_cache_pilot",
+          "exit_code": 0,
+          "seconds": 0.658,
+          "skipped": 0,
+          "discovered_tests": 3
+        },
+        {
+          "suite": "cache_pilot_fixed",
+          "directory": "aaoe/pon_om_cache_pilot_fixed",
+          "exit_code": 0,
+          "seconds": 0.682,
+          "skipped": 0,
+          "discovered_tests": 5
+        },
+        {
+          "suite": "cache_experiment",
+          "directory": "aaoe/pon_om_cache_experiment",
+          "exit_code": 0,
+          "seconds": 4.454,
+          "skipped": 0,
+          "discovered_tests": 4
+        },
+        {
+          "suite": "cache_peer",
+          "directory": "aaoe/pon_om_cache_experiment_peer",
+          "exit_code": 0,
+          "seconds": 6.542,
+          "skipped": 0,
+          "discovered_tests": 6
+        },
+        {
+          "suite": "january_rolling",
+          "directory": "aaoe/pon_om_january_rolling",
+          "exit_code": 0,
+          "seconds": 61.0,
+          "skipped": 0,
+          "discovered_tests": 14
+        },
+        {
+          "suite": "january_mapper",
+          "directory": "aaoe/january_onu_splitter_mapper",
+          "exit_code": 0,
+          "seconds": 0.084,
+          "skipped": 0,
+          "discovered_tests": 10
+        },
+        {
+          "suite": "january_labels",
+          "directory": "aaoe/january_splitter_labels",
+          "exit_code": 0,
+          "seconds": 0.22,
+          "skipped": 0,
+          "discovered_tests": 5
+        }
+      ],
+      "available_suites_passed": true,
+      "complete_without_skips": true,
+      "discovered_tests": 284,
+      "skipped_tests": 0
+    }
+  },
+  "security": {
+    "local_before": {
+      "packages": 7,
+      "unique_findings": 2,
+      "findings": [
+        {
+          "package": "scikit-learn",
+          "version": "1.1.3",
+          "id": "PYSEC-2024-110",
+          "fix_versions": [
+            "1.5.0"
+          ],
+          "aliases": [
+            "CVE-2024-5206",
+            "GHSA-jw8x-6495-233v"
+          ],
+          "description": "A sensitive data leakage vulnerability was identified in scikit-learn's TfidfVectorizer, specifically in versions up to and including 1.4.1.post1, which was fixed in version 1.5.0. The vulnerability arises from the unexpected storage of all tokens present in the training data within the `stop_words_` attribute, rather than only storing the subset of tokens required for the TF-IDF technique to function. This behavior leads to the potential leakage of sensitive information, as the `stop_words_` attribute could contain tokens that were meant to be discarded and not stored, such as passwords or keys. The impact of this vulnerability varies based on the nature of the data being processed by the vectorizer."
+        },
+        {
+          "package": "scipy",
+          "version": "1.9.3",
+          "id": "PYSEC-2023-102",
+          "fix_versions": [
+            "1.10.0"
+          ],
+          "aliases": [
+            "CVE-2023-25399"
+          ],
+          "description": "A refcounting issue which leads to potential memory leak was discovered in scipy commit 8627df31ab in Py_FindObjects() function."
+        }
+      ],
+      "skipped": [],
+      "evidence": "evidence/audit-local-before.json"
+    },
+    "declared_minima_not_installed": {
+      "packages": 10,
+      "unique_findings": 28,
+      "findings": [
+        {
+          "package": "numpy",
+          "version": "1.20.0",
+          "id": "PYSEC-2021-854",
+          "fix_versions": [
+            "1.21"
+          ],
+          "aliases": [
+            "GHSA-6p56-wp2h-9hxr",
+            "CVE-2021-33430"
+          ],
+          "description": "A Buffer Overflow vulnerability exists in NumPy 1.9.x in the PyArray_NewFromDescr_int function of ctors.c when specifying arrays of large dimensions (over 32) from Python code, which could let a malicious user cause a Denial of Service.  NOTE: The vendor does not agree this is a vulnerability; In (very limited) circumstances a user may be able provoke the buffer overflow, the user is most likely already privileged to at least provoke denial of service by exhausting memory. Triggering this further requires the use of uncommon API (complicated structured dtypes), which is very unlikely to be available to an unprivileged user."
+        },
+        {
+          "package": "numpy",
+          "version": "1.20.0",
+          "id": "PYSEC-2021-855",
+          "fix_versions": [
+            "1.22"
+          ],
+          "aliases": [
+            "GHSA-fpfv-jqm9-f5jm",
+            "CVE-2021-34141"
+          ],
+          "description": "Incomplete string comparison in the numpy.core component in NumPy1.9.x, which allows attackers to fail the APIs via constructing specific string objects."
+        },
+        {
+          "package": "scikit-learn",
+          "version": "1.0.0",
+          "id": "PYSEC-2020-108",
+          "fix_versions": [
+            "1.0.1"
+          ],
+          "aliases": [
+            "GHSA-jxfp-4rvq-9h9m",
+            "CVE-2020-28975"
+          ],
+          "description": "svm_predict_values in svm.cpp in Libsvm v324, as used in scikit-learn 0.23.2 and other products, allows attackers to cause a denial of service (segmentation fault) via a crafted model SVM (introduced via pickle, json, or any other model permanence standard) with a large value in the _n_support array. NOTE: the scikit-learn vendor's position is that the behavior can only occur if the library's API is violated by an application that changes a private attribute."
+        },
+        {
+          "package": "scikit-learn",
+          "version": "1.0.0",
+          "id": "PYSEC-2024-110",
+          "fix_versions": [
+            "1.5.0"
+          ],
+          "aliases": [
+            "CVE-2024-5206",
+            "GHSA-jw8x-6495-233v"
+          ],
+          "description": "A sensitive data leakage vulnerability was identified in scikit-learn's TfidfVectorizer, specifically in versions up to and including 1.4.1.post1, which was fixed in version 1.5.0. The vulnerability arises from the unexpected storage of all tokens present in the training data within the `stop_words_` attribute, rather than only storing the subset of tokens required for the TF-IDF technique to function. This behavior leads to the potential leakage of sensitive information, as the `stop_words_` attribute could contain tokens that were meant to be discarded and not stored, such as passwords or keys. The impact of this vulnerability varies based on the nature of the data being processed by the vectorizer."
+        },
+        {
+          "package": "scipy",
+          "version": "1.9.0",
+          "id": "PYSEC-2023-102",
+          "fix_versions": [
+            "1.10.0"
+          ],
+          "aliases": [
+            "CVE-2023-25399"
+          ],
+          "description": "A refcounting issue which leads to potential memory leak was discovered in scipy commit 8627df31ab in Py_FindObjects() function."
+        },
+        {
+          "package": "torch",
+          "version": "2.0.0",
+          "id": "PYSEC-2024-251",
+          "fix_versions": [
+            "2.2.0"
+          ],
+          "aliases": [
+            "GHSA-pg7h-5qx3-wjr3",
+            "BIT-pytorch-2024-31583",
+            "CVE-2024-31583"
+          ],
+          "description": "Pytorch before version v2.2.0 was discovered to contain a use-after-free vulnerability in torch/csrc/jit/mobile/interpreter.cpp."
+        },
+        {
+          "package": "torch",
+          "version": "2.0.0",
+          "id": "PYSEC-2025-191",
+          "fix_versions": [
+            "2.7.1rc1"
+          ],
+          "aliases": [
+            "BIT-pytorch-2025-2953",
+            "GHSA-3749-ghw9-m3mg",
+            "CVE-2025-2953"
+          ],
+          "description": "A vulnerability, which was classified as problematic, has been found in PyTorch 2.6.0+cu124. Affected by this issue is the function torch.mkldnn_max_pool2d. The manipulation leads to denial of service. An attack has to be approached locally. The exploit has been disclosed to the public and may be used."
+        },
+        {
+          "package": "torch",
+          "version": "2.0.0",
+          "id": "PYSEC-2026-1970",
+          "fix_versions": [
+            "2.8.0"
+          ],
+          "aliases": [
+            "CVE-2025-3730",
+            "GHSA-887c-mr87-cxwp",
+            "BIT-pytorch-2025-3730"
+          ],
+          "description": "A vulnerability, which was classified as problematic, was found in PyTorch 2.6.0. Affected is the function torch.nn.functional.ctc_loss of the file aten/src/ATen/native/LossCTC.cpp. The manipulation leads to denial of service. An attack has to be approached locally. The exploit has been disclosed to the public and may be used. The name of the patch is 46fc5d8e360127361211cb237d5f9eef0223e567. It is recommended to apply a patch to fix this issue."
+        },
+        {
+          "package": "torch",
+          "version": "2.0.0",
+          "id": "PYSEC-2025-41",
+          "fix_versions": [
+            "2.6.0"
+          ],
+          "aliases": [
+            "CVE-2025-32434",
+            "GHSA-53q9-r3pm-6pq6",
+            "BIT-pytorch-2025-32434"
+          ],
+          "description": "# Description I found a Remote Command Execution (RCE) vulnerability in PyTorch. When loading model using torch.load with weights_only=True, it can still achieve RCE.    # Background knowledge https://github.com/pytorch/pytorch/security   As you can see, the PyTorch official documentation considers using `torch.load()` with `weights_only=True` to be safe. ![image](https://github.com/user-attachments/assets/fdaa8520-d66a-473a-ab1f-163d793de298) Since everyone knows that weights_only=False is unsafe, so they will use the  weights_only=True to mitigate the seucirty issue. But now, I just proved that even if you use weights_only=True, it can still achieve RCE.  # Credit This vulnerability was found by Ji'an Zhou."
+        },
+        {
+          "package": "torch",
+          "version": "2.0.0",
+          "id": "PYSEC-2024-250",
+          "fix_versions": [
+            "2.2.0"
+          ],
+          "aliases": [
+            "CVE-2024-31584"
+          ],
+          "description": "Pytorch before v2.2.0 has an Out-of-bounds Read vulnerability via the component torch/csrc/jit/mobile/flatbuffer_loader.cpp."
+        },
+        {
+          "package": "torch",
+          "version": "2.0.0",
+          "id": "PYSEC-2024-252",
+          "fix_versions": [
+            "2.2.0"
+          ],
+          "aliases": [
+            "PYSEC-2024-328",
+            "GHSA-5pcm-hx3q-hm94",
+            "CVE-2024-31580",
+            "BIT-pytorch-2024-31580"
+          ],
+          "description": "PyTorch before v2.2.0 was discovered to contain a heap buffer overflow vulnerability in the component /runtime/vararg_functions.cpp. This vulnerability allows attackers to cause a Denial of Service (DoS) via a crafted input."
+        },
+        {
+          "package": "torch",
+          "version": "2.0.0",
+          "id": "PYSEC-2024-259",
+          "fix_versions": [
+            "2.5.0"
+          ],
+          "aliases": [
+            "CVE-2024-48063"
+          ],
+          "description": "In PyTorch <=2.4.1, the RemoteModule has Deserialization RCE. NOTE: this is disputed by multiple parties because this is intended behavior in PyTorch distributed computing."
+        },
+        {
+          "package": "torch",
+          "version": "2.0.0",
+          "id": "PYSEC-2025-205",
+          "fix_versions": [
+            "2.7.1"
+          ],
+          "aliases": [
+            "BIT-pytorch-2025-55553",
+            "CVE-2025-55553"
+          ],
+          "description": "A syntax error in the component proxy_tensor.py of pytorch v2.7.0 allows attackers to cause a Denial of Service (DoS)."
+        },
+        {
+          "package": "torch",
+          "version": "2.0.0",
+          "id": "PYSEC-2025-206",
+          "fix_versions": [
+            "2.9.0"
+          ],
+          "aliases": [
+            "CVE-2025-55554",
+            "BIT-pytorch-2025-55554"
+          ],
+          "description": "pytorch v2.8.0 was discovered to contain an integer overflow in the component torch.nan_to_num-.long()."
+        },
+        {
+          "package": "torch",
+          "version": "2.0.0",
+          "id": "PYSEC-2025-207",
+          "fix_versions": [
+            "2.7.1"
+          ],
+          "aliases": [
+            "CVE-2025-55557",
+            "BIT-pytorch-2025-55557"
+          ],
+          "description": "A Name Error occurs in pytorch v2.7.0 when a PyTorch model consists of torch.cummin and is compiled by Inductor, leading to a Denial of Service (DoS)."
+        },
+        {
+          "package": "torch",
+          "version": "2.0.0",
+          "id": "PYSEC-2025-204",
+          "fix_versions": [
+            "2.9.0"
+          ],
+          "aliases": [
+            "BIT-pytorch-2025-55552",
+            "CVE-2025-55552"
+          ],
+          "description": "pytorch v2.8.0 was discovered to display unexpected behavior when the components torch.rot90 and torch.randn_like are used together."
+        },
+        {
+          "package": "torch",
+          "version": "2.0.0",
+          "id": "PYSEC-2026-139",
+          "fix_versions": [],
+          "aliases": [
+            "BIT-pytorch-2026-4538",
+            "CVE-2026-4538"
+          ],
+          "description": "A vulnerability was identified in PyTorch 2.10.0. The affected element is an unknown function of the component pt2 Loading Handler. The manipulation leads to deserialization. The attack can only be performed from a local environment. The exploit is publicly available and might be used. The project was informed of the problem early through a pull request but has not reacted yet."
+        },
+        {
+          "package": "torch",
+          "version": "2.0.0",
+          "id": "PYSEC-2025-209",
+          "fix_versions": [
+            "2.7.1"
+          ],
+          "aliases": [
+            "CVE-2025-55560",
+            "BIT-pytorch-2025-55560"
+          ],
+          "description": "An issue in pytorch v2.7.0 can lead to a Denial of Service (DoS) when a PyTorch model consists of torch.Tensor.to_sparse() and torch.Tensor.to_dense() and is compiled by Inductor."
+        },
+        {
+          "package": "torch",
+          "version": "2.0.0",
+          "id": "PYSEC-2025-208",
+          "fix_versions": [
+            "2.7.1"
+          ],
+          "aliases": [
+            "CVE-2025-55558",
+            "BIT-pytorch-2025-55558"
+          ],
+          "description": "A buffer overflow occurs in pytorch v2.7.0 when a PyTorch model consists of torch.nn.Conv2d, torch.nn.functional.hardshrink, and torch.Tensor.view-torch.mv() and is compiled by Inductor, leading to a Denial of Service (DoS)."
+        },
+        {
+          "package": "torch",
+          "version": "2.0.0",
+          "id": "PYSEC-2025-198",
+          "fix_versions": [
+            "2.7.0"
+          ],
+          "aliases": [
+            "BIT-pytorch-2025-46148",
+            "CVE-2025-46148"
+          ],
+          "description": "In PyTorch through 2.6.0, when eager is used, nn.PairwiseDistance(p=2) produces incorrect results."
+        },
+        {
+          "package": "torch",
+          "version": "2.0.0",
+          "id": "PYSEC-2025-203",
+          "fix_versions": [
+            "2.9.0"
+          ],
+          "aliases": [
+            "BIT-pytorch-2025-55551",
+            "CVE-2025-55551"
+          ],
+          "description": "An issue in the component torch.linalg.lu of pytorch v2.8.0 allows attackers to cause a Denial of Service (DoS) when performing a slice operation."
+        },
+        {
+          "package": "torch",
+          "version": "2.0.0",
+          "id": "PYSEC-2025-189",
+          "fix_versions": [],
+          "aliases": [
+            "CVE-2025-2148",
+            "GHSA-c678-jfcj-6jmf",
+            "BIT-pytorch-2025-2148"
+          ],
+          "description": "A vulnerability was found in PyTorch 2.6.0+cu124. It has been declared as critical. Affected by this vulnerability is the function torch.ops.profiler._call_end_callbacks_on_jit_fut of the component Tuple Handler. The manipulation of the argument None leads to memory corruption. The attack can be launched remotely. The complexity of an attack is rather high. The exploitation appears to be difficult."
+        },
+        {
+          "package": "torch",
+          "version": "2.0.0",
+          "id": "PYSEC-2025-190",
+          "fix_versions": [],
+          "aliases": [
+            "CVE-2025-2149",
+            "GHSA-x3gm-94wq-g975",
+            "BIT-pytorch-2025-2149"
+          ],
+          "description": "A vulnerability was found in PyTorch 2.6.0+cu124. It has been rated as problematic. Affected by this issue is the function nnq_Sigmoid of the component Quantized Sigmoid Module. The manipulation of the argument scale/zero_point leads to improper initialization. The attack needs to be approached locally. The complexity of an attack is rather high. The exploitation is known to be difficult. The exploit has been disclosed to the public and may be used."
+        },
+        {
+          "package": "torch",
+          "version": "2.0.0",
+          "id": "PYSEC-2025-192",
+          "fix_versions": [],
+          "aliases": [
+            "GHSA-f4hp-rmr7-r7v8",
+            "BIT-pytorch-2025-2998",
+            "CVE-2025-2998"
+          ],
+          "description": "A vulnerability was found in PyTorch 2.6.0. It has been declared as critical. Affected by this vulnerability is the function torch.nn.utils.rnn.pad_packed_sequence. The manipulation leads to memory corruption. Local access is required to approach this attack. The exploit has been disclosed to the public and may be used."
+        },
+        {
+          "package": "torch",
+          "version": "2.0.0",
+          "id": "PYSEC-2025-193",
+          "fix_versions": [
+            "2.9.1"
+          ],
+          "aliases": [
+            "BIT-pytorch-2025-2999",
+            "CVE-2025-2999",
+            "GHSA-vgrw-7cvw-pwgx"
+          ],
+          "description": "A vulnerability was found in PyTorch 2.6.0. It has been rated as critical. Affected by this issue is the function torch.nn.utils.rnn.unpack_sequence. The manipulation leads to memory corruption. Attacking locally is a requirement. The exploit has been disclosed to the public and may be used.  A patch is available through commit [4945180](https://github.com/pytorch/pytorch/commit/494518046816d29099b7d056a74ffa5c244fdcdd)."
+        },
+        {
+          "package": "torch",
+          "version": "2.0.0",
+          "id": "PYSEC-2025-194",
+          "fix_versions": [
+            "2.13.0"
+          ],
+          "aliases": [
+            "CVE-2025-3000",
+            "GHSA-rrmf-rvhw-rf47",
+            "BIT-pytorch-2025-3000"
+          ],
+          "description": "A vulnerability classified as critical has been found in PyTorch 2.6.0. This affects the function torch.jit.script. The manipulation leads to memory corruption. It is possible to launch the attack on the local host. The exploit has been disclosed to the public and may be used."
+        },
+        {
+          "package": "torch",
+          "version": "2.0.0",
+          "id": "PYSEC-2025-195",
+          "fix_versions": [
+            "2.10.0"
+          ],
+          "aliases": [
+            "BIT-pytorch-2025-3001",
+            "GHSA-qfhq-4f3w-5fph",
+            "CVE-2025-3001"
+          ],
+          "description": "A vulnerability classified as critical was found in PyTorch 2.6.0. This vulnerability affects the function torch.lstm_cell. The manipulation leads to memory corruption. The attack needs to be approached locally. The exploit has been disclosed to the public and may be used.  A patch is available through commit [999d94b](https://github.com/pytorch/pytorch/commit/999d94b5ede5f4ec111ba7dd144129e2c2725b03)."
+        },
+        {
+          "package": "torch",
+          "version": "2.0.0",
+          "id": "PYSEC-2026-2286",
+          "fix_versions": [
+            "2.10.0"
+          ],
+          "aliases": [
+            "GHSA-63cw-57p8-fm3p",
+            "CVE-2026-24747"
+          ],
+          "description": "PyTorch is a Python package that provides tensor computation. Prior to version 2.10.0, a vulnerability in PyTorch's `weights_only` unpickler allows an attacker to craft a malicious checkpoint file (`.pth`) that, when loaded with `torch.load(..., weights_only=True)`, can corrupt memory and potentially lead to arbitrary code execution. Version 2.10.0 fixes the issue."
+        }
+      ],
+      "skipped": [],
+      "evidence": "evidence/audit-admitted-minima.json"
+    },
+    "monitor_after": {
+      "packages": 15,
+      "unique_findings": 0,
+      "findings": [],
+      "skipped": [],
+      "evidence": "evidence/audit-monitor-after.json"
+    },
+    "core_after": {
+      "packages": 24,
+      "unique_findings": 0,
+      "findings": [],
+      "skipped": [],
+      "evidence": "evidence/audit-core-after.json"
+    },
+    "deep_after": {
+      "packages": 32,
+      "unique_findings": 0,
+      "findings": [],
+      "skipped": [],
+      "evidence": "evidence/audit-final-after.json"
+    }
+  }
+}

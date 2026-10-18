@@ -2,6 +2,8 @@
 
 本记录按 GitHub 私有仓库 `FosingC/pon-fault-prediction` 的项目阶段审计逐步核验。审核基准为 `main` 提交 `a641efa482cd1b6e79f1c99fbf2d8f11081514d4`。本轮只验证本地交付包和可在本机复现的代码检查；不代表服务器模型训练或全月回放已完成。
 
+2026-10-18补记：校正本记录的临时重跑计数；后续工作副本修复和完整依赖回归见[依赖升级记录](DEPENDENCY_UPGRADE_20261018.md)。本记录其余内容仍描述10月14日时点。
+
 ## 1. 交付包完整性 — 通过
 
 检查文件：`splitter_model_validation_v1_partial_june_selection.zip`
@@ -27,7 +29,7 @@
 
 原因已确认是测试夹具与用户批准的六月规则不一致：当前代码定义滚动折为 March / April，复杂模型门槛输入为 March、April、July 三行；该测试仍传入四行 March、April、June、July。`June` 已是敏感性分析，不能参加模型门槛。现行门槛实现要求三行，与实验协议一致。
 
-为检查其余逻辑，我只在 `/private/tmp` 解压的临时副本中把该测试夹具改成 March、April、July 三行并重跑。结果为 **17 项通过，4 项跳过**。原 ZIP、Downloads 中的交付源码和 GitHub 文件均未被修改。测试夹具的修正还没有纳入正式交付包；应用于后续包时应只改测试输入，不改模型选择逻辑。
+为检查其余逻辑，我只在 `/private/tmp` 解压的临时副本中把该测试夹具改成 March、April、July 三行并重跑。结果为 **共17项，13项通过、4项跳过**。原 ZIP、Downloads 中的交付源码和 GitHub 文件均未被修改。测试夹具的修正还没有纳入正式交付包；应用于后续包时应只改测试输入，不改模型选择逻辑。
 
 跳过原因：本机没有 `original_model_jun_aug_extension/engine`，因此 4 项需要旧引擎及模拟输入的集成测试没有运行。
 
