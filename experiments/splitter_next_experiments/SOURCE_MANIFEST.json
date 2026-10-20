@@ -1,0 +1,86 @@
+{
+  "LOCAL_TEST_LOG.txt": {
+    "bytes": 5932,
+    "sha256": "7334722c5437d90abbd676c9ae4e36dae84c39633af7db6b1981c67b2886dcc7"
+  },
+  "LOCAL_VALIDATION.json": {
+    "bytes": 7010,
+    "sha256": "eb4ef121e2e4446c9fa64fd80eb7fd4f1cbe28ca3e053e3e86f458fdd60a61d9"
+  },
+  "NEXT_EXPERIMENTS_20261020.md": {
+    "bytes": 10869,
+    "sha256": "0c00755d5297ac97cc185538cce73e39d2d6d76cb82a9a903bc458563efa0c43"
+  },
+  "README_CN.md": {
+    "bytes": 9365,
+    "sha256": "8ab3f795be981efd422675d9ac619d0dd341c965d10d8909e01d23d727daca78"
+  },
+  "VALIDATION_20261020.md": {
+    "bytes": 3585,
+    "sha256": "9a2c1599314b69fbfacaa6970b25166dc5afda4e81da5d6c8479399a6008f094"
+  },
+  "alert_policy.py": {
+    "bytes": 65719,
+    "sha256": "060ea542eabea34b043d083366709ef02e5f66c21fdae6e9d19b02f39490d634"
+  },
+  "backup_models.py": {
+    "bytes": 16412,
+    "sha256": "2745925565409b681909fc52a22f4373cf33b2e8f7e200911ce70a28838f8aca"
+  },
+  "cohort_audit.py": {
+    "bytes": 26346,
+    "sha256": "b4457950af28c5b3784fbf911adc0d4a8c80032ccae5670882db95086c2cea11"
+  },
+  "legacy_runtime.py": {
+    "bytes": 1099,
+    "sha256": "ec4ae124abb4d37b9c591cafbd7c6196faf07d06768ccf9212356b1b4ce738a4"
+  },
+  "load_next_model.py": {
+    "bytes": 2214,
+    "sha256": "c97568b676a664fd81d9e0461a0b79d7e0711492faa92bf993478cebbd8fbda0"
+  },
+  "model_scoring.py": {
+    "bytes": 18061,
+    "sha256": "a4fcc313e34980587801d80866797bbf9202958ac5c47c4b0e6fe289458f1bb4"
+  },
+  "run_next_audit.sh": {
+    "bytes": 776,
+    "sha256": "425cb149c345ed357e04c8d87ed065921351ce72960f4e0dcb1c01504e9e7861"
+  },
+  "run_next_experiments.py": {
+    "bytes": 6044,
+    "sha256": "6c20e8be36d96816d1071c7490919411047204853339d060fb70606d9086209e"
+  },
+  "run_next_m1.sh": {
+    "bytes": 1907,
+    "sha256": "9cfc94f81c20ec63232d4bd6fa0313d8308bf0d795ee82c68225b0e00971beea"
+  },
+  "support.py": {
+    "bytes": 5772,
+    "sha256": "4e23c9bc1f80fcd21d350576431d36a45244e4bd868a4459220f3fec8ff87336"
+  },
+  "test_alert_policy.py": {
+    "bytes": 19138,
+    "sha256": "7d2ed64af1dcad1b553253b4f0a7880240f63fcc2f228873c2a710b246ef882a"
+  },
+  "test_backup_models.py": {
+    "bytes": 12234,
+    "sha256": "8b96b11599be7f7b61d77c2604161dd87686464226cdf5dcc5fbaff337245fce"
+  },
+  "test_cohort_audit.py": {
+    "bytes": 15799,
+    "sha256": "c3527df07527f79b757b41188fedacbf823a11f17238a6c986e37ac56a92c1a0"
+  },
+  "test_feature_columns.json": {
+    "bytes": 8994,
+    "sha256": "5411ecfd60989d8b43698fd0f8bbe8f70cf4095faefececbd7833cbfeae11395"
+  },
+  "test_model_pipeline.py": {
+    "bytes": 12804,
+    "sha256": "07688fa8968f417b14c0a642d81d67471322ae165a756144d0ff3e0c0eba3486"
+  },
+  "test_support.py": {
+    "bytes": 2280,
+    "sha256": "61b065a0caeea5a2f2cda8ee13acc5912ae56d77bfbe65f526e03e9af875a7fc"
+  }
+}

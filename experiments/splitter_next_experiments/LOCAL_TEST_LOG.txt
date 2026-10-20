@@ -1,0 +1,51 @@
+test_contract_with_single_stage_diagnostic_model_is_complete (test_alert_policy.EpisodePolicyTests.test_contract_with_single_stage_diagnostic_model_is_complete) ... ok
+test_decimal_score_precision_does_not_create_false_tie (test_alert_policy.EpisodePolicyTests.test_decimal_score_precision_does_not_create_false_tie) ... ok
+test_missing_slot_breaks_two_point_confirmation (test_alert_policy.EpisodePolicyTests.test_missing_slot_breaks_two_point_confirmation) ... ok
+test_paired_changes_preserve_keys_and_compare_policies_within_model (test_alert_policy.EpisodePolicyTests.test_paired_changes_preserve_keys_and_compare_policies_within_model) ... ok
+test_score_version_or_weights_cannot_be_mixed (test_alert_policy.EpisodePolicyTests.test_score_version_or_weights_cannot_be_mixed) ... ok
+test_second_point_objects_exit_reentry_and_cross_midnight (test_alert_policy.EpisodePolicyTests.test_second_point_objects_exit_reentry_and_cross_midnight) ... ok
+test_string_false_is_false_and_partial_replay_stays_suppressed (test_alert_policy.EpisodePolicyTests.test_string_false_is_false_and_partial_replay_stays_suppressed) ... [policy summary] complete=False anchors=6/2976 source_events=1
+[policy summary] complete=False anchors=6/2976 source_events=1
+ok
+test_exported_package_loads_in_clean_process_after_training_directory_removed (test_backup_models.NumericalTests.test_exported_package_loads_in_clean_process_after_training_directory_removed) ... [export-model] /private/var/folders/8t/3_640bb51v98c57s6884whb80000gn/T/tmpw96l7lam/export.zip
+ok
+test_fit_resume_preserves_model_bytes_and_rejects_changed_contract (test_backup_models.NumericalTests.test_fit_resume_preserves_model_bytes_and_rejects_changed_contract) ... [fit M1] seed rows=80 stop=fixed_epoch_full_training_completed
+ok
+test_shared_feature_pass_has_same_scores_and_ranks_for_different_blocks (test_backup_models.NumericalTests.test_shared_feature_pass_has_same_scores_and_ranks_for_different_blocks) ... ok
+test_standalone_load_without_parent_inputs_and_chunk_inference (test_backup_models.NumericalTests.test_standalone_load_without_parent_inputs_and_chunk_inference) ... ok
+test_checkpoint_stamps_corruption_and_reuse (test_backup_models.ProtocolTests.test_checkpoint_stamps_corruption_and_reuse) ... ok
+test_frozen_choice_and_corrupt_member_rejection (test_backup_models.ProtocolTests.test_frozen_choice_and_corrupt_member_rejection) ... ok
+test_gate_and_configuration_cannot_be_bypassed (test_backup_models.ProtocolTests.test_gate_and_configuration_cannot_be_bypassed) ... ok
+test_shrunk_or_renamed_full_network_universe_is_not_accepted (test_backup_models.ProtocolTests.test_shrunk_or_renamed_full_network_universe_is_not_accepted) ... ok
+test_strict_pre_om_leads_and_complete_calendar (test_backup_models.ProtocolTests.test_strict_pre_om_leads_and_complete_calendar) ... ok
+test_85_source_events_keep_first_day_boundary_outside_84_formal_events (test_cohort_audit.CohortAuditTests.test_85_source_events_keep_first_day_boundary_outside_84_formal_events) ... ok
+test_complete_no_observation_is_separate_from_unscored_target (test_cohort_audit.CohortAuditTests.test_complete_no_observation_is_separate_from_unscored_target) ... ok
+test_duplicate_layer_timestamp_and_invalid_counts_are_rejected (test_cohort_audit.CohortAuditTests.test_duplicate_layer_timestamp_and_invalid_counts_are_rejected) ... ok
+test_global_validation_flag_is_separate_from_event_anchor_and_observation (test_cohort_audit.CohortAuditTests.test_global_validation_flag_is_separate_from_event_anchor_and_observation) ... ok
+test_missing_identity_or_unparseable_source_date_cannot_disappear (test_cohort_audit.CohortAuditTests.test_missing_identity_or_unparseable_source_date_cannot_disappear) ... ok
+test_real_review_zip_matches_august_audit_totals (test_cohort_audit.CohortAuditTests.test_real_review_zip_matches_august_audit_totals) ... ok
+test_same_input_reruns_and_changed_input_is_refused (test_cohort_audit.CohortAuditTests.test_same_input_reruns_and_changed_input_is_refused) ... ok
+test_string_false_is_not_truthy (test_cohort_audit.CohortAuditTests.test_string_false_is_not_truthy) ... ok
+test_two_layer_aggregation_does_not_call_zero_target_layer_unresolved (test_cohort_audit.CohortAuditTests.test_two_layer_aggregation_does_not_call_zero_target_layer_unresolved) ... ok
+test_unknown_observation_stays_unknown_across_events_and_layers (test_cohort_audit.CohortAuditTests.test_unknown_observation_stays_unknown_across_events_and_layers) ... ok
+test_fit_checkpoint_ensemble_publication_and_two_anchor_resume (test_model_pipeline.ModelPipelineIntegrationTests.test_fit_checkpoint_ensemble_publication_and_two_anchor_resume) ... [fit M1] s3_mlp_seed_20261010 rows=80 stop=fixed_epoch_full_training_completed
+[fit M1] s3_mlp_seed_20261011 rows=80 stop=fixed_epoch_full_training_completed
+[fit M1] s3_mlp_seed_20261012 rows=80 stop=fixed_epoch_full_training_completed
+[fit M1] s3_counter_lr_preaug rows=80 stop=optimizer_convergence
+[M1 score] mode=events selected=1 expected=2 pending=1 workers=1
+[M1 score] 1/1 2026-08-02 12:00:00 seconds=0.1
+[M1 summary] events complete=False scored=1/2
+[M1 score] mode=events selected=2 expected=2 pending=1 workers=1
+[M1 score] 1/1 2026-08-03 12:00:00 seconds=0.1
+[M1 summary] events complete=True scored=2/2
+[M1 score] mode=events selected=2 expected=2 pending=0 workers=1
+[M1 summary] events complete=True scored=2/2
+ok
+test_changed_inputs_and_output_inside_source_are_rejected (test_support.SourceTests.test_changed_inputs_and_output_inside_source_are_rejected) ... ok
+test_directory_and_zip_remote_pointer_and_gzip_have_identical_inputs (test_support.SourceTests.test_directory_and_zip_remote_pointer_and_gzip_have_identical_inputs) ... ok
+test_unknown_boolean_not_silently_true (test_support.SourceTests.test_unknown_boolean_not_silently_true) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 23.584s
+
+OK

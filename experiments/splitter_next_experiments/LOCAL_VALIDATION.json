@@ -1,0 +1,178 @@
+{
+  "schema": "splitter_next_delivery_validation_v1",
+  "date": "2026-10-20",
+  "unit_tests": {
+    "tests": 30,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": true,
+    "seconds": 23.62027000001399,
+    "runtime": {
+      "python": "3.12.14",
+      "numpy": "2.4.6",
+      "pandas": "3.0.6",
+      "sklearn": "1.9.1",
+      "platform": "macOS-14.2.1-arm64-arm-64bit"
+    }
+  },
+  "source_code_sha256": {
+    "alert_policy.py": "060ea542eabea34b043d083366709ef02e5f66c21fdae6e9d19b02f39490d634",
+    "backup_models.py": "2745925565409b681909fc52a22f4373cf33b2e8f7e200911ce70a28838f8aca",
+    "cohort_audit.py": "b4457950af28c5b3784fbf911adc0d4a8c80032ccae5670882db95086c2cea11",
+    "legacy_runtime.py": "ec4ae124abb4d37b9c591cafbd7c6196faf07d06768ccf9212356b1b4ce738a4",
+    "load_next_model.py": "c97568b676a664fd81d9e0461a0b79d7e0711492faa92bf993478cebbd8fbda0",
+    "model_scoring.py": "a4fcc313e34980587801d80866797bbf9202958ac5c47c4b0e6fe289458f1bb4",
+    "run_next_experiments.py": "6c20e8be36d96816d1071c7490919411047204853339d060fb70606d9086209e",
+    "support.py": "4e23c9bc1f80fcd21d350576431d36a45244e4bd868a4459220f3fec8ff87336"
+  },
+  "original_review_sha256": "c7e8eb1095ee22f62689e4f09aa5730de2d07a2b1f211076d02e141618eb5882",
+  "data_audit": {
+    "denominators": {
+      "full": 85,
+      "formal": 84
+    },
+    "mapped_counts": {
+      "full_mapped_events": 65,
+      "formal_mapped_events": 64,
+      "full_mapped_target_objects": 81,
+      "formal_mapped_target_objects": 79
+    },
+    "classification_counts": {
+      "full": {
+        "hit": 36,
+        "unresolved": 20,
+        "missing_anchor": 0,
+        "no_observation": 7,
+        "observed_missed": 21,
+        "unknown_observation": 0,
+        "boundary_or_not_evaluated": 1
+      },
+      "formal": {
+        "hit": 36,
+        "unresolved": 20,
+        "missing_anchor": 0,
+        "no_observation": 7,
+        "observed_missed": 21,
+        "unknown_observation": 0
+      }
+    }
+  },
+  "policy_audit": {
+    "replay_complete": true,
+    "formal_source_event_count": 84,
+    "observed_scoring_anchors": 2976,
+    "ranking_rows_streamed": 2380800,
+    "partial_reasons": []
+  },
+  "policy_top50_summary": [
+    {
+      "model_name": "selected_preaug",
+      "stage": "either",
+      "K": 50,
+      "policy": "single",
+      "formal84_source_events": 84,
+      "raw_nearest_any_hit_events": 36,
+      "raw_nearest_any_hit_rate_formal84": 0.4285714285714285,
+      "raw_nearest_all_mapped_hit_events": 34,
+      "raw_nearest_all_mapped_denominator_mapped_stage_events": 64,
+      "raw_nearest_all_mapped_rate_mapped_stage_events": 0.53125,
+      "mapped_events_available_for_policy": 64,
+      "actual_confirmation_any_hit_events": 38,
+      "actual_confirmation_rate_formal84": 0.4523809523809524,
+      "actual_confirmation_all_mapped_hit_events": 36,
+      "actual_confirmation_all_mapped_rate_mapped_events": 0.5625,
+      "confirmed_active_in_window_events": 42,
+      "actual_confirmation_any_at_least_60m_events": 13,
+      "actual_confirmation_any_at_least_120m_events": 9,
+      "mean_earliest_actual_confirmation_lead_minutes": 67.19561403508771,
+      "episodes": 97242,
+      "confirmed_episodes": 97242,
+      "replay_complete": true,
+      "policy_coverage_suppressed": false
+    },
+    {
+      "model_name": "selected_preaug",
+      "stage": "either",
+      "K": 50,
+      "policy": "two_consecutive",
+      "formal84_source_events": 84,
+      "raw_nearest_any_hit_events": 36,
+      "raw_nearest_any_hit_rate_formal84": 0.4285714285714285,
+      "raw_nearest_all_mapped_hit_events": 34,
+      "raw_nearest_all_mapped_denominator_mapped_stage_events": 64,
+      "raw_nearest_all_mapped_rate_mapped_stage_events": 0.53125,
+      "mapped_events_available_for_policy": 64,
+      "actual_confirmation_any_hit_events": 16,
+      "actual_confirmation_rate_formal84": 0.1904761904761904,
+      "actual_confirmation_all_mapped_hit_events": 16,
+      "actual_confirmation_all_mapped_rate_mapped_events": 0.25,
+      "confirmed_active_in_window_events": 20,
+      "actual_confirmation_any_at_least_60m_events": 11,
+      "actual_confirmation_any_at_least_120m_events": 10,
+      "mean_earliest_actual_confirmation_lead_minutes": 139.36979166666666,
+      "episodes": 97242,
+      "confirmed_episodes": 47307,
+      "replay_complete": true,
+      "policy_coverage_suppressed": false
+    },
+    {
+      "model_name": "same_samples_c_0p001",
+      "stage": "either",
+      "K": 50,
+      "policy": "single",
+      "formal84_source_events": 84,
+      "raw_nearest_any_hit_events": 35,
+      "raw_nearest_any_hit_rate_formal84": 0.4166666666666667,
+      "raw_nearest_all_mapped_hit_events": 33,
+      "raw_nearest_all_mapped_denominator_mapped_stage_events": 64,
+      "raw_nearest_all_mapped_rate_mapped_stage_events": 0.515625,
+      "mapped_events_available_for_policy": 64,
+      "actual_confirmation_any_hit_events": 41,
+      "actual_confirmation_rate_formal84": 0.4880952380952381,
+      "actual_confirmation_all_mapped_hit_events": 39,
+      "actual_confirmation_all_mapped_rate_mapped_events": 0.609375,
+      "confirmed_active_in_window_events": 44,
+      "actual_confirmation_any_at_least_60m_events": 15,
+      "actual_confirmation_any_at_least_120m_events": 11,
+      "mean_earliest_actual_confirmation_lead_minutes": 73.4739837398374,
+      "episodes": 105794,
+      "confirmed_episodes": 105794,
+      "replay_complete": true,
+      "policy_coverage_suppressed": false
+    },
+    {
+      "model_name": "same_samples_c_0p001",
+      "stage": "either",
+      "K": 50,
+      "policy": "two_consecutive",
+      "formal84_source_events": 84,
+      "raw_nearest_any_hit_events": 35,
+      "raw_nearest_any_hit_rate_formal84": 0.4166666666666667,
+      "raw_nearest_all_mapped_hit_events": 33,
+      "raw_nearest_all_mapped_denominator_mapped_stage_events": 64,
+      "raw_nearest_all_mapped_rate_mapped_stage_events": 0.515625,
+      "mapped_events_available_for_policy": 64,
+      "actual_confirmation_any_hit_events": 18,
+      "actual_confirmation_rate_formal84": 0.2142857142857142,
+      "actual_confirmation_all_mapped_hit_events": 18,
+      "actual_confirmation_all_mapped_rate_mapped_events": 0.28125,
+      "confirmed_active_in_window_events": 21,
+      "actual_confirmation_any_at_least_60m_events": 11,
+      "actual_confirmation_any_at_least_120m_events": 9,
+      "mean_earliest_actual_confirmation_lead_minutes": 131.94444444444446,
+      "episodes": 105794,
+      "confirmed_episodes": 47687,
+      "replay_complete": true,
+      "policy_coverage_suppressed": false
+    }
+  ],
+  "single_policy_daily_active_objects_mean": 2058.3548387096776,
+  "server_validation_pending": [
+    "Production pickle refit in unchanged original environment",
+    "Two real-anchor frozen-control parity",
+    "Full OM-anchor and optional month MLP performance",
+    "Legacy raw-window future-data invariance and missing-slot numeric tests",
+    "Live data arrival and POC false-alarm validation"
+  ]
+}
