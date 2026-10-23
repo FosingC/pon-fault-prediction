@@ -8,10 +8,11 @@
 
 | 文档 | 内容 |
 |---|---|
+| [后续实验执行计划（2026-10-23，拟执行）](docs/NEXT_EXPERIMENTS_20261023.md) | E0留存/性能、D2修复/信号、M2融合/HistGB、A2同预算策略，后续按证据进入标签/时序/指标分支 |
 | [D1/A1/M1 回传与覆盖检查（2026-10-23）](docs/M1_REVIEW_20261023.md) | 三阶段结果完整保留、MLP 29/32/37、整月两次超时及权重留存边界 |
 | [下一轮实验代码与执行说明](experiments/splitter_next_experiments/README_CN.md) | D1/A1/M1独立实验、断点复用、事件筛查与月回放入口 |
 | [代码交付验收记录（2026-10-20）](experiments/splitter_next_experiments/VALIDATION_20261020.md) | 30项测试通过、真实August D1/A1完整复核；生产MLP重训待服务器验证 |
-| [下一轮实验设计（2026-10-20，拟执行）](docs/NEXT_EXPERIMENTS_20261020.md) | 数据可评价性、S3 MLP跨月对照、连续确认策略及后续推进门槛 |
+| [上一轮实验设计（2026-10-20）](docs/NEXT_EXPERIMENTS_20261020.md) | 数据可评价性、S3 MLP跨月对照、连续确认策略及后续推进门槛 |
 | [August 开发回放审核与验收（2026-10-20）](docs/AUGUST_REVIEW_20261020.md) | 完整2,976时刻、85/84口径、36/85覆盖与生产验收边界 |
 | [Benchmark 与 July 全月审核（2026-10-18）](docs/BENCHMARK_REVIEW_20261018.md) | 2,976时刻完整性、26/75覆盖、提前量、工作量及S3 MLP取舍 |
 | [依赖升级计划（2026-10-18）](docs/DEPENDENCY_UPGRADE_PLAN_20261018.md) | 低风险到高风险分批顺序、兼容边界与验收要求 |
