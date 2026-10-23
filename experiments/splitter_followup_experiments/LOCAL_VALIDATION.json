@@ -1,0 +1,222 @@
+{
+  "schema": "splitter_followup_local_validation_v1",
+  "date": "2026-10-23",
+  "timezone": "Asia/Hong_Kong",
+  "status": "implemented and locally verified; real server fits/full-network scoring/profile pending",
+  "runtime": {
+    "python": "3.12.14",
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "sklearn": "1.9.1"
+  },
+  "new_tests": {
+    "passed": 42,
+    "failed": 0,
+    "skipped": 0,
+    "log_sha256": "898b418d5378a90c0b0c31fec95c9503ee85b0e5061a4d59706660847f43baef"
+  },
+  "legacy_regression": {
+    "passed": 30,
+    "failed": 0,
+    "skipped": 0,
+    "log_sha256": "f4d41da549faf3eb22d3756cf0cf64b24a153873120a623c4a4591abc26b880e",
+    "old_source_unchanged": true
+  },
+  "python_3_11_syntax": {
+    "files": 16,
+    "passed": true,
+    "not_linux_runtime_evidence": true
+  },
+  "source_code_sha256": {
+    "budget_a2.py": "ec583f6cadf06fe16641a494a75c9e1fd07ebfc9c956cb03c77b7cacba8bfdad",
+    "followup_common.py": "4e23c9bc1f80fcd21d350576431d36a45244e4bd868a4459220f3fec8ff87336",
+    "inference_m2.py": "0a23743e492a7c82fc66b50fbd14782c8749342b47d90f8b2453883530481e85",
+    "models_m2.py": "32bc0edd38f634d081866fb8a6205dbfc1e45dc61bb69098d0c459e7a07d3826",
+    "profile_e0.py": "508769116d33572bcb927e05c4ae0137196ba5e155f7d7c838e01df30c604c4c",
+    "rank_fusion.py": "e0e0e1d605def279b55bb39ee6fd3663209593d338d69dcc2c62ff3e3296b21d",
+    "run_followup.py": "07d84e17b1585c7ab7ee5ec8b77cb260322ec06c759aa72ff879b822c540f134",
+    "runtime_bridge.py": "3784e1b835d9b49786302eb639890379e82ca248906c9746f22c14ae4e23434c",
+    "scoring_m2.py": "eb4e42d4f8dfeb7cf1093cc0a982a357446e667852339d98b0333cb962aa0369",
+    "signal_d2.py": "baeed745fa21339a7d79b9608b0cff5c00a66946f04df4884b91841fd6e34bbf"
+  },
+  "source_review": {
+    "name": "run_splitter_next_m1_v1_review.zip",
+    "bytes": 57016223,
+    "sha256": "f55363fc1436e425347a97676865b62eaf0653067f0f37236ace6b6151d7566f"
+  },
+  "d2": {
+    "real_final_cli": true,
+    "audit_sha256": "0dc405aa77ea167f0eb1ee65a8040845318eee25ef2b3aef844505278ff99cd5",
+    "source_events": 85,
+    "formal_events": 84,
+    "partial": false,
+    "class_counts": {
+      "selected_preaug": {
+        "hit": 36,
+        "observed_missed": 21,
+        "unresolved": 20,
+        "no_observation": 7
+      },
+      "same_samples_c_0p001": {
+        "hit": 35,
+        "observed_missed": 22,
+        "unresolved": 20,
+        "no_observation": 7
+      },
+      "s3_counter_lr_preaug": {
+        "hit": 35,
+        "observed_missed": 22,
+        "unresolved": 20,
+        "no_observation": 7
+      },
+      "s3_mlp_preaug": {
+        "hit": 37,
+        "unresolved": 20,
+        "observed_missed": 20,
+        "no_observation": 7
+      },
+      "s3_mlp_seed_20261010": {
+        "not_applicable_stage": 27,
+        "hit": 21,
+        "unresolved": 20,
+        "observed_missed": 13,
+        "no_observation": 3
+      },
+      "s3_mlp_seed_20261011": {
+        "not_applicable_stage": 27,
+        "hit": 21,
+        "unresolved": 20,
+        "observed_missed": 13,
+        "no_observation": 3
+      },
+      "s3_mlp_seed_20261012": {
+        "not_applicable_stage": 27,
+        "unresolved": 20,
+        "hit": 20,
+        "observed_missed": 14,
+        "no_observation": 3
+      }
+    }
+  },
+  "a2": {
+    "real_final_cli": true,
+    "audit": {
+      "schema": "splitter_causal_budget_a2_audit_v1",
+      "month": "202608",
+      "token": "refit",
+      "replay_signature": "835382e0d619a18942a82bbe1089c6624baa16e4a56d12514f72048b70226a18",
+      "model_hashes": {
+        "model_sets.pkl": "279e6d0fd3599c9a620bf15a4d217bd41a8f1ce524b90e6a0403c254d7e46881"
+      },
+      "formal_source_event_count": 84,
+      "calendar_source_event_count": 85,
+      "source_event_ids_present_formal84": 84,
+      "source_event_ids_present_calendar85": 85,
+      "replay_complete": true,
+      "actual_policy_coverage_suppressed": false,
+      "partial_reasons": [],
+      "expected_scoring_anchors": 2976,
+      "observed_scoring_anchors": 2976,
+      "window_audit_rows": 2976,
+      "window_audit_ready_committed_rows": 2976,
+      "ranking_rows_streamed": 3273600,
+      "expected_model_stage_anchor_slots": 32736,
+      "complete_ranking_group_slots": 32736,
+      "ranking_groups_missing_or_incomplete": 0,
+      "requested_models": [
+        "selected_preaug",
+        "s3_mlp_preaug"
+      ],
+      "evaluated_model_stages": [
+        [
+          "selected_preaug",
+          "S2"
+        ],
+        [
+          "selected_preaug",
+          "S3"
+        ],
+        [
+          "s3_mlp_preaug",
+          "S2"
+        ],
+        [
+          "s3_mlp_preaug",
+          "S3"
+        ]
+      ],
+      "budget_semantics": "B is an independent per-layer daily limit; S2+S3 total 2B when both layers exist",
+      "cooldown_semantics": "same object within an independent model/stage/K policy cell, measured from last actual send and retained across dates",
+      "suppression_semantics": "budget/cooldown suppressed confirmation is logged, not queued, and cannot be reissued later in the same episode",
+      "event_policy_window": "detected_time - 6 hours <= actual send time < detected_time and actual send time <= strict-primary time",
+      "active_window_definition": "separate from new actual sends: a sent target's same episode is active at one or more scored anchors in the 6-hour event window and at/before strict-primary",
+      "raw_vs_dispatch_metrics": "raw_nearest_* is copied from frozen source metrics; actual_sent_* is computed from causal emitted alerts; active is separate",
+      "top50_limit": "Ranks after 50 are unknown and never inferred",
+      "input_sha256_uncompressed_members": {
+        "refit_202608_latest.json": "2941bebeb339bf346d2e212a8f8531685ed406b8b2703df471d72aca6938e7c2",
+        "scores/month/35407e7e4250b2a239fd/calendar_event_metrics.csv": "c2dc1f5ddc9ba427d1be4131478553691b4f7abcff7b726fcd2fb3a758147409",
+        "scores/month/35407e7e4250b2a239fd/event_metrics.csv": "00e8f7b201b023ad46039c82ad13540fcb1c82d6915f8f07a0d5c386540a60aa",
+        "scores/month/35407e7e4250b2a239fd/score_audit.json": "3f1821294e797c4989975ea9f720dffc864967466903049edd97d492124edcc9",
+        "scores/month/35407e7e4250b2a239fd/score_contract.json": "f31f4a655c3a067de84f75e698ffb7df59ea07e81e86e9117705749d4324bdd3",
+        "scores/month/35407e7e4250b2a239fd/target_trajectories.csv.gz": "41fc9594ba84fc17a4087a6c3cdc78b27ba45c723fbe8376048d2a39ec3b5591",
+        "scores/month/35407e7e4250b2a239fd/top50.csv.gz": "e3d2829165b056e6c22bb42635449dcf9acb6da30849e9c3708516ac52d305dd",
+        "scores/month/35407e7e4250b2a239fd/window_audit.csv": "0c4120cfed4030faff3a6cbd4981be5f6e52c1986ce67fe35df899f4a09969a1"
+      },
+      "input_contract_sha256": "7ef8089fb19695a37445bedaf5388adb6c6db1c451478c69b16e54256d640bee"
+    },
+    "worker_final_csv_reproduced_exactly": true,
+    "actual_grid": {
+      "models": [
+        "selected_preaug",
+        "s3_mlp_preaug"
+      ],
+      "K": [
+        50
+      ],
+      "daily_budgets_per_layer": [
+        "unlimited",
+        20
+      ],
+      "cooldowns": [
+        0,
+        60,
+        120
+      ]
+    },
+    "old_policy_parity": {
+      "formal_event_model_stage_policy_keys": 1008,
+      "daily_stage_cells": 248,
+      "all_equal": true,
+      "calendar85_not_available_in_old_policy": true,
+      "old_policy_audit_sha256": "e83cb77580e240e3e7babea92ad20e69cecaf8e0df0363e183cf5e48fead2a50"
+    },
+    "outputs_sha256": {
+      "budget_audit.json": "88979e9b5d9a20c75fb6836a2288c7db448c4f2c1b3614fc326b751c4eab0a2a",
+      "alert_decisions.csv.gz": "29f3ec8b2871187bbe5754ba570745d63bb4bed9a671bb0eb7521c130bcc6821",
+      "event_metrics.csv": "578afb4a8b42ccc2e7770607bec0d45bed6869d91c930005c2df865ff537d445",
+      "input_contract.json": "e92b00aa19cedf0d6e29899497416ad8f8fa6068d338ab245728d993dd7c3e82",
+      "sent_alerts.csv.gz": "cbce88d9e2725cdaa0e2c1c663602a896b6efac34cf391632011c39b8510b36c",
+      "budget_summary.csv": "21bdaa6d23e1bbed3cb89b1a3e1bb09e8c5bb61da65ead9e69600b1a3175fb69",
+      "paired_event_changes.csv": "77dda3595ce5276e959bb6f386a0d2c3a0c9838ada8819f9e6f50d49005b00d7",
+      "daily_workload.csv": "532b5b08bce2e63b8a417265855eff548b0fd1a146ed6c9722d5a3bdb9c49d10"
+    },
+    "result_interpretation": "A2 replays existing M1 scores; no new model improvement or false-positive reduction is inferred"
+  },
+  "meaningful_checks": [
+    "causality and missing-slot rejection",
+    "full-universe exact rank fusion and endpoints",
+    "same rows and effective weights",
+    "actual legacy backend fixed-200-round synthetic fit",
+    "two-anchor control parity and tamper rejection",
+    "selection excludes August",
+    "independent package loading in clean process",
+    "resume consistency and code/data/weight corruption refusal",
+    "stage-only scope is not a topology failure"
+  ],
+  "pending": [
+    "E0 real-server profiling and end-to-end deployment latency",
+    "D2 real-server features and verified identity repairs",
+    "M2 real frozen-weight scoring, preaug HGB fit and month replay",
+    "new independent month, human false-alarm review and POC"
+  ]
+}

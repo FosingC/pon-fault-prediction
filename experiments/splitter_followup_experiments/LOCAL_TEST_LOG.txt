@@ -1,0 +1,104 @@
+test_budget_resets_at_midnight_without_backfilling_same_episode (test_budget_a2.BudgetA2Tests.test_budget_resets_at_midnight_without_backfilling_same_episode) ... ok
+test_cooldown_persists_across_days_from_actual_send (test_budget_a2.BudgetA2Tests.test_cooldown_persists_across_days_from_actual_send) ... ok
+test_either_summary_adds_layer_workload (test_budget_a2.BudgetA2Tests.test_either_summary_adds_layer_workload) ... ok
+test_false_string_is_not_truthy (test_budget_a2.BudgetA2Tests.test_false_string_is_not_truthy) ... ok
+test_followup_score_schema_is_bound_and_unknown_schema_rejected (test_budget_a2.BudgetA2Tests.test_followup_score_schema_is_bound_and_unknown_schema_rejected) ... ok
+test_future_scores_cannot_change_past_alerts (test_budget_a2.BudgetA2Tests.test_future_scores_cannot_change_past_alerts) ... ok
+test_incomplete_source_package_is_rejected (test_budget_a2.BudgetA2Tests.test_incomplete_source_package_is_rejected) ... ok
+test_missing_slot_breaks_two_point_episode (test_budget_a2.BudgetA2Tests.test_missing_slot_breaks_two_point_episode) ... ok
+test_same_time_priority_uses_rank_before_object_id (test_budget_a2.BudgetA2Tests.test_same_time_priority_uses_rank_before_object_id) ... ok
+test_two_consecutive_policy_confirms_at_second_point_only (test_budget_a2.BudgetA2Tests.test_two_consecutive_policy_confirms_at_second_point_only) ... ok
+test_unlimited_budget_accepts_none_and_zero_is_rejected (test_budget_a2.BudgetA2Tests.test_unlimited_budget_accepts_none_and_zero_is_rejected) ... ok
+test_workers_and_budgets_validate_supported_values (test_cli.CliParserTests.test_workers_and_budgets_validate_supported_values) ... usage: python -m unittest run [-h] [--source-run SOURCE_RUN] [--m1-run M1_RUN]
+                              [--legacy-dir LEGACY_DIR] [--next-dir NEXT_DIR]
+                              [--stage {audit,screen,leads,month}]
+                              [--output-root OUTPUT_ROOT]
+                              [--workers {1,2,3,4}] [--repeats REPEATS]
+                              [--batch-size BATCH_SIZE] [--models MODELS]
+                              [--budgets BUDGETS]
+python -m unittest run: error: argument --workers: invalid choice: '0' (choose from 1, 2, 3, 4)
+usage: python -m unittest score-models [-h] --output OUTPUT --phase
+                                       {march,april,july,preaug}
+                                       [--mode {events,leads,month}]
+                                       [--workers {1,2,3,4}]
+                                       [--limit-anchors LIMIT_ANCHORS]
+                                       [--selected]
+python -m unittest score-models: error: argument --workers: invalid choice: '0' (choose from 1, 2, 3, 4)
+usage: python -m unittest policy-budget [-h] [--source-run SOURCE_RUN]
+                                        --output OUTPUT [--month MONTH]
+                                        [--models MODELS] [--budgets BUDGETS]
+                                        [--cooldowns COOLDOWNS]
+                                        [--top-k TOP_K]
+python -m unittest policy-budget: error: argument --budgets: Use positive per-stage daily budgets or 'unlimited'
+ok
+test_manifest_roundtrips_and_existing_zip_is_never_overwritten (test_cli.CollectTests.test_manifest_roundtrips_and_existing_zip_is_never_overwritten) ... [collect] /private/var/folders/8t/3_640bb51v98c57s6884whb80000gn/T/followup-cli-collect-pfdi97kg/review.zip
+ok
+test_failed_gate_blocks_new_month_replay_for_leads_and_month_stages (test_cli.PipelineOrderTests.test_failed_gate_blocks_new_month_replay_for_leads_and_month_stages) ... [M2 stop] No candidate passed the declared gate. Existing controls and research results are retained; no new month replay.
+[collect] /private/var/folders/8t/3_640bb51v98c57s6884whb80000gn/T/followup-cli-leads-9gfvwlfx/out_leads_review_20261023T073754Z_4f3380b6.zip
+[M2 stop] No candidate passed the declared gate. Existing controls and research results are retained; no new month replay.
+[collect] /private/var/folders/8t/3_640bb51v98c57s6884whb80000gn/T/followup-cli-month-9kmm7v9a/out_month_review_20261023T073754Z_e35e8f57.zip
+ok
+test_passing_gate_runs_each_month_then_matching_budget_analysis (test_cli.PipelineOrderTests.test_passing_gate_runs_each_month_then_matching_budget_analysis) ... [collect] /private/var/folders/8t/3_640bb51v98c57s6884whb80000gn/T/tmpbyw42g_9/out_month_review_20261023T073754Z_7832f76b.zip
+ok
+test_screen_runs_two_anchor_controls_then_full_and_selects_before_preaug (test_cli.PipelineOrderTests.test_screen_runs_two_anchor_controls_then_full_and_selects_before_preaug) ... [collect] /private/var/folders/8t/3_640bb51v98c57s6884whb80000gn/T/followup-cli-screen-_719dlxu/out_screen_review_20261023T073754Z_be350a8d.zip
+ok
+test_events_mode_runs_anchor_parity_before_full_events (test_cli.ScoreModelsOrderTests.test_events_mode_runs_anchor_parity_before_full_events) ... ok
+test_endpoint_identity_ties_and_nonfinite (test_m2.FusionTests.test_endpoint_identity_ties_and_nonfinite) ... ok
+test_object_outside_both_top50_can_win_fusion (test_m2.FusionTests.test_object_outside_both_top50_can_win_fusion) ... ok
+test_export_load_without_parent_or_training_and_complete_universe_guard (test_m2.IndependentInferenceTests.test_export_load_without_parent_or_training_and_complete_universe_guard) ... ok
+test_control_parity_matches_actual_rows_and_rejects_rank_or_metric_changes (test_m2.PipelineTests.test_control_parity_matches_actual_rows_and_rejects_rank_or_metric_changes) ... [M2 plan] july/events selected=2 expected=2 pending=2
+[M2 score] 1/2 2026-07-02 12:00:00 seconds=0.1
+[M2 score] 2/2 2026-07-03 12:00:00 seconds=0.1
+[M2 summary] july/events complete=True scored=2/2
+ok
+test_production_ranking_summary_resume_full_scores_and_partial_status (test_m2.PipelineTests.test_production_ranking_summary_resume_full_scores_and_partial_status) ... [M2 plan] july/events selected=1 expected=2 pending=1
+[M2 score] 1/1 2026-07-02 12:00:00 seconds=0.1
+[M2 summary] july/events complete=False scored=1/2
+[M2 plan] july/events selected=2 expected=2 pending=1
+[M2 score] 1/1 2026-07-03 12:00:00 seconds=0.1
+[M2 summary] july/events complete=True scored=2/2
+[M2 plan] july/events selected=2 expected=2 pending=0
+[M2 summary] july/events complete=True scored=2/2
+[M2 plan] july/events selected=2 expected=2 pending=2
+[M2 score] 1/2 2026-07-02 12:00:00 seconds=0.1
+[M2 score] 2/2 2026-07-03 12:00:00 seconds=0.1
+[M2 summary] july/events complete=True scored=2/2
+ok
+test_selection_never_reads_august_and_keeps_baseline_on_tie (test_m2.PipelineTests.test_selection_never_reads_august_and_keeps_baseline_on_tie) ... [M2 selection] {"S2": {"model_name": "selected", "use_histgb": false}, "S3": {"model_name": "selected", "weight": 0.0}}
+ok
+test_subset_read_causality_missing_window_and_negative_counter (test_m2.PipelineTests.test_subset_read_causality_missing_window_and_negative_counter) ... ok
+test_fold_phase_uses_only_its_manifest_artifacts_and_rejects_wrong_phase_weight (test_m2_fit.M2FitPublicationTests.test_fold_phase_uses_only_its_manifest_artifacts_and_rejects_wrong_phase_weight) ... [M2 models] april ready; original fold models reused; preaug HGB only is newly fitted
+ok
+test_preaug_hgb_trains_publishes_resumes_and_rejects_damaged_weights (test_m2_fit.M2FitPublicationTests.test_preaug_hgb_trains_publishes_resumes_and_rejects_damaged_weights) ... /Users/fosingchan/Downloads/pon_dependency_upgrade_20261018/.venv-core/lib/python3.12/site-packages/joblib/externals/loky/backend/context.py:134: UserWarning: Could not find the number of physical cores for the following reason:
+invalid literal for int() with base 10: ''
+Returning the number of logical cores instead. You can silence this warning by setting LOKY_MAX_CPU_COUNT to the number of cores you want to use.
+  warnings.warn(
+  File "/Users/fosingchan/Downloads/pon_dependency_upgrade_20261018/.venv-core/lib/python3.12/site-packages/joblib/externals/loky/backend/context.py", line 264, in _count_physical_cores
+    cpu_count_physical = _count_physical_cores_darwin()
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/fosingchan/Downloads/pon_dependency_upgrade_20261018/.venv-core/lib/python3.12/site-packages/joblib/externals/loky/backend/context.py", line 420, in _count_physical_cores_darwin
+    return int(cpu_info)
+           ^^^^^^^^^^^^^
+[M2 models] preaug ready; original fold models reused; preaug HGB only is newly fitted
+ok
+test_selection_gate_rejects_an_unapproved_hgb_configuration (test_m2_fit.M2FitPublicationTests.test_selection_gate_rejects_an_unapproved_hgb_configuration) ... ok
+test_changed_cache_stamps_reject_checkpoint_reuse (test_profile_e0.ProfileE0Tests.test_changed_cache_stamps_reject_checkpoint_reuse) ... ok
+test_model_archive_checks_path_and_all_standalone_member_hashes (test_profile_e0.ProfileE0Tests.test_model_archive_checks_path_and_all_standalone_member_hashes) ... ok
+test_profile_reads_cache_and_scores_again_then_proves_minimal_parity (test_profile_e0.ProfileE0Tests.test_profile_reads_cache_and_scores_again_then_proves_minimal_parity) ... ok
+test_real_replay_reports_list_ties_are_normalized_and_aggregate_is_explicit (test_profile_e0.ProfileE0Tests.test_real_replay_reports_list_ties_are_normalized_and_aggregate_is_explicit) ... ok
+test_resume_is_labeled_reused_and_does_not_report_cached_seconds_as_new_measurement (test_profile_e0.ProfileE0Tests.test_resume_is_labeled_reused_and_does_not_report_cached_seconds_as_new_measurement) ... ok
+test_underlying_cache_run_root_is_protected (test_profile_e0.ProfileE0Tests.test_underlying_cache_run_root_is_protected) ... ok
+test_checkpoint_rejects_changed_signature_or_cache_stamp (test_signal_d2.D2SignalTests.test_checkpoint_rejects_changed_signature_or_cache_stamp) ... ok
+test_deterministic_background_sampling_ignores_order_and_scores (test_signal_d2.D2SignalTests.test_deterministic_background_sampling_ignores_order_and_scores) ... ok
+test_independent_model_classification_preserves_85_84_and_string_false (test_signal_d2.D2SignalTests.test_independent_model_classification_preserves_85_84_and_string_false) ... ok
+test_reusing_output_with_changed_settings_is_rejected (test_signal_d2.D2SignalTests.test_reusing_output_with_changed_settings_is_rejected) ... ok
+test_review_zip_source_is_read_without_extraction (test_signal_d2.D2SignalTests.test_review_zip_source_is_read_without_extraction) ... ok
+test_server_output_protects_underlying_source_and_caches_before_writing (test_signal_d2.D2SignalTests.test_server_output_protects_underlying_source_and_caches_before_writing) ... ok
+test_server_run_integrates_links_features_scoring_checkpoints_and_curve_output (test_signal_d2.D2SignalTests.test_server_run_integrates_links_features_scoring_checkpoints_and_curve_output) ... ok
+test_six_hour_curve_is_pre_om_and_negative_availability_values_survive_scoring (test_signal_d2.D2SignalTests.test_six_hour_curve_is_pre_om_and_negative_availability_values_survive_scoring) ... ok
+test_stage_only_model_is_not_counted_as_an_identity_failure_for_other_stage (test_signal_d2.D2SignalTests.test_stage_only_model_is_not_counted_as_an_identity_failure_for_other_stage) ... ok
+
+----------------------------------------------------------------------
+Ran 42 tests in 9.803s
+
+OK
