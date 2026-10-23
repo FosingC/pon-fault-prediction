@@ -11,7 +11,6 @@ import hashlib
 import json
 import multiprocessing
 import os
-import pickle
 import platform
 import resource
 import sys
@@ -33,7 +32,8 @@ except ImportError:  # pragma: no cover - package import path
     from .runtime_bridge import server_context
 
 
-SCHEMA = "splitter_followup_e0_v1"
+SCHEMA = "splitter_followup_e0_v1_1"
+MODEL_SIGNATURE_ALGORITHM = "physical_package_sha256+canonical_component_metadata_v1"
 RESEARCH_MODELS = (
     "selected_preaug", "same_samples_c_0p001", "s3_counter_lr_preaug",
     "s3_mlp_preaug", "s3_mlp_seed_20261010", "s3_mlp_seed_20261011",
@@ -120,30 +120,63 @@ def _resource_delta(before, after):
     return result
 
 
-def _pipeline_hash(spec):
-    payload = pickle.dumps({
-        "pipeline": spec["pipeline"], "columns": list(spec["columns"]),
-        "kind": spec.get("kind"), "stage": spec.get("stage"),
-        "feature_group": spec.get("feature_group"),
-        "feature_family": spec.get("feature_family"),
-        "training_phase": spec.get("training_phase"),
-        "training_rows_sha256": spec.get("training_rows_sha256"),
-    }, protocol=pickle.HIGHEST_PROTOCOL)
-    return hashlib.sha256(payload).hexdigest()
+def _canonical_metadata(value):
+    """Only stable values, never estimator pickle bytes or object reprs."""
+    if isinstance(value, np.generic):
+        return _canonical_metadata(value.item())
+    if isinstance(value, np.ndarray):
+        return _canonical_metadata(value.tolist())
+    if isinstance(value, dict):
+        require(all(isinstance(k, str) for k in value), "Model metadata keys must be strings")
+        return {k: _canonical_metadata(v) for k, v in sorted(value.items())}
+    if isinstance(value, (list, tuple)):
+        return [_canonical_metadata(v) for v in value]
+    if isinstance(value, (set, frozenset)):
+        return sorted((_canonical_metadata(v) for v in value),
+                      key=lambda v: json.dumps(v, sort_keys=True, allow_nan=False))
+    require(value is None or isinstance(value, (str, int, float, bool)),
+            "Unsupported model metadata type: " + type(value).__name__)
+    require(not isinstance(value, float) or np.isfinite(value), "Non-finite model metadata")
+    return value
 
 
-def _model_weight_hashes(models, names=None):
+def _require_package_sha(package_sha256):
+    require(isinstance(package_sha256, str) and len(package_sha256) == 64 and
+            all(c in "0123456789abcdef" for c in package_sha256),
+            "A valid physical model package SHA-256 is required")
+
+
+def _component_identity(spec, package_sha256, name, stage):
+    """The file SHA covers weights; this describes a component inside that file."""
+    _require_package_sha(package_sha256)
+    columns = list(spec["columns"])
+    require(columns and all(isinstance(c, str) for c in columns) and len(columns) == len(set(columns)),
+            "Missing/duplicate model feature columns")
+    estimator_type = type(spec["pipeline"])
+    metadata = {key: spec.get(key) for key in (
+        "kind", "stage", "feature_group", "feature_family", "training_phase",
+        "training_rows_sha256", "name", "config", "seed", "seeds", "artifact_sha256")}
+    return dict(algorithm=MODEL_SIGNATURE_ALGORITHM, package_sha256=package_sha256,
+                model_name=name, stage=stage, columns=columns,
+                pipeline_type=estimator_type.__module__ + "." + estimator_type.__qualname__,
+                metadata=_canonical_metadata(metadata))
+
+
+def _model_component_hashes(models, package_sha256, names=None):
+    _require_package_sha(package_sha256)
     names = tuple(names or models)
     return {
-        name: {stage: _pipeline_hash(spec) for stage, spec in sorted(models[name].items())}
+        name: {stage: value_digest(_component_identity(spec, package_sha256, name, stage))
+               for stage, spec in sorted(models[name].items())}
         for name in names
     }
 
 
 def _models_signature(models, package_sha256=None):
     return value_digest({
+        "algorithm": MODEL_SIGNATURE_ALGORITHM,
         "package_sha256": package_sha256,
-        "pipelines": _model_weight_hashes(models),
+        "components": _model_component_hashes(models, package_sha256),
     })
 
 
@@ -192,9 +225,9 @@ def _input_definition(data, source_run, m1_run, legacy_dir, next_dir, anchors,
     models = data["models"]
     require(set(models) == set(RESEARCH_MODELS),
             "Expected the frozen seven-model M1 package; found " + repr(sorted(models)))
-    weight_hashes = _model_weight_hashes(models)
     package_sha = data["fit"].get("model_sha256")
-    require(bool(package_sha), "M1 fit audit has no model package SHA")
+    _require_package_sha(package_sha)
+    require(digest(Path(m1_run) / "model_sets.pkl") == package_sha, "M1 physical model package changed")
     return {
         "schema": SCHEMA, "source_run": str(Path(source_run).resolve()),
         "m1_run": str(Path(m1_run).resolve()), "legacy_dir": str(Path(legacy_dir).resolve()),
@@ -204,7 +237,8 @@ def _input_definition(data, source_run, m1_run, legacy_dir, next_dir, anchors,
         "mapped_target_count": len(data["mapped"]),
         "model_sets": {name: list(names) for name, names in MODEL_SETS.items()},
         "model_package_sha256": package_sha,
-        "model_weight_sha256": weight_hashes,
+        "model_component_identity_sha256": _model_component_hashes(models, package_sha),
+        "model_signature_algorithm": MODEL_SIGNATURE_ALGORITHM,
         "model_signature": _models_signature(models, package_sha),
         "m1_contract_sha256": value_digest(data["m1_contract"]),
         "source_sample_sha256": data["m1_contract"].get("frozen_inputs", {}).get(
@@ -235,6 +269,9 @@ def _init_worker(source_run, m1_run, legacy_dir, next_dir, expected_model_sha,
     _THREAD_LIMIT = threadpool_limits(limits=1)
     data = server_context(source_run, legacy_dir, m1_run=m1_run, next_dir=next_dir)
     actual_sha = data["fit"].get("model_sha256")
+    _require_package_sha(actual_sha)
+    require(digest(Path(m1_run) / "model_sets.pkl") == actual_sha,
+            "M1 physical model package changed before worker startup")
     require(actual_sha == expected_model_sha, "M1 model package changed before worker startup")
     require(_models_signature(data["models"], actual_sha) == expected_model_signature,
             "M1 model signature changed before worker startup")
@@ -413,10 +450,9 @@ def _persist_run(output, result, data, input_contract_sha, worker_count, repeat,
         "pid": result["pid"], "machine": result["machine"],
         "cache_stamps": result["cache_stamps"],
         "model_package_sha256": package_sha,
-        "model_weight_sha256": _model_weight_hashes(data["models"], model_names),
-        "model_signature": value_digest({
-            name: _model_weight_hashes(data["models"], (name,))[name] for name in model_names
-        }),
+        "model_component_identity_sha256": _model_component_hashes(data["models"], package_sha, model_names),
+        "model_signature_algorithm": MODEL_SIGNATURE_ALGORITHM,
+        "model_signature": value_digest(_model_component_hashes(data["models"], package_sha, model_names)),
         "object_count": len(data["candidates"]), "object_key_sha256": result["object_key_sha256"],
         "score_sha256": result["score_sha256"], "ranking_sha256": result_rank_digests,
         "common_model_score_sha256": {name: result["score_sha256"][name] for name in common_model_names},
@@ -683,7 +719,8 @@ def _archive_manifest(payload, inference_manifest, data, source_run, m1_run,
         "next_dir": str(Path(next_dir).resolve()),
         "model_package_sha256": package_sha,
         "model_signature_sha256": model_signature,
-        "pipeline_weight_sha256": _model_weight_hashes(data["models"]),
+        "pipeline_component_identity_sha256": _model_component_hashes(data["models"], package_sha),
+        "model_signature_algorithm": MODEL_SIGNATURE_ALGORITHM,
         "source_model_inputs_sha256": contract.get("frozen_inputs", {}),
         "source_sample_sha256": contract.get("frozen_inputs", {}).get("samples/sample_audit.json"),
         "training_rows_sha256": contract.get("frozen_rows"),
@@ -693,7 +730,7 @@ def _archive_manifest(payload, inference_manifest, data, source_run, m1_run,
         "summary_scope": summary_scope,
         "files": files,
         "review_zip_is_model_backup": False,
-        "signature_policy": "model package SHA and loaded per-pipeline hashes are recomputed and compared before/after ZIP member verification",
+        "signature_policy": "physical package SHA covers all stored weights; component identities bind model/stage, ordered columns and stable metadata without re-pickling estimators; ZIP member bytes are independently verified",
     }
 
 

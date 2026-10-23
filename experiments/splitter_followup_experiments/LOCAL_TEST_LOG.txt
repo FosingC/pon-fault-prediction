@@ -31,16 +31,16 @@ usage: python -m unittest policy-budget [-h] [--source-run SOURCE_RUN]
                                         [--top-k TOP_K]
 python -m unittest policy-budget: error: argument --budgets: Use positive per-stage daily budgets or 'unlimited'
 ok
-test_manifest_roundtrips_and_existing_zip_is_never_overwritten (test_cli.CollectTests.test_manifest_roundtrips_and_existing_zip_is_never_overwritten) ... [collect] /private/var/folders/8t/3_640bb51v98c57s6884whb80000gn/T/followup-cli-collect-pfdi97kg/review.zip
+test_manifest_roundtrips_and_existing_zip_is_never_overwritten (test_cli.CollectTests.test_manifest_roundtrips_and_existing_zip_is_never_overwritten) ... [collect] /private/var/folders/8t/3_640bb51v98c57s6884whb80000gn/T/followup-cli-collect-81m0m_3k/review.zip
 ok
 test_failed_gate_blocks_new_month_replay_for_leads_and_month_stages (test_cli.PipelineOrderTests.test_failed_gate_blocks_new_month_replay_for_leads_and_month_stages) ... [M2 stop] No candidate passed the declared gate. Existing controls and research results are retained; no new month replay.
-[collect] /private/var/folders/8t/3_640bb51v98c57s6884whb80000gn/T/followup-cli-leads-9gfvwlfx/out_leads_review_20261023T073754Z_4f3380b6.zip
+[collect] /private/var/folders/8t/3_640bb51v98c57s6884whb80000gn/T/followup-cli-leads-030j_b21/out_leads_review_20261023T082132Z_6cfbebb6.zip
 [M2 stop] No candidate passed the declared gate. Existing controls and research results are retained; no new month replay.
-[collect] /private/var/folders/8t/3_640bb51v98c57s6884whb80000gn/T/followup-cli-month-9kmm7v9a/out_month_review_20261023T073754Z_e35e8f57.zip
+[collect] /private/var/folders/8t/3_640bb51v98c57s6884whb80000gn/T/followup-cli-month-fna3nivk/out_month_review_20261023T082132Z_db519da8.zip
 ok
-test_passing_gate_runs_each_month_then_matching_budget_analysis (test_cli.PipelineOrderTests.test_passing_gate_runs_each_month_then_matching_budget_analysis) ... [collect] /private/var/folders/8t/3_640bb51v98c57s6884whb80000gn/T/tmpbyw42g_9/out_month_review_20261023T073754Z_7832f76b.zip
+test_passing_gate_runs_each_month_then_matching_budget_analysis (test_cli.PipelineOrderTests.test_passing_gate_runs_each_month_then_matching_budget_analysis) ... [collect] /private/var/folders/8t/3_640bb51v98c57s6884whb80000gn/T/tmp5syae50m/out_month_review_20261023T082132Z_8e3f4f57.zip
 ok
-test_screen_runs_two_anchor_controls_then_full_and_selects_before_preaug (test_cli.PipelineOrderTests.test_screen_runs_two_anchor_controls_then_full_and_selects_before_preaug) ... [collect] /private/var/folders/8t/3_640bb51v98c57s6884whb80000gn/T/followup-cli-screen-_719dlxu/out_screen_review_20261023T073754Z_be350a8d.zip
+test_screen_runs_two_anchor_controls_then_full_and_selects_before_preaug (test_cli.PipelineOrderTests.test_screen_runs_two_anchor_controls_then_full_and_selects_before_preaug) ... [collect] /private/var/folders/8t/3_640bb51v98c57s6884whb80000gn/T/followup-cli-screen-ehccskrb/out_screen_review_20261023T082132Z_f2fba9b4.zip
 ok
 test_events_mode_runs_anchor_parity_before_full_events (test_cli.ScoreModelsOrderTests.test_events_mode_runs_anchor_parity_before_full_events) ... ok
 test_endpoint_identity_ties_and_nonfinite (test_m2.FusionTests.test_endpoint_identity_ties_and_nonfinite) ... ok
@@ -88,6 +88,13 @@ test_profile_reads_cache_and_scores_again_then_proves_minimal_parity (test_profi
 test_real_replay_reports_list_ties_are_normalized_and_aggregate_is_explicit (test_profile_e0.ProfileE0Tests.test_real_replay_reports_list_ties_are_normalized_and_aggregate_is_explicit) ... ok
 test_resume_is_labeled_reused_and_does_not_report_cached_seconds_as_new_measurement (test_profile_e0.ProfileE0Tests.test_resume_is_labeled_reused_and_does_not_report_cached_seconds_as_new_measurement) ... ok
 test_underlying_cache_run_root_is_protected (test_profile_e0.ProfileE0Tests.test_underlying_cache_run_root_is_protected) ... ok
+test_old_reserialization_varies_by_hash_seed_but_physical_signature_does_not (test_profile_e0_spawn.ProfileE0SpawnSignatureTests.test_old_reserialization_varies_by_hash_seed_but_physical_signature_does_not) ... ok
+test_real_spawn_pool_starts_with_the_parent_model_signature (test_profile_e0_spawn.ProfileE0SpawnSignatureTests.test_real_spawn_pool_starts_with_the_parent_model_signature) ... ok
+test_worker_and_signature_reject_missing_physical_package_sha (test_profile_e0_spawn.ProfileE0SpawnSignatureTests.test_worker_and_signature_reject_missing_physical_package_sha) ... ok
+test_worker_rejects_changed_column_order (test_profile_e0_spawn.ProfileE0SpawnSignatureTests.test_worker_rejects_changed_column_order) ... ok
+test_worker_rejects_changed_model_metadata (test_profile_e0_spawn.ProfileE0SpawnSignatureTests.test_worker_rejects_changed_model_metadata) ... ok
+test_worker_rejects_changed_physical_package_sha (test_profile_e0_spawn.ProfileE0SpawnSignatureTests.test_worker_rejects_changed_physical_package_sha) ... ok
+test_worker_rejects_file_bytes_that_disagree_with_the_fit_audit (test_profile_e0_spawn.ProfileE0SpawnSignatureTests.test_worker_rejects_file_bytes_that_disagree_with_the_fit_audit) ... ok
 test_checkpoint_rejects_changed_signature_or_cache_stamp (test_signal_d2.D2SignalTests.test_checkpoint_rejects_changed_signature_or_cache_stamp) ... ok
 test_deterministic_background_sampling_ignores_order_and_scores (test_signal_d2.D2SignalTests.test_deterministic_background_sampling_ignores_order_and_scores) ... ok
 test_independent_model_classification_preserves_85_84_and_string_false (test_signal_d2.D2SignalTests.test_independent_model_classification_preserves_85_84_and_string_false) ... ok
@@ -99,6 +106,6 @@ test_six_hour_curve_is_pre_om_and_negative_availability_values_survive_scoring (
 test_stage_only_model_is_not_counted_as_an_identity_failure_for_other_stage (test_signal_d2.D2SignalTests.test_stage_only_model_is_not_counted_as_an_identity_failure_for_other_stage) ... ok
 
 ----------------------------------------------------------------------
-Ran 42 tests in 9.803s
+Ran 49 tests in 10.197s
 
 OK

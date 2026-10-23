@@ -1,6 +1,8 @@
 # E0 / D2 / M2 / A2 首批实验
 
-本目录落实 2026-10-23 的后续实验计划。它依赖服务器已有的 validation、M1 和 availability 引擎，在新目录中运行；不覆盖原模型、缓存、标签或旧实验代码。July、August 仍为开发验证，不能作为新独立测试月。
+本目录v1.1落实 2026-10-23 的后续实验计划。它依赖服务器已有的 validation、M1 和 availability 引擎，在新目录中运行；不覆盖原模型、缓存、标签或旧实验代码。July、August 仍为开发验证，不能作为新独立测试月。
+
+v1.1修复E0父/子进程对加载后模型重新pickle导致的签名误报，改用物理模型文件SHA和稳定元数据。原模型与缓存继续复用；首次失败的输出保留，本版按以下命令使用新根目录。根因与回归证据见 `HOTFIX_E0_20261023.md`。
 
 ## 安装位置与环境
 
@@ -13,7 +15,7 @@
 ├── run_splitter_model_validation_v1/      # 原模型、折模型、选型和训练样本，只读
 ├── run_splitter_next_m1_v1/               # 已完成的 M1 运行和实际权重，只读
 ├── splitter_followup_experiments/         # 本次新增代码
-└── run_splitter_followup_v1/              # 本次新结果，首次运行时创建
+└── run_splitter_followup_v1_1/              # 本次新结果，首次运行时创建
     ├── e0/                               # 权重留存与耗时复测
     ├── d2/                               # 身份/缺测/信号诊断
     ├── a2/                               # 每日预算与冷却策略
@@ -32,7 +34,7 @@
 
 ```bash
 cd /home/dt/pon-fault-prediction/work/kc_new/full_network_reverse_relation_store_bundle
-nohup python3 -B splitter_followup_experiments/run_followup.py run --stage audit --output-root run_splitter_followup_v1 --workers 2 > run_followup_audit.txt 2>&1 &
+nohup python3 -B splitter_followup_experiments/run_followup.py run --stage audit --output-root run_splitter_followup_v1_1 --workers 2 > run_followup_audit_v1_1.txt 2>&1 &
 ```
 
 本步依次执行三个相互独立的子实验：
@@ -60,7 +62,7 @@ python3 -B splitter_followup_experiments/run_followup.py audit-data --server --s
 audit 完成后运行：
 
 ```bash
-nohup python3 -B splitter_followup_experiments/run_followup.py run --stage screen --output-root run_splitter_followup_v1 --workers 2 > run_followup_screen.txt 2>&1 &
+nohup python3 -B splitter_followup_experiments/run_followup.py run --stage screen --output-root run_splitter_followup_v1_1 --workers 2 > run_followup_screen_v1_1.txt 2>&1 &
 ```
 
 本步固定执行顺序：
@@ -90,13 +92,13 @@ nohup python3 -B splitter_followup_experiments/run_followup.py run --stage scree
 先固定提前量：
 
 ```bash
-nohup python3 -B splitter_followup_experiments/run_followup.py run --stage leads --output-root run_splitter_followup_v1 --workers 2 > run_followup_leads.txt 2>&1 &
+nohup python3 -B splitter_followup_experiments/run_followup.py run --stage leads --output-root run_splitter_followup_v1_1 --workers 2 > run_followup_leads_v1_1.txt 2>&1 &
 ```
 
 再按需要运行July、August完整月：
 
 ```bash
-nohup python3 -B splitter_followup_experiments/run_followup.py run --stage month --output-root run_splitter_followup_v1 --workers 2 > run_followup_month.txt 2>&1 &
+nohup python3 -B splitter_followup_experiments/run_followup.py run --stage month --output-root run_splitter_followup_v1_1 --workers 2 > run_followup_month_v1_1.txt 2>&1 &
 ```
 
 两步都会先校验并复用已完成screen，拒绝无合格候选时的新增整月回放。输出包括原冠军、仅S3改变、仅S2改变、最终组合四种视图；各层实际只涉及原冠军和该层一个入选更改。July使用July-fit，August使用preaug，绝不拿加入July训练的模型去宣称July跨月验证。
@@ -113,20 +115,20 @@ nohup python3 -B splitter_followup_experiments/run_followup.py run --stage month
 
 ```bash
 # 只做真实M1权重留存 / 只做性能复测
-python3 -B splitter_followup_experiments/run_followup.py archive --output run_splitter_followup_v1/e0
-python3 -B splitter_followup_experiments/run_followup.py profile --output run_splitter_followup_v1/e0 --workers 2
+python3 -B splitter_followup_experiments/run_followup.py archive --output run_splitter_followup_v1_1/e0
+python3 -B splitter_followup_experiments/run_followup.py profile --output run_splitter_followup_v1_1/e0 --workers 2
 
 # 仅复算已有完整月榜上的预算策略，不重新扫raw
 python3 -B splitter_followup_experiments/run_followup.py policy-budget --source-run run_splitter_next_m1_v1 --output run_followup_a2_custom --budgets unlimited,20,50,100,200
 
 # 独立导出新模型；包含预处理、实际列及推理代码，回读清单核验
-python3 -B splitter_followup_experiments/run_followup.py export-m2 --output run_splitter_followup_v1/m2
+python3 -B splitter_followup_experiments/run_followup.py export-m2 --output run_splitter_followup_v1_1/m2
 
 # 单独生成新的review包
-python3 -B splitter_followup_experiments/run_followup.py collect --output run_splitter_followup_v1
+python3 -B splitter_followup_experiments/run_followup.py collect --output run_splitter_followup_v1_1
 ```
 
-每阶段成功后自动生成 `run_splitter_followup_v1_review_<UTC时间>_<唯一ID>.zip`。回传最新review ZIP和本阶段 `run_followup_*.txt`；旧ZIP始终保留，不覆盖。同一review包包含已完成的各子目录、配置、数据/代码/模型哈希与逐事件台账。
+每阶段成功后自动生成 `run_splitter_followup_v1_1_review_<UTC时间>_<唯一ID>.zip`。回传最新review ZIP和本阶段 `run_followup_*.txt`；旧ZIP始终保留，不覆盖。同一review包包含已完成的各子目录、配置、数据/代码/模型哈希与逐事件台账。
 
 review ZIP刻意不含全分数、检查点、缓存或实际权重。E0真实M1模型包与M2独立模型包另存；先在服务器保留，若要复核实际权重再单独回传。独立M2包可在相同运行库版本中对**已提取的完整单时刻特征表**加载推理；它不声称包含原raw到特征的完整采集服务。模型评分、D2和E0按检查点复用；A2中断后会重新顺序扫描轻量月榜，原raw与特征无需重算。
 
@@ -136,6 +138,6 @@ review ZIP刻意不含全分数、检查点、缓存或实际权重。E0真实M1
 
 ## 本地验证与未完成项
 
-详见同目录 `VALIDATION_20261023.md` 和 `LOCAL_VALIDATION.json`。本地已检验合成缓存因果性、真实排序接口、完整分数融合、样本/权重一致性、实际后端200轮拟合、独立加载、断点复用、损坏/串版本拒绝及真实review重算。D2真实曲线提取、M2真实全网评分、E0服务器性能和部署全链路延迟仍待服务器执行。
+本版验收详见同目录 `HOTFIX_E0_20261023.md` 和 `LOCAL_VALIDATION.json`；原v1验收保留在 `VALIDATION_20261023.md` 及 `LOCAL_VALIDATION_V1_20261023.json`。本地已检验合成缓存因果性、真实排序接口、完整分数融合、样本/权重一致性、实际后端200轮拟合、独立加载、断点复用、损坏/串版本拒绝及真实review重算。D2真实曲线提取、M2真实全网评分、E0服务器性能和部署全链路延迟仍待服务器执行。
 
 CNN/LSTM、GNN、新标签和traffic/光功率补充未混入首批代码。先用本批结果判断瓶颈；身份修复模板只记录证据，不自动改目标或把新标签加入训练。

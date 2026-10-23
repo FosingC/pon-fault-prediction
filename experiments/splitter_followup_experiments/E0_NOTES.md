@@ -1,5 +1,12 @@
 # E0 留存与真实性能复测
 
+v1.1修复：模型身份使用原始 `model_sets.pkl` 文件字节SHA和规范JSON元数据，
+包括模型/层级、有序特征列、类型、配置、种子和训练来源。不再对加载后的pipeline
+重新pickle来比较父/子进程身份；合法反序列化和hash随机化也可能改变pickle字节。
+物理文件SHA覆盖实际权重，组件摘要只代表该文件内的身份及元数据，不称作单组件权重SHA。
+原M1 loader对代码、冻结输入、精确依赖版本和物理权重的校验，以及评分/排名parity全部保留。
+profile schema为 `splitter_followup_e0_v1_1`，旧失败输出保留，新运行用独立v1_1目录。
+
 `profile_e0.py` 提供两个入口，命令行参数由上层 runner 管理：
 
 - `run_profile(output, source_run, m1_run, legacy_dir, next_dir, anchors=None, workers=2, repeats=2, batch_size=2048)` 在独立输出目录复算冻结缓存中的窗口。默认锚点为 2026-08-26 06:30、06:45、07:00、07:15；默认分别使用 1 与 2 个评分进程，比较 7 模型研究集合和 `selected_preaug` + `s3_mlp_preaug` 最小集合。

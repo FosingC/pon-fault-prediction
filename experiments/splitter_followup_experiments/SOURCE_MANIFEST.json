@@ -1,5 +1,5 @@
 {
-  "schema": "splitter_followup_source_manifest_v1",
+  "schema": "splitter_followup_source_manifest_v1_1",
   "date": "2026-10-23",
   "files": {
     "A2_NOTES.md": {
@@ -11,24 +11,36 @@
       "sha256": "b4598b438fb8b8352d06513df63d99bbb96f44b0baeb11528da1bc5632f08e09"
     },
     "E0_NOTES.md": {
-      "bytes": 3706,
-      "sha256": "be5581a41f1fc50d3db15de1606ef142885822e39b7573e95f71c9ee945ade9e"
+      "bytes": 4376,
+      "sha256": "faa3902c2ca0585f6c0e24ab91be9d7b50382e89816a4777751cecd6702da31c"
+    },
+    "HOTFIX_E0_20261023.md": {
+      "bytes": 3521,
+      "sha256": "fd2feb0bc951b21642406dd413dc501246edb56fb80e91f765d6b3131135437d"
     },
     "LEGACY_REGRESSION_LOG.txt": {
       "bytes": 5932,
       "sha256": "f4d41da549faf3eb22d3756cf0cf64b24a153873120a623c4a4591abc26b880e"
     },
     "LOCAL_TEST_LOG.txt": {
+      "bytes": 12476,
+      "sha256": "fbb12c207246fc3e9165da22a725fef111b0c88b477a9903a595e687114b60ce"
+    },
+    "LOCAL_TEST_LOG_V1_20261023.txt": {
       "bytes": 11263,
       "sha256": "898b418d5378a90c0b0c31fec95c9503ee85b0e5061a4d59706660847f43baef"
     },
     "LOCAL_VALIDATION.json": {
+      "bytes": 2595,
+      "sha256": "d2977128073393411c7e94420b2504a767e55cec76ac350d2a6fcf913464cbdb"
+    },
+    "LOCAL_VALIDATION_V1_20261023.json": {
       "bytes": 9123,
       "sha256": "195883c63254fc3d0bd822815d66b4c229e9bd1c7501efc8537318c65643ecd1"
     },
     "README_CN.md": {
-      "bytes": 12346,
-      "sha256": "1347e4b0f92a2084a97b671cd32f1100344a0d87aaf4200eb77bd8737083c6bf"
+      "bytes": 12774,
+      "sha256": "9eaf076975e7c76627de4accfeb71ec468e4159bbc12a5f8b8d9c5de72b78313"
     },
     "VALIDATION_20261023.md": {
       "bytes": 6849,
@@ -51,8 +63,8 @@
       "sha256": "32bc0edd38f634d081866fb8a6205dbfc1e45dc61bb69098d0c459e7a07d3826"
     },
     "profile_e0.py": {
-      "bytes": 42045,
-      "sha256": "508769116d33572bcb927e05c4ae0137196ba5e155f7d7c838e01df30c604c4c"
+      "bytes": 44559,
+      "sha256": "8a19b3158f11ac8acea76b4ed0a38243330d0af76496a4ed25b1e0f17e84efad"
     },
     "rank_fusion.py": {
       "bytes": 3142,
@@ -93,6 +105,10 @@
     "test_profile_e0.py": {
       "bytes": 17404,
       "sha256": "f49cc00e9328236013e7fb926658a9d18ec4ef943f4f7a78d03cf352225e7fb5"
+    },
+    "test_profile_e0_spawn.py": {
+      "bytes": 9176,
+      "sha256": "6d888280e1fe79edb8fd3ff1c73d57c3a0e9e3e2c36467340f029083a9a88a9b"
     },
     "test_signal_d2.py": {
       "bytes": 25952,
