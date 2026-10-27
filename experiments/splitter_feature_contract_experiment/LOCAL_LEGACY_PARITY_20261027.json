@@ -1,0 +1,12 @@
+{
+  "complete": true,
+  "seeds": 12,
+  "candidate_comparisons": 144,
+  "feature_cells": 26784,
+  "comparison": "exact equality including NaN across metadata + 186 columns; synthetic inputs only",
+  "sources": {
+    "/Users/fosingchan/Downloads/full_network_eval.py": "117b0093e380bea95f6406127c67f42dd131b2bf4379829cc6d1b4dd82ecc1c8",
+    "/Users/fosingchan/Downloads/feature_engine.py": "38a18c72f28babce38f3394329cdd913f32fec6bab9b0721b10aa1243f292a79",
+    "/Users/fosingchan/Downloads/aaoe/full_network_model_eval/vendor/current_risk_ranking.py": "f6be2a750dea84ab2fea9f02c0dddfd110d07fd553a64970ca904989fcca4cf7"
+  }
+}
