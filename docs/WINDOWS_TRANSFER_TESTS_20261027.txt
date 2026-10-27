@@ -1,0 +1,18 @@
+test_Windows_autocrlf_checkout_keeps_source_LF_and_evidence_bytes (test_source_transfer.GitAttributesTests.test_Windows_autocrlf_checkout_keeps_source_LF_and_evidence_bytes) ... ok
+test_CLI_snapshot_and_verify_and_exit_codes (test_source_transfer.TransferTests.test_CLI_snapshot_and_verify_and_exit_codes) ... ok
+test_CRLF_bare_CR_BOM_and_non_UTF8_are_reported (test_source_transfer.TransferTests.test_CRLF_bare_CR_BOM_and_non_UTF8_are_reported) ... ok
+test_LF_passes_and_default_check_does_not_write (test_source_transfer.TransferTests.test_LF_passes_and_default_check_does_not_write) ... ok
+test_binary_and_raw_cache_run_trees_are_not_read_or_changed (test_source_transfer.TransferTests.test_binary_and_raw_cache_run_trees_are_not_read_or_changed) ... ok
+test_content_change_missing_and_extra_files_fail (test_source_transfer.TransferTests.test_content_change_missing_and_extra_files_fail) ... ok
+test_explicit_run_named_entrypoint_is_a_source_file (test_source_transfer.TransferTests.test_explicit_run_named_entrypoint_is_a_source_file) ... ok
+test_frozen_code_hash_function_ignores_root_tools_and_metadata (test_source_transfer.TransferTests.test_frozen_code_hash_function_ignores_root_tools_and_metadata) ... ok
+test_malformed_manifest_has_a_clear_validation_error (test_source_transfer.TransferTests.test_malformed_manifest_has_a_clear_validation_error) ... ok
+test_manifest_paths_cannot_escape_root_on_either_OS (test_source_transfer.TransferTests.test_manifest_paths_cannot_escape_root_on_either_OS) ... ok
+test_reports_cannot_create_sources_or_write_inside_frozen_runs (test_source_transfer.TransferTests.test_reports_cannot_create_sources_or_write_inside_frozen_runs) ... ok
+test_snapshot_and_report_cannot_overwrite_existing_files (test_source_transfer.TransferTests.test_snapshot_and_report_cannot_overwrite_existing_files) ... ok
+test_transfer_verifies_exact_bytes_and_rejects_line_endings_only (test_source_transfer.TransferTests.test_transfer_verifies_exact_bytes_and_rejects_line_endings_only) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.065s
+
+OK

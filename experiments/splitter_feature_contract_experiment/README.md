@@ -40,6 +40,12 @@ v1.1 从已验证的原模型冻结实际输入顺序，核对 pipeline 记录�
 
 使用当前原模型能够成功加载的 Python/numpy/pandas/sklearn 环境；不升级原运行环境。脚本默认 2 个评分 worker，允许 1–4 个，数值计算线程限制为 1。训练按阶段串行，避免扩大 CPU/内存预算。不联网、不调用拓扑 API、不扫描 raw；读取已有 offline/present 缓存。
 
+## Windows 中转后上传 Linux
+
+主运行命令直接使用 Python，避免 Shell 脚本因 CRLF 报 `set: pipefail: invalid option name`。仓库根的 `.gitattributes`/`.editorconfig` 规定后续源码 LF、UTF-8 无 BOM；编辑器和上传工具仍可能改写，详细流程及独立检查工具见 [Windows 传输规范](https://github.com/FosingC/pon-fault-prediction/blob/main/docs/WINDOWS_TRANSFER_WORKFLOW_20261027.md)。
+
+当前已成功 prepare 的程序及旧引擎依赖保持原样，继续原 Python 命令即可。不要因本次格式规范转换已冻结 `.py` 或覆盖整个旧代码目录；其原始字节 SHA 校验不会放宽。
+
 ## 第一步：本地代码检查与冻结
 
 在上述服务器工作根目录运行：
@@ -54,7 +60,7 @@ python3 -B splitter_feature_contract_experiment/run_feature_contract.py prepare 
 ## 第二步：共享训练特征、两时刻检查和事件对照
 
 ```bash
-nohup bash splitter_feature_contract_experiment/run_feature_contract_screen.sh --output run_feature_contract_v1 > run_feature_contract_screen.txt 2>&1 &
+nohup python3 -B splitter_feature_contract_experiment/run_feature_contract.py screen --output run_feature_contract_v1 --workers 2 > run_feature_contract_screen.txt 2>&1 &
 ```
 
 screen 会依次：
@@ -84,7 +90,7 @@ bank 保存各折并集，避免重新计算重叠月份样本。fit 单独保�
 第二步完整通过、审核日志和成本后：
 
 ```bash
-nohup bash splitter_feature_contract_experiment/run_feature_contract_confirm.sh --output run_feature_contract_v1 --workers 2 > run_feature_contract_confirm.txt 2>&1 &
+nohup python3 -B splitter_feature_contract_experiment/run_feature_contract.py confirm --output run_feature_contract_v1 --workers 2 > run_feature_contract_confirm.txt 2>&1 &
 ```
 
 只使用已选择的特征版本和原配置，以原 preaug 样本（包含 July）重训后评估 August。先两时刻检查，再完整事件时刻、0/15/30/60/90/120/180/360 分钟提前榜、每 15 分钟整月回放。每层最多 A 和一个候选，所有版本共用每个时刻的缓存读取。August 只做开发确认，不能据其漏报回调本次选型后继续称为独立测试。

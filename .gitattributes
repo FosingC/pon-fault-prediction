@@ -1,0 +1,45 @@
+# Source checkout is LF on Windows and Linux; no global Git config is needed.
+.gitattributes text eol=lf
+.editorconfig text eol=lf
+*.py text eol=lf
+*.sh text eol=lf
+*.bash text eol=lf
+*.md text eol=lf
+# Native Windows launchers, when present.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Data, manifests and audit evidence must retain their original bytes.
+*.json -text
+*.jsonl -text
+*.csv -text
+*.tsv -text
+*.txt -text
+*.yaml -text
+*.yml -text
+*.toml -text
+*.pkl binary
+*.pickle binary
+*.npy binary
+*.npz binary
+*.zip binary
+*.gz binary
+*.lzo binary
+*.parquet binary
+*.sqlite binary
+*.sqlite3 binary
+*.db binary
+*.xlsx binary
+*.xls binary
+# Stored runtime snapshots are evidence, even when a file ends in .py/.sh.
+**/run_*/** -text
+**/cache/** -text
+**/raw/** -text
+**/data/** -text
+**/models/** -text
+**/model_packages/** -text
+**/inference_packages/** -text
+**/checkpoints/** -text
+**/runtime/** -text
+**/topology_store/** -text
+**/training_bank/** -text

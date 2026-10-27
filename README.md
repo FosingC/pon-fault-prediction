@@ -66,3 +66,8 @@
 ### 特征口径实验 v1.1 列顺序修复
 
 修复 prepare 的 S3 schema 报错：旧冠军按每个指标的 affected/peer/contrast 交错排列，新提取器按通道分组。现按原模型实际顺序冻结、训练和加载，A 保留原 pipeline/columns，C/D 仅尾部追加质量列；保留缺列、重复列及模型输入名/审计哈希检查。[修复记录](docs/FEATURE_CONTRACT_COLUMN_ORDER_FIX_20261027.md)包含历史审核证据及 32 项本地回归测试结果。此次 prepare 失败在写入契约前，替换代码后可重跑原命令；已成功冻结的旧输出另建目录保留。
+
+
+## Windows 拉取后上传 Linux
+
+源码换行规范与只读传输校验见 [Windows → Linux 交付流程](docs/WINDOWS_TRANSFER_WORKFLOW_20261027.md)。新实验优先直接使用 Python 入口；已冻结实验保持原代码字节与哈希检查，不要递归转换旧代码或运行证据。

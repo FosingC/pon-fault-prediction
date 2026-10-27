@@ -1,0 +1,21 @@
+root = true
+
+# Source only: do not auto-format datasets, run results or audit manifests.
+[*.{py,sh,bash,md}]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+
+[*.{bat,cmd}]
+end_of_line = crlf
+
+# Frozen results are evidence; editors must not reformat them on save.
+[{run_*,data,raw,cache,models,model_packages,inference_packages,checkpoints,runtime,topology_store,training_bank}/**]
+charset = unset
+end_of_line = unset
+insert_final_newline = unset
+
+[**/{run_*,data,raw,cache,models,model_packages,inference_packages,checkpoints,runtime,topology_store,training_bank}/**]
+charset = unset
+end_of_line = unset
+insert_final_newline = unset
