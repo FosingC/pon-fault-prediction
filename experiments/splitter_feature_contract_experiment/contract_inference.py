@@ -21,6 +21,35 @@ def require(condition, message):
 def digest(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
+def validate_spec_columns(spec, stage, expected_columns=None, source_audit=None):
+    """Never relabel a fitted pipeline to a different feature order."""
+    variant = spec.get('contract_variant', 'A')
+    actual = list(spec['columns'])
+    base_size = 62 if stage == 'S2' else 186
+    resolved = columns_for(stage, variant, actual[:base_size])
+    require(actual == resolved, 'Model quality columns/order changed: '+stage+'/'+variant)
+    if expected_columns is not None:
+        require(actual == list(expected_columns), 'Frozen model input order changed: '+stage+'/'+variant)
+    pipeline = spec['pipeline']
+    names = getattr(pipeline, 'feature_names_in_', None)
+    if names is None and hasattr(pipeline, 'named_steps'):
+        steps = list(pipeline.named_steps.values())
+        names = getattr(steps[0], 'feature_names_in_', None) if steps else None
+    names_checked = names is not None
+    if names_checked:
+        require(list(names) == actual, 'Pipeline feature_names_in_ differs from model column order: '+stage)
+    width = getattr(pipeline, 'n_features_in_', None)
+    if width is not None:
+        require(int(width) == len(actual), 'Pipeline input width differs from columns: '+stage)
+    recorded = (source_audit or {}).get('columns_sha256', spec.get('input_columns_sha256'))
+    column_hash = hashlib.sha256(json.dumps(actual, ensure_ascii=False).encode()).hexdigest()
+    if recorded is not None:
+        require(recorded == column_hash, 'Training audit column hash differs from model order: '+stage)
+    require(names_checked or recorded is not None, 'Cannot prove the fitted model input order: '+stage)
+    canonical = columns_for(stage,variant)
+    return dict(columns=len(actual), columns_sha256=column_hash, pipeline_feature_names_checked=names_checked,
+                training_audit_hash_checked=recorded is not None, differs_from_extractor_order=actual != canonical)
+
 def membership_signature(candidates):
     fields = [dict(object_id=str(g['object_id']), stage=str(g['stage']), pon_key=str(g['pon_key']),
                    splitter_core_id=str(g['splitter_core_id']), control_basis=str(g['control_basis']),
@@ -55,7 +84,9 @@ def load_package(folder):
     require(membership_signature(topology['candidates']) == manifest['candidate_membership_sha256'], 'Wrong topology snapshot')
     for variant, parts in bundle['models'].items():
         for stage, spec in parts.items():
-            require(spec['columns'] == columns_for(stage,spec['contract_variant']), 'Model column order changed')
+            require(spec['contract_variant'] == variant, 'Wrong model variant in package')
+            expected = bundle['feature_schema']['model_input_columns'][stage][variant]
+            validate_spec_columns(spec, stage, expected)
     return dict(models=bundle['models'], candidates=topology['candidates'], keys=topology['keys'], manifest=manifest)
 
 def predict_window(package, offline, present, batch_size=2048):
@@ -66,6 +97,9 @@ def score_arrays(offline, present, candidates, models, batch_size=2048):
     """All candidates share each cache read and variant feature calculation."""
     ids = [g["object_id"] for g in candidates]
     require(len(set(ids)) == len(ids), "Duplicate candidate IDs")
+    for parts in models.values():
+        for stage, spec in parts.items():
+            validate_spec_columns(spec, stage)
     positions = {v: i for i, v in enumerate(ids)}
     scores = {name: np.full(len(ids), np.nan) for name in models}
     observed = np.full(len(ids), -1, dtype=np.int64)

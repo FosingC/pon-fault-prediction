@@ -1,0 +1,89 @@
+{
+  "sources": [
+    {
+      "source": "run_splitter_model_validation_v1_review.zip",
+      "zip_sha256": "dfc5b407acaa5e2c49f061f07a336a739722320979f8e55b5ee791d9d759892d",
+      "stages": {
+        "S2": {
+          "columns": 62,
+          "unique": 62,
+          "first_nine": [
+            "affected__baseline__coverage_fraction",
+            "affected__baseline__active_onu_fraction",
+            "affected__0-1h__coverage_fraction",
+            "affected__0-1h__active_onu_fraction",
+            "affected__0-1h__latest_age_minutes",
+            "affected__0-1h__offline_delta_median__last",
+            "affected__0-1h__offline_delta_median__median",
+            "affected__0-1h__offline_delta_median__max",
+            "affected__0-1h__offline_delta_median__min"
+          ],
+          "columns_sha256": "32f09393d6056a2b95a411988d6386076add7c4e7edb93c02ef941983b6f0865",
+          "champion": "logistic_affected_92761a7307b0_s20261010",
+          "champion_audit_columns_sha256": "32f09393d6056a2b95a411988d6386076add7c4e7edb93c02ef941983b6f0865"
+        },
+        "S3": {
+          "columns": 186,
+          "unique": 186,
+          "first_nine": [
+            "affected__baseline__coverage_fraction",
+            "peer__baseline__coverage_fraction",
+            "contrast__baseline__coverage_fraction",
+            "affected__baseline__active_onu_fraction",
+            "peer__baseline__active_onu_fraction",
+            "contrast__baseline__active_onu_fraction",
+            "affected__0-1h__coverage_fraction",
+            "peer__0-1h__coverage_fraction",
+            "contrast__0-1h__coverage_fraction"
+          ],
+          "columns_sha256": "d2a4357cc087edc99c713cb80f27b76bd36688e47a7911304da5f6aaed6efe7e",
+          "champion": "logistic_availability_d6a1b869f41f_s20261010",
+          "champion_audit_columns_sha256": "d2a4357cc087edc99c713cb80f27b76bd36688e47a7911304da5f6aaed6efe7e"
+        }
+      }
+    },
+    {
+      "source": "run_splitter_model_validation_v1_review (1) (1).zip",
+      "zip_sha256": "c7e8eb1095ee22f62689e4f09aa5730de2d07a2b1f211076d02e141618eb5882",
+      "stages": {
+        "S2": {
+          "columns": 62,
+          "unique": 62,
+          "first_nine": [
+            "affected__baseline__coverage_fraction",
+            "affected__baseline__active_onu_fraction",
+            "affected__0-1h__coverage_fraction",
+            "affected__0-1h__active_onu_fraction",
+            "affected__0-1h__latest_age_minutes",
+            "affected__0-1h__offline_delta_median__last",
+            "affected__0-1h__offline_delta_median__median",
+            "affected__0-1h__offline_delta_median__max",
+            "affected__0-1h__offline_delta_median__min"
+          ],
+          "columns_sha256": "32f09393d6056a2b95a411988d6386076add7c4e7edb93c02ef941983b6f0865",
+          "champion": "logistic_affected_92761a7307b0_s20261010",
+          "champion_audit_columns_sha256": "32f09393d6056a2b95a411988d6386076add7c4e7edb93c02ef941983b6f0865"
+        },
+        "S3": {
+          "columns": 186,
+          "unique": 186,
+          "first_nine": [
+            "affected__baseline__coverage_fraction",
+            "peer__baseline__coverage_fraction",
+            "contrast__baseline__coverage_fraction",
+            "affected__baseline__active_onu_fraction",
+            "peer__baseline__active_onu_fraction",
+            "contrast__baseline__active_onu_fraction",
+            "affected__0-1h__coverage_fraction",
+            "peer__0-1h__coverage_fraction",
+            "contrast__0-1h__coverage_fraction"
+          ],
+          "columns_sha256": "d2a4357cc087edc99c713cb80f27b76bd36688e47a7911304da5f6aaed6efe7e",
+          "champion": "logistic_availability_d6a1b869f41f_s20261010",
+          "champion_audit_columns_sha256": "d2a4357cc087edc99c713cb80f27b76bd36688e47a7911304da5f6aaed6efe7e"
+        }
+      }
+    }
+  ],
+  "scope": "Read-only JSON audit metadata; no model pickle loaded from review ZIP; current server model not accessed"
+}

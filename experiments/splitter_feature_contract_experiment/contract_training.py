@@ -194,7 +194,7 @@ def fit_phase(output, phase):
             if control_audit.get("effective_weights_sha256"):
                 io.require(control_audit["effective_weights_sha256"] == weight_hash, "A effective weights differ")
             for v in VARIANTS:
-                frame, columns = frames[v], columns_for(stage, v)
+                frame, columns = frames[v], io.model_columns(c, stage, v)
                 signature = io.value_digest(dict(contract=io.value_digest(c), phase=phase, stage=stage, variant=v,
                     samples=sample_hashes[stage], features=frame_digest(frame[columns]), config=c["champions"][stage]["config"]))
                 model_path, marker = folder / f"{stage}_{v}.pkl", folder / f"{stage}_{v}.json"
@@ -212,7 +212,14 @@ def fit_phase(output, phase):
                             seed=c.get("seed",20261010), max_iter=c.get("max_iter",5000), tol=c.get("tol",1e-4))
                         io.require(audit.get("effective_weights_sha256") == weight_hash, "Variant changed effective label weights")
                     io.require(audit.get("converged") is True, "Nonconverged candidate cannot publish: " + stage + "/" + v)
-                    spec.update(contract_variant=v, columns=columns, stage=stage, training_phase=phase,
+                    # A keeps its original columns and pipeline. Reordering only
+                    # column metadata would change the meaning of fitted weights.
+                    io.require(list(spec["columns"]) == columns, "Fitted model input order changed")
+                    from contract_inference import validate_spec_columns
+                    spec = dict(spec, contract_variant=v)
+                    column_proof = validate_spec_columns(spec, stage, columns, audit)
+                    spec.update(input_columns_sha256=column_proof["columns_sha256"],
+                                contract_variant=v, stage=stage, training_phase=phase,
                                 feature_group="feature_contract_"+v, sample_manifest_sha256=sample_hashes[stage])
                     io.atomic_pickle(model_path, spec)
                     io.atomic_json(marker, dict(signature=signature, sha256=io.digest(model_path), audit=audit))
@@ -222,10 +229,11 @@ def fit_phase(output, phase):
                 audits.append(dict(phase=phase, stage=stage, variant=v, columns=len(columns), rows=len(frame),
                     sample_manifest_sha256=sample_hashes[stage], source_training_rows_sha256=old_hashes[stage],
                     feature_matrix_sha256=frame_digest(frame[columns]), training_rows_sha256=frame_digest(frame),
+                    model_columns=columns, model_columns_sha256=spec["input_columns_sha256"],
                     effective_weights_sha256=weight_hash, model_sha256=io.digest(model_path), training_audit=audit))
                 print(f"[contract fit] {phase}/{stage}/{v} rows={len(frame)} columns={len(columns)} converged=True", flush=True)
         io.atomic_pickle(folder / "models.pkl", dict(schema="feature_contract_models_v1", phase=phase, models=models,
-            contract_sha256=io.value_digest(c), feature_schema=schema_manifest(), runtime_versions=io.versions()))
+            contract_sha256=io.value_digest(c), feature_schema=c.get("feature_schema", schema_manifest()), runtime_versions=io.versions()))
         runtime = output / "runtime"
         runtime.mkdir(parents=True, exist_ok=True)
         for source in (Path(c["legacy_dir"]) / "model_backends.py", Path(__file__).parent / "contract_features.py"):
@@ -259,5 +267,6 @@ def load_phase(output, phase):
     io.require(bundle["contract_sha256"] == io.value_digest(c) and bundle["phase"] == phase, "Wrong model package")
     for v in VARIANTS:
         for stage in ("S2", "S3"):
-            io.require(bundle["models"][v][stage]["columns"] == columns_for(stage,v), "Inference columns/order changed")
+            from contract_inference import validate_spec_columns
+            validate_spec_columns(bundle["models"][v][stage], stage, io.model_columns(c, stage, v))
     return bundle["models"], audit

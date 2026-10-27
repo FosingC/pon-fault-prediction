@@ -188,9 +188,10 @@ def prepare(output, source_run, m1_run, legacy_dir, next_dir, followup_dir, batc
         inputs[str(source / name)] = digest(source / name)
     for name in ("next_contract.json", "model_sets.pkl", "fit_audit.json"):
         inputs[str(Path(paths["m1_run"]) / name)] = digest(Path(paths["m1_run"]) / name)
-    inventory = {}
+    inventory, base_orders, column_audits = {}, {}, {}
+    from contract_inference import validate_spec_columns
     for phase in PHASES:
-        inventory[phase] = {}
+        inventory[phase], column_audits[phase] = {}, {}
         manifest = None
         if phase != "preaug":
             manifest_path = source / "models" / phase / "manifest.json"
@@ -212,7 +213,12 @@ def prepare(output, source_run, m1_run, legacy_dir, next_dir, followup_dir, batc
                 entry["source_training_rows_sha256"] = manifest["training_rows_sha256"][stage]
                 with path.open("rb") as stream:
                     spec = pickle.load(stream)
-            require(list(spec["columns"]) == columns_for(stage, "A"), "Champion input differs from frozen A schema: " + stage)
+            # The extractor frame order is not necessarily the fitted pipeline order.
+            # Validate the complete feature set before freezing the source order.
+            actual_columns = columns_for(stage, "A", spec["columns"])
+            if stage not in base_orders:
+                base_orders[stage] = actual_columns
+            require(actual_columns == base_orders[stage], "Champion input order differs between phases: " + phase + "/" + stage)
             require(spec.get("kind", "logistic") == "logistic", "A-D isolates features on the existing logistic champions")
             model = spec["pipeline"].named_steps["model"]
             require(np.isclose(float(model.C), float(champions[stage]["config"]["C"])), "Champion C is inconsistent")
@@ -223,14 +229,17 @@ def prepare(output, source_run, m1_run, legacy_dir, next_dir, followup_dir, batc
                 fits = [a for a in refit["fits"] if a["stage"] == stage and a["name"] == champions[stage]["name"]]
                 require(len(fits) == 1 and fits[0].get("converged") is True, "Original preaug champion did not converge")
                 entry["audit"] = fits[0]
+            column_audits[phase][stage] = validate_spec_columns(spec, stage, base_orders[stage], entry["audit"])
             inventory[phase][stage] = entry
     full = data["candidates"]
-    c = dict(schema="splitter_feature_contract_v1", **paths, batch_size=int(batch_size), seed=20261010,
+    resolved_schema = schema_manifest(base_orders)
+    c = dict(implementation_version="1.1", schema="splitter_feature_contract_v1", **paths, batch_size=int(batch_size), seed=20261010,
              max_iter=5000, tol=1e-4, champions=champions, controls=inventory,
              frozen_inputs=inputs, legacy_code=data["runtime"].common.code_hashes(),
              next_code=code_hashes(paths["next_dir"]), followup_code=code_hashes(paths["followup_dir"]),
              engine_files=engine_files(data), code_sha256=code_hashes(), runtime_versions=versions(),
-             feature_schema=schema_manifest(), feature_schema_sha256=value_digest(schema_manifest()),
+             feature_schema=resolved_schema, feature_schema_sha256=value_digest(resolved_schema),
+             model_input_columns=resolved_schema["model_input_columns"], source_column_audits=column_audits,
              training_membership_sha256=value_digest([membership(g) for g in groups]),
              candidate_membership_sha256=value_digest([membership(g) for g in full]),
              candidate_order_sha256=value_digest([(g["object_id"], g["stage"]) for g in full]),
@@ -301,6 +310,19 @@ def load_control(data, phase, stage):
                 "Control fold/sample provenance changed")
         audit = dict(entry["audit"], source_model_sha256=entry["sha256"],
                      source_training_rows_sha256=entry["source_training_rows_sha256"])
-    from contract_features import columns_for
-    require(list(spec["columns"]) == columns_for(stage, "A"), "Control schema changed")
+    from contract_inference import validate_spec_columns
+    validate_spec_columns(spec, stage, model_columns(c, stage, "A"), audit)
     return spec, audit
+
+
+def model_columns(contract, stage, variant):
+    """Read the frozen control order; defaults only support local canonical fixtures."""
+    from contract_features import columns_for
+    schema = contract.get("model_input_columns")
+    if schema is None:
+        schema = contract.get("feature_schema", {}).get("model_input_columns")
+    if schema is None:
+        return columns_for(stage, variant)
+    actual = list(schema[stage][variant])
+    require(actual == columns_for(stage, variant, schema[stage]["A"]), "Frozen model schema changed")
+    return actual

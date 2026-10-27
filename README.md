@@ -61,3 +61,8 @@
 已新增独立的[实验代码与服务器运行说明](experiments/splitter_feature_contract_experiment/README.md)：A 原冠军、B 窗口修正、C 数值可用性、D 组合。冻结原训练样本/标签/权重和冠军参数，原模型/缓存只读，S2/S3 分别评价。先两时刻核对，再滚动事件验证，冻结选择后做 August 开发回放，无每日硬限额。
 
 [实现审核记录](docs/FEATURE_CONTRACT_EXPERIMENT_IMPLEMENTATION_20261027.md)记录 24 项本地测试、144 对象旧引擎逐值对照、续跑保护和服务器待验范围。尚无新的真实命中率结论。完整服务器缓存是否足够由训练窗口审计确认，不预设全量训练窗口已缓存。
+
+
+### 特征口径实验 v1.1 列顺序修复
+
+修复 prepare 的 S3 schema 报错：旧冠军按每个指标的 affected/peer/contrast 交错排列，新提取器按通道分组。现按原模型实际顺序冻结、训练和加载，A 保留原 pipeline/columns，C/D 仅尾部追加质量列；保留缺列、重复列及模型输入名/审计哈希检查。[修复记录](docs/FEATURE_CONTRACT_COLUMN_ORDER_FIX_20261027.md)包含历史审核证据及 32 项本地回归测试结果。此次 prepare 失败在写入契约前，替换代码后可重跑原命令；已成功冻结的旧输出另建目录保留。

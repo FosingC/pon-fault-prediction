@@ -98,19 +98,35 @@ def _variant(value: str) -> str:
     return value
 
 
-def columns_for(stage: str, variant: str) -> list[str]:
-    """Return model input columns for an S2 or S3 candidate."""
+def columns_for(stage: str, variant: str, base_columns=None) -> list[str]:
+    """Resolve model input order separately from the extractor frame layout.
+
+    Frozen pipelines may use key-interleaved affected/peer/contrast columns.
+    Keep that exact order; only the feature set is fixed by this module.
+    """
     variant = _variant(variant)
     if stage not in ("S2", "S3"):
         raise ValueError(f"stage must be 'S2' or 'S3', got {stage!r}")
-    if stage == "S2":
-        columns = [f"affected__{key}" for key in BASE_KEYS]
-        if variant in ("C", "D"):
-            columns.extend(f"affected__{key}" for key in QUALITY_KEYS)
-        return columns
-    columns = list(BASE_COLUMNS)
+    expected = [f"affected__{key}" for key in BASE_KEYS] if stage == "S2" else list(BASE_COLUMNS)
+    if base_columns is None:
+        columns = list(expected)
+    else:
+        if isinstance(base_columns, (str, bytes)):
+            raise ValueError("Frozen model columns must be an ordered list of names")
+        columns = list(base_columns)
+        if not all(isinstance(c, str) for c in columns):
+            raise ValueError("Frozen model columns must contain only string names")
+        if len(columns) != len(set(columns)):
+            raise ValueError(f"Duplicate frozen {stage} model columns")
+        missing, extra = sorted(set(expected)-set(columns)), sorted(set(columns)-set(expected))
+        if missing or extra:
+            raise ValueError(f"Frozen {stage} feature set differs: expected={len(expected)}, actual={len(columns)}, "
+                             f"missing={missing[:8]}, unexpected={extra[:8]}")
     if variant in ("C", "D"):
-        columns.extend(QUALITY_COLUMNS)
+        if stage == "S2":
+            columns.extend(f"affected__{key}" for key in QUALITY_KEYS)
+        else:
+            columns.extend(QUALITY_COLUMNS)
     return columns
 
 
@@ -124,7 +140,7 @@ def _window_columns(variant: str) -> dict[str, np.ndarray]:
     }
 
 
-def schema_manifest() -> dict:
+def schema_manifest(base_columns_by_stage=None) -> dict:
     """Describe the exact public schema, formulas, windows, and raw inputs."""
     windows = {}
     for variant in VARIANTS:
@@ -176,8 +192,10 @@ def schema_manifest() -> dict:
             variant: list(BASE_COLUMNS) + (list(QUALITY_COLUMNS) if variant in ("C", "D") else [])
             for variant in VARIANTS
         },
+        "model_input_order_source": "extractor_default" if base_columns_by_stage is None else "frozen_source_control",
         "model_input_columns": {
-            stage: {variant: columns_for(stage, variant) for variant in VARIANTS}
+            stage: {variant: columns_for(stage, variant, None if base_columns_by_stage is None else base_columns_by_stage[stage])
+                    for variant in VARIANTS}
             for stage in ("S2", "S3")
         },
         "formulae": {

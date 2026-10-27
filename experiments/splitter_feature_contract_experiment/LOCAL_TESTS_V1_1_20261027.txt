@@ -1,0 +1,69 @@
+test_a_matches_frozen_reference_for_all_186_columns (test_contract_features.ContractFeatureTests.test_a_matches_frozen_reference_for_all_186_columns) ... ok
+test_b_uses_complete_left_closed_bands_and_c_is_exact_a_prefix (test_contract_features.ContractFeatureTests.test_b_uses_complete_left_closed_bands_and_c_is_exact_a_prefix) ... ok
+test_column_contract_and_manifest (test_contract_features.ContractFeatureTests.test_column_contract_and_manifest) ... ok
+test_input_and_candidate_contract_rejects_invalid_values (test_contract_features.ContractFeatureTests.test_input_and_candidate_contract_rejects_invalid_values) ... ok
+test_negative_deltas_are_preserved_and_empty_cohorts_keep_contract (test_contract_features.ContractFeatureTests.test_negative_deltas_are_preserved_and_empty_cohorts_keep_contract) ... ok
+test_quality_counts_missing_baselines_pairs_and_single_samples (test_contract_features.ContractFeatureTests.test_quality_counts_missing_baselines_pairs_and_single_samples) ... ok
+test_ragged_batches_and_cell_budgets_produce_identical_frames (test_contract_features.ContractFeatureTests.test_ragged_batches_and_cell_budgets_produce_identical_frames) ... ok
+test_cache_change_invalidates_reuse (test_contract_pipeline.PipelineTests.test_cache_change_invalidates_reuse) ... [contract training bank] 1/1 2026-01-10 12:00:00 rows=24 A-D shared
+ok
+test_frozen_samples_train_load_and_resume_with_same_scores (test_contract_pipeline.PipelineTests.test_frozen_samples_train_load_and_resume_with_same_scores) ... [contract training bank] 1/1 2026-01-10 12:00:00 rows=24 A-D shared
+[contract fit] july/S2/A rows=12 columns=62 converged=True
+[contract fit] july/S2/B rows=12 columns=62 converged=True
+[contract fit] july/S2/C rows=12 columns=90 converged=True
+[contract fit] july/S2/D rows=12 columns=90 converged=True
+[contract fit] july/S3/A rows=12 columns=186 converged=True
+[contract fit] july/S3/B rows=12 columns=186 converged=True
+[contract fit] july/S3/C rows=12 columns=270 converged=True
+[contract fit] july/S3/D rows=12 columns=270 converged=True
+ok
+test_independent_package_loads_in_fresh_process_without_old_engines (test_contract_pipeline.PipelineTests.test_independent_package_loads_in_fresh_process_without_old_engines) ... [contract training bank] 1/1 2026-01-10 12:00:00 rows=24 A-D shared
+[contract fit] july/S2/A rows=12 columns=62 converged=True
+[contract fit] july/S2/B rows=12 columns=62 converged=True
+[contract fit] july/S2/C rows=12 columns=90 converged=True
+[contract fit] july/S2/D rows=12 columns=90 converged=True
+[contract fit] july/S3/A rows=12 columns=186 converged=True
+[contract fit] july/S3/B rows=12 columns=186 converged=True
+[contract fit] july/S3/C rows=12 columns=270 converged=True
+[contract fit] july/S3/D rows=12 columns=270 converged=True
+[independent models] /private/var/folders/8t/3_640bb51v98c57s6884whb80000gn/T/tmp95xxqhdz/new_experiment/inference_packages/july_89840dede7b8d506.zip
+ok
+test_legacy_interleaved_training_resume_preserves_original_A_predictions (test_contract_pipeline.PipelineTests.test_legacy_interleaved_training_resume_preserves_original_A_predictions) ... [contract training bank] 1/1 2026-01-10 12:00:00 rows=24 A-D shared
+[contract fit] july/S2/A rows=12 columns=62 converged=True
+[contract fit] july/S2/B rows=12 columns=62 converged=True
+[contract fit] july/S2/C rows=12 columns=90 converged=True
+[contract fit] july/S2/D rows=12 columns=90 converged=True
+[contract fit] july/S3/A rows=12 columns=186 converged=True
+[contract fit] july/S3/B rows=12 columns=186 converged=True
+[contract fit] july/S3/C rows=12 columns=270 converged=True
+[contract fit] july/S3/D rows=12 columns=270 converged=True
+ok
+test_mismatched_original_A_blocks_bank (test_contract_pipeline.PipelineTests.test_mismatched_original_A_blocks_bank) ... ok
+test_missing_window_never_drops_frozen_rows (test_contract_pipeline.PipelineTests.test_missing_window_never_drops_frozen_rows) ... ok
+test_new_fold_cannot_change_same_sample_metadata (test_contract_pipeline.PipelineTests.test_new_fold_cannot_change_same_sample_metadata) ... ok
+test_nonconverged_models_cannot_publish (test_contract_pipeline.PipelineTests.test_nonconverged_models_cannot_publish) ... [contract training bank] 1/1 2026-01-10 12:00:00 rows=24 A-D shared
+[contract fit] july/S2/A rows=12 columns=62 converged=True
+ok
+test_source_row_drop_is_detected (test_contract_pipeline.PipelineTests.test_source_row_drop_is_detected) ... [contract training bank] 1/1 2026-01-10 12:00:00 rows=24 A-D shared
+ok
+test_changed_checkpoint_never_reused (test_contract_pipeline.SelectionTests.test_changed_checkpoint_never_reused) ... ok
+test_exact_tie_keeps_A_and_loss_blocks_promotion (test_contract_pipeline.SelectionTests.test_exact_tie_keeps_A_and_loss_blocks_promotion) ... ok
+test_first_prepare_rejects_existing_nonempty_output (test_contract_pipeline.SelectionTests.test_first_prepare_rejects_existing_nonempty_output) ... ok
+test_nearest_preOM_anchor_is_strict_and_leads_are_distinct (test_contract_pipeline.SelectionTests.test_nearest_preOM_anchor_is_strict_and_leads_are_distinct) ... ok
+test_readonly_roots_are_protected (test_contract_pipeline.SelectionTests.test_readonly_roots_are_protected) ... ok
+test_selection_rechecks_current_primary_cache (test_contract_pipeline.SelectionTests.test_selection_rechecks_current_primary_cache) ... ok
+test_selection_uses_two_complete_rolling_and_july_only (test_contract_pipeline.SelectionTests.test_selection_uses_two_complete_rolling_and_july_only) ... ok
+test_unpaired_event_denominator_blocks_selection (test_contract_pipeline.SelectionTests.test_unpaired_event_denominator_blocks_selection) ... ok
+test_gaps_censor_streaks_and_unmatched_is_not_false_positive (test_contract_workload.WorkloadTests.test_gaps_censor_streaks_and_unmatched_is_not_false_positive) ... ok
+test_missing_extra_or_duplicate_columns_remain_errors (test_source_column_order.ColumnOrderTests.test_missing_extra_or_duplicate_columns_remain_errors) ... ok
+test_no_feature_name_attribute_uses_verified_audit_hash (test_source_column_order.ColumnOrderTests.test_no_feature_name_attribute_uses_verified_audit_hash) ... ok
+test_relabeling_pipeline_order_remains_an_error (test_source_column_order.ColumnOrderTests.test_relabeling_pipeline_order_remains_an_error) ... ok
+test_resolved_schema_preserves_source_order_for_all_variants (test_source_column_order.ColumnOrderTests.test_resolved_schema_preserves_source_order_for_all_variants) ... ok
+test_source_order_matches_recorded_champion_audit_hash (test_source_column_order.ColumnOrderTests.test_source_order_matches_recorded_champion_audit_hash) ... ok
+test_prepare_and_load_control_keep_interleaved_source_order (test_source_column_order.PrepareSourceOrderTests.test_prepare_and_load_control_keep_interleaved_source_order) ... ok
+test_prepare_still_rejects_metadata_pipeline_order_mismatch (test_source_column_order.PrepareSourceOrderTests.test_prepare_still_rejects_metadata_pipeline_order_mismatch) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 2.942s
+
+OK

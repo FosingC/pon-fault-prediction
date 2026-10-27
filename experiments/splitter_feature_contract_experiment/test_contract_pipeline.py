@@ -77,6 +77,14 @@ class Fixture:
         self.controls={}
         for stage,frame in self.frames.items():
             self.controls[stage]=self.backend.fit_model(frame,f.columns_for(stage,'A'),'logistic',dict(C=.001))
+    def use_interleaved_source(self):
+        orders=dict(S2=f.columns_for('S2','A'),
+            S3=[prefix+'__'+key for key in f.BASE_KEYS for prefix in ('affected','peer','contrast')])
+        self.c['feature_schema']=f.schema_manifest(orders)
+        self.c['model_input_columns']=self.c['feature_schema']['model_input_columns']
+        for stage,frame in self.frames.items():
+            self.controls[stage]=self.backend.fit_model(frame,orders[stage],'logistic',dict(C=.001))
+
     def rows(self, output, phase, stage):
         return self.frames[stage].copy()
     def status(self, output, anchor):
@@ -121,8 +129,9 @@ class PipelineTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'overwritten'):
             training.load_phase(self.output,'july')
     def test_independent_package_loads_in_fresh_process_without_old_engines(self):
+        self.x.use_interleaved_source()
         self.x.data.update(candidates=self.x.groups,keys=[str(i) for i in range(24)])
-        self.x.c.update(feature_schema=f.schema_manifest(),
+        self.x.c.update(feature_schema=self.x.c["feature_schema"],
             candidate_membership_sha256=io.value_digest([io.membership(g) for g in self.x.groups]),
             keys_sha256=io.value_digest(self.x.data['keys']))
         training.prepare_training_bank(self.output)
@@ -137,6 +146,26 @@ class PipelineTests(unittest.TestCase):
         result=subprocess.run([sys.executable,'-I','-B','-c',script,str(unpack)],capture_output=True,text=True)
         self.assertEqual(result.returncode,0,result.stderr)
         self.assertIn('independent inference passed',result.stdout)
+
+    def test_legacy_interleaved_training_resume_preserves_original_A_predictions(self):
+        self.x.use_interleaved_source()
+        training.prepare_training_bank(self.output)
+        training.fit_phase(self.output,'july')
+        models,_=training.load_phase(self.output,'july')
+        scores,_=score_arrays(self.x.offline,self.x.present,self.x.groups,models)
+        for stage,old in self.x.controls.items():
+            oldspec,_=old
+            expected_columns=self.x.c['model_input_columns'][stage]['A']
+            for v in f.VARIANTS:
+                self.assertEqual(models[v][stage]['columns'],self.x.c['model_input_columns'][stage][v])
+            frame=self.x.frames[stage]
+            expected=oldspec['pipeline'].predict_proba(frame[expected_columns])[:,1]
+            mask=np.asarray([g['stage']==stage for g in self.x.groups])
+            np.testing.assert_array_equal(scores['A'][mask],expected)
+            np.testing.assert_array_equal(models['A'][stage]['pipeline'].named_steps['model'].coef_,
+                                          oldspec['pipeline'].named_steps['model'].coef_)
+        self.assertEqual(training.fit_phase(self.output,'july')['model_sha256'],
+                         training.load_phase(self.output,'july')[1]['model_sha256'])
 
     def test_missing_window_never_drops_frozen_rows(self):
         self.x.available=False
