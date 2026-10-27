@@ -1,0 +1,105 @@
+{
+  "source": "/Users/fosingchan/Downloads/feature_engine.py",
+  "sha256": "38a18c72f28babce38f3394329cdd913f32fec6bab9b0721b10aa1243f292a79",
+  "scope": "Synthetic tests of _padded_features only. No actual baseline_once/cohort_features implementation was available.",
+  "injected_constants": {
+    "CURRENT_BANDS": {
+      "0-1h": [
+        -60,
+        0
+      ],
+      "1-2h": [
+        -120,
+        -60
+      ],
+      "2-4h": [
+        -240,
+        -120
+      ],
+      "4-6h": [
+        -360,
+        -240
+      ]
+    },
+    "AVAILABILITY_SIGNALS": [
+      "offline_delta_median",
+      "offline_delta_positive_fraction",
+      "offline_reset_fraction"
+    ],
+    "STATS": [
+      "last",
+      "median",
+      "max",
+      "min"
+    ]
+  },
+  "cases": [
+    {
+      "case": "negative_deviation_preserved",
+      "deviation": -10.0,
+      "below_baseline_fraction": 1.0
+    },
+    {
+      "case": "complete_present_window",
+      "recent_hour_coverage": 0.75,
+      "other_band_coverage": 1.0,
+      "current_band_assumption": {
+        "0-1h": [
+          -60,
+          0
+        ],
+        "1-2h": [
+          -120,
+          -60
+        ],
+        "2-4h": [
+          -240,
+          -120
+        ],
+        "4-6h": [
+          -360,
+          -240
+        ]
+      }
+    },
+    {
+      "case": "present_rows_but_counter_missing",
+      "observed_24h": 1,
+      "last_delta": null,
+      "coverage": 0.75
+    },
+    {
+      "case": "present_counter_but_baseline_missing",
+      "observed_24h": 1,
+      "last_delta": null
+    },
+    {
+      "case": "one_of_two_baselines_missing",
+      "valid_pair_delta": 1.0,
+      "positive_fraction_over_present_onus": 0.5,
+      "fraction_over_comparable_onus": 1.0
+    },
+    {
+      "case": "finite_counter_on_present_false_conditional",
+      "positive_fraction": 2.0,
+      "assumption": "Only relevant if input caches allow finite offline where present is false; not established for submitted caches."
+    },
+    {
+      "case": "last_is_last_finite_within_band",
+      "last_delta": 2.0,
+      "delta_actual_age_minutes": 45,
+      "present_row_latest_age_minutes": 15
+    }
+  ],
+  "d2_crosscheck": {
+    "source": "d2_review_20261026T144336Z_58996320.zip",
+    "archive_sha256": "9e5c7af73c2a72d95e9fd9ba8b913922352ddc547db7c140fb25d3f1086aeb9e",
+    "member": "d2_cohort_features.csv.gz",
+    "member_sha256": "c4db42558fdbc9852f7b58d1039524ff9b9b995567c189d16106b57070673be0",
+    "feature_rows": 4824,
+    "column": "affected__0-1h__coverage_fraction",
+    "maximum": 0.75,
+    "rows_equal_075": 1557,
+    "rows_equal_1": 0
+  }
+}
