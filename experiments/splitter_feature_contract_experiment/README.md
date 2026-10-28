@@ -89,6 +89,21 @@ bank 保存各折并集，避免重新计算重叠月份样本。fit 单独保�
 
 第二步完整通过、审核日志和成本后：
 
+当前冻结版本的重复 `select` 存在 JSON tuple/list 比较缺陷。screen 已生成选择后，先使用现有只读校验，不重复执行 select 或 screen：
+
+```bash
+python3 -B - <<'PY'
+import json
+import sys
+sys.path.insert(0, "splitter_feature_contract_experiment")
+from contract_replay import load_selection
+selection = load_selection("run_feature_contract_v1")
+print("[selection verified]", json.dumps(selection["choices"], ensure_ascii=False))
+PY
+```
+
+无报错且输出 `[selection verified]` 后运行下方 confirm。若失败，保留输出并 collect，不能删除选择文件或更新封印。详见[续跑审核记录](https://github.com/FosingC/pon-fault-prediction/blob/main/docs/FEATURE_SELECTION_RESUME_AUDIT_20261028.md)。
+
 ```bash
 nohup python3 -B splitter_feature_contract_experiment/run_feature_contract.py confirm --output run_feature_contract_v1 --workers 2 > run_feature_contract_confirm.txt 2>&1 &
 ```
