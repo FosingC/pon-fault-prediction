@@ -1,0 +1,21 @@
+{
+  "schema": "feature_contract_review_followup_20261031",
+  "files": {
+    "README.md": "51c05857444cbe852cc8de703772e85c5d9d0891d59508b71942cc93888721f5",
+    "REVIEW_20261031.md": "21183e114aaacfc62d5118f422079153c4eb9b69c4c4d07139b5a30207a15a0a",
+    "audit_checks.json": "fcb4e25eda9a3e7c33d4285afbd506ff3b4e08724b4c6772e7fc2af298c61671",
+    "august_all_85_event_audit.csv": "8ce701c0db0ff838af1cfb23116102d4a82a62b22ea190de4e00c32cbe175e4b",
+    "august_confirmation_times.csv": "369ced44a91bd2430d1bb0099029f1b302bc721e4dc83a3b1a71456565d86d32",
+    "august_fixed_lead_coverage.csv": "6803a6763bc3349f7c54d8b04f94e71a5518e685b512955f746ab7f05a088db9",
+    "august_mapped_misses_29.csv": "f7378175f6528a9e462969275f5a914827913394fb585e71913608e60cab919a",
+    "august_unresolved_20.csv": "fd361cab3b4e1771b54cc44a7e2d910b618f74ed82314f4d72da9a7c379d0f99",
+    "followup/PROGRESSION_PLAN_20261031.md": "d6ed9ddf70cd82e5320ab555365381cc4674f4e550ee63e7728e64fa829460d3",
+    "followup/manual_mapping_review_21.csv": "83a9c08fcf442b82eb36e471e54aa6f078b3ccb0b52206a5bf7b1dfaae63bab0",
+    "followup/no_observation_queue_7.csv": "c0aad5ef791f9ea6bac934ba4471f656933c65b276bf4b4a454b8b74cf72474e",
+    "followup/signal_diagnosis_queue_22.csv": "4248957fc7164b20d119264076bb223f8f38882e081cce8004c7fea94671f66c",
+    "paired_changes_top50.csv": "fa3f146b0661762077c746165f5370ab7ea93e94f772b2e98c410da0c5288f85",
+    "summary.json": "8e850edc0bf456a317b25e2f77d9e486027c46c67b78268c715c9a68132cdeb7",
+    "variant_coverage.csv": "17f4cefb84e3d50dcea4d24413a37db4ed3a11b894ded583dfa92a6e10a324a2"
+  },
+  "runtime_code_changed": false
+}
