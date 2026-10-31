@@ -1,0 +1,33 @@
+{
+  "review_manifest_files_passed": 268,
+  "review_manifest_files_expected": 268,
+  "zip_members": 269,
+  "score_audit_exports_passed": 183,
+  "score_audit_exports_expected": 183,
+  "latest_pointer_signatures_passed": 12,
+  "selection_seal_matches": true,
+  "selection_contract_hash_matches": true,
+  "selection_input_hashes_match": true,
+  "selection_report_independently_recomputed": true,
+  "source_hashes_explained_by_CRLF": 8,
+  "source_hashes_expected": 8,
+  "fit_metadata_crosschecks_passed": 40,
+  "fit_metadata_expected": 40,
+  "all_fit_audits_converged": true,
+  "month_expected_anchors": 2976,
+  "month_committed_anchors": 2976,
+  "month_exact_15minute_grid": true,
+  "mapped_event_denominator_formal": 64,
+  "all_event_denominator_formal": 84,
+  "mapped_event_denominator_calendar": 65,
+  "all_event_denominator_calendar": 85,
+  "formal_selected_and_A_rank_and_hit_exports_match": true,
+  "two_point_time_is_first_not_confirmation": true,
+  "confirmation_delay_minutes": 15,
+  "reviewer_boundaries": [
+    "No model pickle loaded",
+    "No raw loaded",
+    "No server execution",
+    "No input files modified"
+  ]
+}

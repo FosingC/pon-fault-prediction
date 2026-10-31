@@ -1,0 +1,112 @@
+{
+  "selection": {
+    "S2": "A",
+    "S3": "A"
+  },
+  "review_zip_sha256": "7097b6775ae6a891731dc59b15a833edc2ad9fceeefa112843ca29984cbffa96",
+  "log_sha256": "88d3d6d05e265d4aefcd1590736c01c49a7217bbf684471785b7d757f9c7a3b0",
+  "calendar_events": 85,
+  "formal_events": 84,
+  "calendar_categories": {
+    "hit_top50": 36,
+    "miss_with_observation": 22,
+    "unresolved_label_or_topology": 20,
+    "miss_all_targets_no_observation": 7
+  },
+  "calendar_topk": {
+    "10": 14,
+    "20": 20,
+    "50": 36
+  },
+  "formal_topk": {
+    "10": 14,
+    "20": 20,
+    "50": 36
+  },
+  "full_month_grid_exact": true,
+  "selected_matches_A": true,
+  "timing_seconds": {
+    "count": 2976.0,
+    "mean": 134.49213702728179,
+    "std": 5.183254355400365,
+    "min": 120.32616160623728,
+    "50%": 133.70216545742005,
+    "95%": 145.27462215325795,
+    "99%": 155.25963599944953,
+    "max": 165.1080552493222
+  },
+  "maximum_worker_peak_rss_mb": 3407.52734375,
+  "progression": [
+    {
+      "stage": "S2",
+      "mapped_events": 27,
+      "improved_60_to_nearest": 16,
+      "same_60_to_nearest": 1,
+      "worsened_60_to_nearest": 10
+    },
+    {
+      "stage": "S3",
+      "mapped_events": 37,
+      "improved_60_to_nearest": 28,
+      "same_60_to_nearest": 1,
+      "worsened_60_to_nearest": 8
+    }
+  ],
+  "entries": [
+    {
+      "stage": "S2",
+      "top_k": 10,
+      "mapped_stage_events": 27,
+      "any_entry_6h": 16,
+      "consecutive_two": 9,
+      "left_censored": 3
+    },
+    {
+      "stage": "S2",
+      "top_k": 20,
+      "mapped_stage_events": 27,
+      "any_entry_6h": 16,
+      "consecutive_two": 10,
+      "left_censored": 3
+    },
+    {
+      "stage": "S2",
+      "top_k": 50,
+      "mapped_stage_events": 27,
+      "any_entry_6h": 18,
+      "consecutive_two": 11,
+      "left_censored": 3
+    },
+    {
+      "stage": "S3",
+      "top_k": 10,
+      "mapped_stage_events": 37,
+      "any_entry_6h": 8,
+      "consecutive_two": 5,
+      "left_censored": 1
+    },
+    {
+      "stage": "S3",
+      "top_k": 20,
+      "mapped_stage_events": 37,
+      "any_entry_6h": 11,
+      "consecutive_two": 7,
+      "left_censored": 3
+    },
+    {
+      "stage": "S3",
+      "top_k": 50,
+      "mapped_stage_events": 37,
+      "any_entry_6h": 24,
+      "consecutive_two": 9,
+      "left_censored": 3
+    }
+  ],
+  "limitations": [
+    "development confirmation only",
+    "current topology substitutes history",
+    "raw arrays and model weights omitted from review; not independently rerun",
+    "individual worker RSS is not full machine simultaneous peak memory",
+    "unmatched known OM does not establish a false alarm"
+  ]
+}
