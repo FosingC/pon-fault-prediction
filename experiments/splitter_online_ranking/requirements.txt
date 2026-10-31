@@ -1,0 +1,6 @@
+# Install exact versions from the frozen inference_manifest.json at deployment.
+# Runtime package intentionally does not pin/modify the server environment here.
+numpy
+pandas
+scikit-learn
+threadpoolctl

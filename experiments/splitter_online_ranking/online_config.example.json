@@ -1,0 +1,31 @@
+{
+  "model_package": "/home/dt/pon-fault-prediction/work/kc_new/full_network_reverse_relation_store_bundle/run_feature_contract_v1/inference_packages/preaug_7f6674b6f1be5009.zip",
+  "raw_root": "/home/dt/pon-fault-prediction/data/uni",
+  "uim_path": "/home/dt/pon-fault-prediction/data/uim/uim.csv",
+  "api_config": "/home/dt/pon-fault-prediction/secure/topology_api_config.json",
+  "bootstrap_topology_db": "/home/dt/pon-fault-prediction/work/kc_new/full_network_reverse_relation_store_bundle/splitter_topology_multimonth/topology_store/topology_history.sqlite3",
+  "bootstrap_namespace": null,
+  "api_namespace": "pon-production",
+  "state_dir": "/home/dt/pon-fault-prediction/production/splitter_online_ranking",
+  "timezone": "Asia/Shanghai",
+  "runtime": {
+    "workers": 2,
+    "scan_seconds": 30,
+    "stability_seconds": 60,
+    "completion_marker_suffix": null,
+    "raw_lookback_hours": 24.25,
+    "cache_retention_days": 7,
+    "chunk_rows": 200000,
+    "feature_batch_size": 2048,
+    "top_k": 50
+  },
+  "topology": {
+    "refresh_interval_hours": 96,
+    "retry_interval_minutes": 15,
+    "workers": 2,
+    "global_rps": 1.0,
+    "retries": 3,
+    "batch_pons": 50,
+    "reverse_expand": true
+  }
+}

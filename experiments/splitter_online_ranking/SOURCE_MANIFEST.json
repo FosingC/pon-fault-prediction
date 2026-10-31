@@ -1,0 +1,88 @@
+{
+  "package": "splitter_online_ranking",
+  "version": "1.0.0",
+  "generated_at_utc": "2026-10-31T03:27:24+00:00",
+  "included_file_count": 15,
+  "provenance": {
+    "online_runtime": "New independent implementation for the approved PON/Splitter online ranking plan.",
+    "topology_collector": "Vendored from splitter_topology_multimonth/topology_collect.py, legacy_mapper.py, and splitter_parser.py. topology_collect.py adds a shared limiter hook so the aggregate 1 RPS schedule persists across resumable batches.",
+    "model_runtime": "Loads frozen preprocessing, candidate snapshot and A weights at runtime from externally supplied preaug_7f6674b6f1be5009.zip. The model ZIP is deliberately not included, altered or repacked."
+  },
+  "files": [
+    {
+      "path": ".gitattributes",
+      "size_bytes": 71,
+      "sha256": "b1edd25aa79f399656c05da1f18a7b6793377f3767ac508c6fe4cdd74a9097b1"
+    },
+    {
+      "path": ".gitignore",
+      "size_bytes": 67,
+      "sha256": "0fa9922536c3044bffb2a99f599a670523e34891f2222f841794f604395862d0"
+    },
+    {
+      "path": "README_CN.md",
+      "size_bytes": 9744,
+      "sha256": "3a6e2d6c13384097f8b9b4f7825579dd26be5a298b407ab1f34198fa7d590491"
+    },
+    {
+      "path": "common.py",
+      "size_bytes": 6314,
+      "sha256": "22960e1fc2e5b820c5e9037b5c62d8e200b4c4905d71673dd02e5f29244c088c"
+    },
+    {
+      "path": "model_runtime.py",
+      "size_bytes": 4301,
+      "sha256": "0240650f844f9c4de4ef7d6427f5ea436a3850d3c2199bd56335811e96d44aa2"
+    },
+    {
+      "path": "online_config.example.json",
+      "size_bytes": 1212,
+      "sha256": "acb1796a96b273549eafe6a359d4b369e72d7f9558c23f19326c65a35fab666b"
+    },
+    {
+      "path": "online_scoring.py",
+      "size_bytes": 15130,
+      "sha256": "06f6259a3fbf52270a556224c8aa032986f0bac6a600bc2ed52eac9135aad4e2"
+    },
+    {
+      "path": "raw_slots.py",
+      "size_bytes": 23342,
+      "sha256": "d4924b79226e7e97d1c65bd1304686fa9c007d503524f40fbb3f68d4083a580d"
+    },
+    {
+      "path": "requirements.txt",
+      "size_bytes": 201,
+      "sha256": "7290a9ccb6f167307247766ffdb8776cab365828ed703869ec3ce77c286fa5d8"
+    },
+    {
+      "path": "run_online.py",
+      "size_bytes": 27336,
+      "sha256": "77d86c6bfdbb2a17a70f92614541cda0f062aaaba423ad96dafbdf632aefb992"
+    },
+    {
+      "path": "tests/test_online_core.py",
+      "size_bytes": 16435,
+      "sha256": "7a71ada8b0e32b56446eeccb636e3419e0decefa16c968d49efa3b20c8423f15"
+    },
+    {
+      "path": "topology_versions.py",
+      "size_bytes": 41427,
+      "sha256": "340c476c82d229e6e368137516d49d4a87f21b7edfe93c66ca3d6d360b90f1ea"
+    },
+    {
+      "path": "vendor/topology/legacy_mapper.py",
+      "size_bytes": 41972,
+      "sha256": "e54e64f05836b9d47edab29a5893ac2d121fd69f054a74b4b0889e57f6b9d1ac"
+    },
+    {
+      "path": "vendor/topology/splitter_parser.py",
+      "size_bytes": 2103,
+      "sha256": "35d6da3926cee047a08f1e10a58caede04fd651fe0eb8fe56bfff59fbf718743"
+    },
+    {
+      "path": "vendor/topology/topology_collect.py",
+      "size_bytes": 63088,
+      "sha256": "3340289c063a5fff9fd3eb09be975d46a65600eeb2bdba402f6d2c438758ee0e"
+    }
+  ]
+}
