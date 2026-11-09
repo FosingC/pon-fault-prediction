@@ -23,7 +23,7 @@
 
 建议使用与模型包 manifest 完全一致的 Python 3.11、NumPy、pandas 和 scikit-learn 版本。推理包会拒绝版本或源码哈希不一致的环境。raw 含 `.lzo` 时，服务器 PATH 还需有 `lzop`。
 
-将本目录放到 Linux 项目工作目录，复制配置模板并核对6个路径：模型 ZIP、raw 根目录、固定 UIM 压缩 CSV（例如 `uim_20251207.csv.gz`）、API 配置、只读旧拓扑数据库、独立生产 `state_dir`。`uim_path` 应指向具体日期的 `.csv.gz` 文件；程序会按 gzip 解压读取，冻结副本仍保留原始压缩字节。API token 放 API 配置引用的环境变量中，不写到本目录。
+将本目录放到 Linux 项目工作目录，复制配置模板并核对6个路径：模型 ZIP、raw 根目录、固定 UIM 压缩 CSV（例如 `uim_20251207.csv.gz`）、API 配置、只读旧拓扑数据库、独立生产 `state_dir`。`uim_path` 应指向具体日期的 `.csv.gz` 文件；程序会按 gzip 解压读取，冻结副本仍保留原始压缩字节。将 `api_config` 替换为服务器上实际存在的安全配置文件路径，模板中的 `/path/to/topology_api_config.json` 是占位值。API token 放 API 配置引用的环境变量中，不写到本目录。
 
 ```bash
 cp splitter_online_ranking/online_config.example.json online_config.json
@@ -31,6 +31,8 @@ python3 -B splitter_online_ranking/run_online.py verify-model --config online_co
 python3 -B splitter_online_ranking/run_online.py init --config online_config.json
 python3 -B splitter_online_ranking/run_online.py backfill --config online_config.json
 ```
+
+`verify-model` 只检查模型包和运行环境。`init` 还需要有效的 `api_config` 与只读拓扑数据库路径；必须先成功完成 `init`，再运行 `backfill`。`backfill` 不调用 API，但要求已有活动拓扑。
 
 `init` 不调用 API。它校验模型包、创建独立 SQLite/输出目录、导入相同 API namespace 下的旧 observations，并生成明确标记的 bootstrap 拓扑。首次完整拓扑刷新会从 watch 中启动；也可用以下命令手动开始或续跑：
 

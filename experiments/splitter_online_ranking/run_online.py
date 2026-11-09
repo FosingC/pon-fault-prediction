@@ -26,21 +26,33 @@ from topology_versions import (_import_old_observations, _load_collector, bootst
                                start_or_resume_refresh, topology_status)
 
 
-def _check_paths(cfg, require_model=True):
-    require(Path(cfg["raw_root"]).is_dir(), "raw_root does not exist: " + cfg["raw_root"])
-    require(Path(cfg["uim_path"]).is_file(), "uim_path does not exist: " + cfg["uim_path"])
-    require(Path(cfg["api_config"]).is_file(), "api_config does not exist: " + cfg["api_config"])
-    require(Path(cfg["bootstrap_topology_db"]).is_file(),
-            "bootstrap_topology_db does not exist: " + cfg["bootstrap_topology_db"])
-    raw_root = Path(cfg["raw_root"])
-    if next(raw_root.glob("*/olt_*_uni_port.csv.lzo"), None) is not None:
-        require(shutil.which("lzop") is not None, "Found .lzo raw data but lzop is not available on PATH")
+def _check_paths(cfg, *, require_model=True, require_raw=True, require_uim=False,
+                 require_api=False, require_bootstrap=False):
+    if require_raw:
+        require(Path(cfg["raw_root"]).is_dir(), "raw_root does not exist: " + cfg["raw_root"])
+        raw_root = Path(cfg["raw_root"])
+        if next(raw_root.glob("*/olt_*_uni_port.csv.lzo"), None) is not None:
+            require(shutil.which("lzop") is not None, "Found .lzo raw data but lzop is not available on PATH")
+    if require_uim:
+        require(Path(cfg["uim_path"]).is_file(), "uim_path does not exist: " + cfg["uim_path"])
+    if require_api:
+        require(Path(cfg["api_config"]).is_file(),
+                "api_config does not exist; set api_config to the existing secured API config file: " +
+                cfg["api_config"])
+    if require_bootstrap:
+        require(Path(cfg["bootstrap_topology_db"]).is_file(),
+                "bootstrap_topology_db does not exist: " + cfg["bootstrap_topology_db"])
     if require_model:
         require(Path(cfg["model_package"]).is_file(), "model_package does not exist: " + cfg["model_package"])
 
 
+def _require_active_topology(cfg):
+    active_path = Path(cfg["state_dir"]) / "topology" / "active.json"
+    require(active_path.is_file(), "No active topology. Run `init` successfully before scoring or backfill.")
+
+
 def _initialize(cfg):
-    _check_paths(cfg)
+    _check_paths(cfg, require_raw=False, require_api=True, require_bootstrap=True)
     directories = dirs(cfg)
     db_path = init_state_db(Path(cfg["state_dir"]) / "online_state.sqlite3")
     verify = verify_model(cfg)
@@ -171,7 +183,8 @@ def _refresh_worker(cfg):
 
 
 def _watch(cfg):
-    _check_paths(cfg)
+    _check_paths(cfg, require_uim=True, require_api=True)
+    _require_active_topology(cfg)
     dirs(cfg)
     init_state_db(Path(cfg["state_dir"]) / "online_state.sqlite3")
     scan_seconds = float(cfg["runtime"].get("scan_seconds", 30))
@@ -214,6 +227,7 @@ def _watch(cfg):
 
 def _backfill(cfg, wait_seconds=70):
     _check_paths(cfg)
+    _require_active_topology(cfg)
     dirs(cfg)
     init_state_db(Path(cfg["state_dir"]) / "online_state.sqlite3")
     deadline = time.time() + max(0, wait_seconds)
@@ -451,13 +465,14 @@ def main(argv=None):
     if args.command == "init":
         result = _initialize(cfg)
     elif args.command == "verify-model":
-        _check_paths(cfg)
+        _check_paths(cfg, require_raw=False)
         result = verify_model(cfg)
         print(json.dumps(result, ensure_ascii=False, indent=2))
     elif args.command == "backfill":
         result = _backfill(cfg, args.wait_seconds)
     elif args.command == "run-once":
         _check_paths(cfg)
+        _require_active_topology(cfg)
         dirs(cfg)
         init_state_db(Path(cfg["state_dir"]) / "online_state.sqlite3")
         ingest = ingest_ready(cfg, only_recent_hours=online_raw_lookback_hours(cfg))
@@ -474,7 +489,7 @@ def main(argv=None):
     elif args.command == "watch":
         _watch(cfg)
     elif args.command == "topology-refresh":
-        _check_paths(cfg, require_model=False)
+        _check_paths(cfg, require_model=False, require_raw=False, require_uim=True, require_api=True)
         dirs(cfg)
         init_state_db(Path(cfg["state_dir"]) / "online_state.sqlite3")
         result = start_or_resume_refresh(cfg, force=args.force)
