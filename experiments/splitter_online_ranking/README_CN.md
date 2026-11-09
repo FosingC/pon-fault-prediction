@@ -23,7 +23,7 @@
 
 建议使用与模型包 manifest 完全一致的 Python 3.11、NumPy、pandas 和 scikit-learn 版本。推理包会拒绝版本或源码哈希不一致的环境。raw 含 `.lzo` 时，服务器 PATH 还需有 `lzop`。
 
-将本目录放到 Linux 项目工作目录，复制配置模板并核对6个路径：模型 ZIP、raw 根目录、固定 UIM 路径、API 配置、只读旧拓扑数据库、独立生产 `state_dir`。API token 放 API 配置引用的环境变量中，不写到本目录。
+将本目录放到 Linux 项目工作目录，复制配置模板并核对6个路径：模型 ZIP、raw 根目录、固定 UIM 压缩 CSV（例如 `uim_20251207.csv.gz`）、API 配置、只读旧拓扑数据库、独立生产 `state_dir`。`uim_path` 应指向具体日期的 `.csv.gz` 文件；程序会按 gzip 解压读取，冻结副本仍保留原始压缩字节。API token 放 API 配置引用的环境变量中，不写到本目录。
 
 ```bash
 cp splitter_online_ranking/online_config.example.json online_config.json

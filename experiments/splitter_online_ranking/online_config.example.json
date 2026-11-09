@@ -1,7 +1,7 @@
 {
   "model_package": "/home/dt/pon-fault-prediction/work/kc_new/full_network_reverse_relation_store_bundle/run_feature_contract_v1/inference_packages/preaug_7f6674b6f1be5009.zip",
   "raw_root": "/home/dt/pon-fault-prediction/data/uni",
-  "uim_path": "/home/dt/pon-fault-prediction/data/uim/uim.csv",
+  "uim_path": "/home/dt/pon-fault-prediction/data/uim/uim_20251207.csv.gz",
   "api_config": "/home/dt/pon-fault-prediction/secure/topology_api_config.json",
   "bootstrap_topology_db": "/home/dt/pon-fault-prediction/work/kc_new/full_network_reverse_relation_store_bundle/splitter_topology_multimonth/topology_store/topology_history.sqlite3",
   "bootstrap_namespace": null,

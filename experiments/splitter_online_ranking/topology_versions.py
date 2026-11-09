@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import csv
+import gzip
 import hashlib
 import json
 import re
@@ -90,9 +91,14 @@ def _raw_address(pon, ont):
 
 def parse_uim(path):
     """Canonicalize the whole UIM and quarantine global BSN/address conflicts."""
+    path = Path(path)
     unique = {}
     invalid = []
-    with Path(path).open("r", encoding="utf-8-sig", newline="") as f:
+    if path.suffix.lower() == ".gz":
+        source = gzip.open(path, "rt", encoding="utf-8-sig", newline="")
+    else:
+        source = path.open("r", encoding="utf-8-sig", newline="")
+    with source as f:
         for line_no, row in enumerate(csv.DictReader(f), 2):
             bsn = str(row.get("SERVICENO") or "").strip()
             niden = str(row.get("NIDEN") or "").strip()
