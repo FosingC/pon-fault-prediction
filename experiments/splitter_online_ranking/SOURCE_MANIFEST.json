@@ -1,7 +1,7 @@
 {
   "package": "splitter_online_ranking",
-  "version": "1.0.2",
-  "generated_at_utc": "2026-11-09T11:39:29+00:00",
+  "version": "1.0.3",
+  "generated_at_utc": "2026-11-10T02:22:43+00:00",
   "included_file_count": 15,
   "provenance": {
     "online_runtime": "New independent implementation for the approved PON/Splitter online ranking plan.",
@@ -21,13 +21,13 @@
     },
     {
       "path": "README_CN.md",
-      "size_bytes": 10292,
-      "sha256": "6048cf9b52433bed4732585fce3f56017598099c8468e944c595e7465b919229"
+      "size_bytes": 11015,
+      "sha256": "1269988e9fef72ccf79976b9ace6fd759ded5a9a66dc85fd67986bb67320cc73"
     },
     {
       "path": "common.py",
       "size_bytes": 6314,
-      "sha256": "3ad005a3c0d9bb1ab314fa3ca2f07a3221fa62203b3e9058864756fb87151db0"
+      "sha256": "1aae49cc6f7dcbfcd97a924707c55bfe054e35b55b4e4a9495cf929b5f5805e5"
     },
     {
       "path": "model_runtime.py",
@@ -56,8 +56,8 @@
     },
     {
       "path": "run_online.py",
-      "size_bytes": 28137,
-      "sha256": "1005de0c55992194c87bf650933b26392c75b7fc488921cadf9f64db4bf4dab7"
+      "size_bytes": 28119,
+      "sha256": "26fcb01557b53bbf1c81d0a2af17725e5fe8b627068c9adb4e060faf36e0aea5"
     },
     {
       "path": "tests/test_online_core.py",
@@ -66,8 +66,8 @@
     },
     {
       "path": "topology_versions.py",
-      "size_bytes": 41599,
-      "sha256": "7d3fa9191b822455b67202d28b529da01fc608f90f8963207269a0bc47b4adf6"
+      "size_bytes": 43189,
+      "sha256": "8659478e6b811d8cfe8d582fea254313c22a5a67df4d2ac667f008fd61a7de57"
     },
     {
       "path": "vendor/topology/legacy_mapper.py",

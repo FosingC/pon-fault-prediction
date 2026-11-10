@@ -23,7 +23,7 @@ from model_runtime import load_frozen_models, verify_model
 from online_scoring import score_anchor
 from raw_slots import _cleanup_cache, ingest_ready, online_raw_lookback_hours
 from topology_versions import (_import_old_observations, _load_collector, bootstrap_from_model_package,
-                               start_or_resume_refresh, topology_status)
+                               resolve_uim_path, start_or_resume_refresh, topology_status)
 
 
 def _check_paths(cfg, *, require_model=True, require_raw=True, require_uim=False,
@@ -34,7 +34,7 @@ def _check_paths(cfg, *, require_model=True, require_raw=True, require_uim=False
         if next(raw_root.glob("*/olt_*_uni_port.csv.lzo"), None) is not None:
             require(shutil.which("lzop") is not None, "Found .lzo raw data but lzop is not available on PATH")
     if require_uim:
-        require(Path(cfg["uim_path"]).is_file(), "uim_path does not exist: " + cfg["uim_path"])
+        resolve_uim_path(cfg["uim_path"])
     if require_api:
         require(Path(cfg["api_config"]).is_file(),
                 "api_config does not exist; set api_config to the existing secured API config file: " +
@@ -52,7 +52,7 @@ def _require_active_topology(cfg):
 
 
 def _initialize(cfg):
-    _check_paths(cfg, require_raw=False, require_api=True, require_bootstrap=True)
+    _check_paths(cfg, require_raw=False, require_uim=True, require_api=True, require_bootstrap=True)
     directories = dirs(cfg)
     db_path = init_state_db(Path(cfg["state_dir"]) / "online_state.sqlite3")
     verify = verify_model(cfg)

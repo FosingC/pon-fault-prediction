@@ -11,7 +11,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-APP_VERSION = "online-ranking-v1.0.2"
+APP_VERSION = "online-ranking-v1.0.3"
 PARSER_VERSION = "offline-max-present-v1"
 TOPOLOGY_VERSION = "exact-api-topology-v1"
 SLOT_MINUTES = 15

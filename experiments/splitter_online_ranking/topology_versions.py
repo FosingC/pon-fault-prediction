@@ -12,7 +12,7 @@ import threading
 import time
 import uuid
 from collections import Counter, defaultdict
-from datetime import timedelta
+from datetime import datetime, timedelta
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -87,6 +87,26 @@ def _pon_key(olt, slot, port):
 
 def _raw_address(pon, ont):
     return f"{pon}|{int(ont)}"
+
+
+def resolve_uim_path(path):
+    """Resolve one dated UIM snapshot from a file path or a daily snapshot directory."""
+    path = Path(path)
+    if path.is_dir():
+        dated = []
+        for candidate in path.glob("uim_????????.csv.gz"):
+            match = re.fullmatch(r"uim_(\d{8})\.csv\.gz", candidate.name, flags=re.IGNORECASE)
+            if not match or not candidate.is_file():
+                continue
+            try:
+                snapshot_date = datetime.strptime(match.group(1), "%Y%m%d").date()
+            except ValueError:
+                continue
+            dated.append((snapshot_date, candidate))
+        require(dated, "No dated UIM files matching uim_YYYYMMDD.csv.gz in: " + str(path))
+        return max(dated, key=lambda item: item[0])[1]
+    require(path.is_file(), "UIM path is neither an existing file nor a directory: " + str(path))
+    return path
 
 
 def parse_uim(path):
@@ -286,7 +306,8 @@ def _candidate_objects(universe, relations):
 def bootstrap_from_model_package(cfg, package):
     """Use only the model archive's frozen keys and groups until a full API refresh."""
     import numpy as np
-    uim, invalid, conflicts, uim_stats = parse_uim(cfg["uim_path"])
+    uim_path = resolve_uim_path(cfg["uim_path"])
+    uim, invalid, conflicts, uim_stats = parse_uim(uim_path)
     lookup = {(r["pon_key"], str(int(r["ont"]))): r for r in uim}
     frozen_keys = [(str(k[0]), str(int(k[1]))) for k in package["keys"]]
     require(len(frozen_keys) == len(set(frozen_keys)), "Model package contains duplicate frozen ONU keys")
@@ -349,8 +370,9 @@ def bootstrap_from_model_package(cfg, package):
     version_id = "bootstrap-model-" + now_local(cfg["timezone"]).strftime("%Y%m%dT%H%M%S") + "-" + uuid.uuid4().hex[:8]
     review = missing_keys + rejected_candidates
     manifest = _save_version(cfg, version_id, "bootstrap_model_package_topology", universe, relations,
-        invalid, conflicts, sha256_file(cfg["uim_path"]),
+        invalid, conflicts, sha256_file(uim_path),
         extra={"bootstrap_mapping_completeness": "frozen_model_package_scope_only",
+               "uim_source_filename": uim_path.name,
                "model_archive_sha256": sha256_file(cfg["model_package"]),
                "model_weight_sha256": package["manifest"].get("model_sha256", ""),
                "frozen_model_key_count": len(frozen_keys), "matched_model_key_count": len(universe),
@@ -400,16 +422,18 @@ def _import_old_observations(source_db, destination_store, namespace):
 
 def _freeze_round_inputs(cfg, collector, round_dir):
     round_dir.mkdir(parents=True, exist_ok=True)
-    frozen_uim = round_dir / "uim_snapshot.csv"
+    source_uim = resolve_uim_path(cfg["uim_path"])
+    frozen_name = "uim_snapshot.csv.gz" if source_uim.name.lower().endswith(".csv.gz") else "uim_snapshot.csv"
+    frozen_uim = round_dir / frozen_name
     if not frozen_uim.exists():
-        before = Path(cfg["uim_path"]).stat()
-        source_sha = sha256_file(cfg["uim_path"])
-        shutil.copy2(cfg["uim_path"], frozen_uim)
+        before = source_uim.stat()
+        source_sha = sha256_file(source_uim)
+        shutil.copy2(source_uim, frozen_uim)
         try:
             frozen_uim.chmod(0o600)
         except OSError:
             pass
-        after = Path(cfg["uim_path"]).stat()
+        after = source_uim.stat()
         require((before.st_size, before.st_mtime_ns) == (after.st_size, after.st_mtime_ns) and
                 source_sha == sha256_file(frozen_uim), "UIM changed while it was being frozen")
     universe, invalid, conflicts, stats = parse_uim(frozen_uim)
@@ -418,7 +442,7 @@ def _freeze_round_inputs(cfg, collector, round_dir):
     write_csv(round_dir / "uim_review.csv", invalid + conflicts)
     write_csv(round_dir / "uim_invalid.csv", invalid)
     write_csv(round_dir / "uim_conflicts.csv", conflicts)
-    return universe, invalid, conflicts, stats, sha256_file(frozen_uim)
+    return universe, invalid, conflicts, stats, sha256_file(frozen_uim), source_uim.name, frozen_name
 
 
 def _pack_pon_batches(universe, max_pons):
@@ -479,16 +503,23 @@ def start_or_resume_refresh(cfg, force=False):
             require(summary.get("topology_parser_version") == TOPOLOGY_VERSION and
                     summary.get("topology_code_sha256") == parser_code_sha256,
                     "Topology parser/code changed while a round is in progress; preserve this round and audit it")
-            require(summary.get("uim_sha256") == sha256_file(round_dir / "uim_snapshot.csv"),
+            snapshot_name = summary.get("uim_snapshot_filename")
+            if not snapshot_name:
+                snapshot_name = ("uim_snapshot.csv.gz" if (round_dir / "uim_snapshot.csv.gz").is_file()
+                                 else "uim_snapshot.csv")
+            require(summary.get("uim_sha256") == sha256_file(round_dir / snapshot_name),
                     "Frozen UIM changed inside active topology round")
         else:
             dirs(cfg)
             round_id = now_local(cfg["timezone"]).strftime("%Y%m%dT%H%M%S") + "_" + uuid.uuid4().hex[:8]
             round_dir = Path(cfg["state_dir"]) / "topology" / "rounds" / round_id
             round_dir.mkdir(parents=True, exist_ok=False)
-            universe, invalid, conflicts, stats, uim_sha = _freeze_round_inputs(cfg, collector, round_dir)
+            universe, invalid, conflicts, stats, uim_sha, uim_source_filename, uim_snapshot_filename = \
+                _freeze_round_inputs(cfg, collector, round_dir)
             summary = {"round_id": round_id, "started_at": time_text(now_local(cfg["timezone"])),
                        "status": "in_progress", "uim_sha256": uim_sha,
+                       "uim_source_filename": uim_source_filename,
+                       "uim_snapshot_filename": uim_snapshot_filename,
                        "api_config_sha256": api_cfg_hash, "api_namespace": ns,
                        "topology_parser_version": TOPOLOGY_VERSION,
                        "topology_code_sha256": parser_code_sha256,
