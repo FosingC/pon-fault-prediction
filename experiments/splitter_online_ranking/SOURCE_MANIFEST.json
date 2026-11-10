@@ -1,7 +1,7 @@
 {
   "package": "splitter_online_ranking",
-  "version": "1.0.3",
-  "generated_at_utc": "2026-11-10T02:22:43+00:00",
+  "version": "1.0.4",
+  "generated_at_utc": "2026-11-10T03:39:10+00:00",
   "included_file_count": 15,
   "provenance": {
     "online_runtime": "New independent implementation for the approved PON/Splitter online ranking plan.",
@@ -21,13 +21,13 @@
     },
     {
       "path": "README_CN.md",
-      "size_bytes": 11015,
-      "sha256": "1269988e9fef72ccf79976b9ace6fd759ded5a9a66dc85fd67986bb67320cc73"
+      "size_bytes": 11169,
+      "sha256": "0ac549a1e70df7480c20691f0eee17a409169c0c7900185cf807da4252d4ce77"
     },
     {
       "path": "common.py",
       "size_bytes": 6314,
-      "sha256": "1aae49cc6f7dcbfcd97a924707c55bfe054e35b55b4e4a9495cf929b5f5805e5"
+      "sha256": "f1459c7f137f376f6338865f32bb5e7853ccf432d35f49cf3b5399e119cdc0c5"
     },
     {
       "path": "model_runtime.py",
@@ -46,8 +46,8 @@
     },
     {
       "path": "raw_slots.py",
-      "size_bytes": 23342,
-      "sha256": "d4924b79226e7e97d1c65bd1304686fa9c007d503524f40fbb3f68d4083a580d"
+      "size_bytes": 23358,
+      "sha256": "96f13712d3f2ea8614f1e702f063c02cdaf0d4e2512f03a64a9fda5e1049e0dc"
     },
     {
       "path": "requirements.txt",

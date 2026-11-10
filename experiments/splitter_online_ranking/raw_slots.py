@@ -17,8 +17,8 @@ from zoneinfo import ZoneInfo
 import numpy as np
 import pandas as pd
 
-from common import (PARSER_VERSION, atomic_json, init_state_db, now_local, parse_time,
-                    read_csv, require, sha256_file, time_text)
+from common import (PARSER_VERSION, atomic_json, canonical_hash, init_state_db, now_local,
+                    parse_time, read_csv, require, sha256_file, time_text)
 
 RAW_NAME = re.compile(r"^olt_(\d{12})_uni_port\.csv(?:\.lzo)?$")
 RAW_COLUMNS = {"system_name", "gpon_uni_onu", "gpon_uni_port", "pmp_gpon_nni_offline_times"}

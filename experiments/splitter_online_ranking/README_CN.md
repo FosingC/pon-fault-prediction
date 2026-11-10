@@ -1,5 +1,7 @@
 # PON/Splitter 在线风险榜
 
+当前代码版本：v1.0.4。修复 raw slot 指纹生成缺少 `canonical_hash` 导入的问题；升级后可重试此前报 `NameError` 的时隙。
+
 独立生产程序：每15分钟从 raw 缓存窗口并使用冻结的 `preaug_7f6674b6f1be5009` 模型（S2=A、S3=A）生成 S2 Top50 和 S3 Top50。它不训练模型、不发告警，也不设置每日对象限额。`risk_score` 是模型排序分数，不是经过校准的故障概率。
 
 ## 上线边界
