@@ -7,6 +7,7 @@ import fcntl
 import hashlib
 import json
 import os
+import shutil
 import sys
 import time
 import zipfile
@@ -206,19 +207,75 @@ def preflight_cache(cache, cases):
     cache.verify()
 
 
+def choose_directory(bundle, relative, marker, option):
+    # Old runs may live alongside the checkout or inside the checkout. Never
+    # select a run by recency or combine dates from two different cache roots.
+    candidates = [bundle / relative, bundle / "pon-fault-prediction" / relative]
+    found = {p.resolve() for p in candidates if p.is_dir() and (p / marker).exists()}
+    check(len(found) == 1, f"Expected one {relative} under {bundle} or its pon-fault-prediction "
+          f"checkout, found {len(found)}. Specify {option} explicitly.")
+    return found.pop()
+
+
+def input_paths(args):
+    project = getattr(args, "project_root", None)
+    run, raw = args.run, args.raw_root
+    cache = getattr(args, "cache_root", None)
+    if project is not None:
+        project = project.resolve()
+        bundle = project / "workspace/full_network_reverse_relation_store_bundle"
+        run = run or choose_directory(bundle, "run_feature_contract_v1", "preaug_month_latest.json", "--run")
+        raw = raw or project / "data/uni"
+        if args.mode != "ranks" and cache is None:
+            cache = choose_directory(bundle, "run_original_jun_aug_v2_1/cache", ".", "--cache-root")
+    return ((run or Path("run_feature_contract_v1")).resolve(),
+            (raw or Path("/home/dt/pon-fault-prediction/data/uni")).resolve(),
+            cache.resolve() if cache is not None else None)
+
+
+def relocate_days(days, cache_root):
+    """Map only after checking the frozen manifest. Preserve every original stamp."""
+    if cache_root is None:
+        return days
+    check(cache_root.is_dir(), f"Missing cache root {cache_root}")
+    mapped = {}
+    for day, record in days.items():
+        check(datetime.fromisoformat(day).date().isoformat() == day and
+              Path(record["folder"]).name == day, f"Unexpected cache date {day}")
+        mapped[day] = dict(record, folder=str(cache_root / day))
+    return mapped
+
+
 def execute(args):
-    root, out, raw = args.run.resolve(), args.output.resolve(), args.raw_root.resolve()
+    root, raw, cache_root = input_paths(args)
+    out = args.output.resolve()
+    print(f"[paths] replay={root} output={out}", flush=True)
     print("[check] verifying frozen selection, month, target trajectories and rank-50 scores", flush=True)
     all_cases, days, contract, audit = load_replay(root)
+    original_days = days
+    if args.mode != "ranks":
+        days = relocate_days(days, cache_root)
     order = list(SMOKE) + sorted((ZERO | OBSERVED) - set(SMOKE), key=lambda r: int(r.split("/")[1]))
     cases = {r: all_cases[r] for r in (SMOKE if args.mode == "smoke" else order)}
     package = (args.package or (root / "inference_packages" / PACKAGE)).resolve()
+    if args.mode != "ranks":
+        print(f"[paths] model={package} cache={cache_root or 'original manifest'} raw={raw}", flush=True)
+        check(package.is_file(), f"Missing model archive {package}. Supply --package with the published {PACKAGE}.")
+        if args.raw_samples:
+            if not raw.is_dir():
+                print("[warning] Missing UNI directory. Raw probes will be incomplete. Check --raw-root.", flush=True)
+            if not shutil.which("lzop"):
+                print("[warning] lzop not found. Compressed UNI probes cannot be read.", flush=True)
     defs = dict(schema=SCHEMA, monthly_audit=AUDIT_SHA, selection=SELECTION_SHA, model=audit["model_sha256"],
                 package_manifest=PACKAGE_MANIFEST_SHA, run=str(root), raw_root=str(raw), package=str(package),
                 source={p.name: sha(p) for p in sorted(HERE.glob("*.py")) if not p.name.startswith("test_")})
     parents = [HERE, root, raw, contract["source_run"], contract["m1_run"],
                contract["legacy_dir"], contract["next_dir"], contract["followup_dir"]]
-    parents.extend(Path(s["folder"]).parent.parent for s in days.values())
+    parents.extend(Path(s["folder"]).parent.parent for s in original_days.values())
+    if cache_root is not None and args.mode != "ranks":
+        defs["cache_root"] = str(cache_root)
+        parents.append(cache_root)
+        parents.extend(Path(s["folder"]).resolve() for s in days.values())
     with output_lock(out, parents):
         path = out / "diagnosis_contract.json"
         if path.exists():
@@ -239,7 +296,9 @@ def execute(args):
             return
         from frozen_inputs import Slices, load_package, versions
         print("[check] loading published model and frozen topology", flush=True)
-        check(package.is_file(), f"Missing model archive {package}. Supply --package with the published {PACKAGE}.")
+        provenance.update(cache_root_override=cache_root is not None,
+                          cache_locations_sha256=digest({d: x["folder"] for d, x in days.items()}),
+                          cache_stamp_policy="strict_size_and_mtime_ns")
         if versions() != contract["runtime_versions"]:
             print("[environment] cross-version diagnosis. Enforcing archived score parity at every target and cutoff.",
                   flush=True)
@@ -300,10 +359,12 @@ def execute(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=["ranks", "smoke", "all"], help="ranks uses only the replay exports")
-    parser.add_argument("--run", type=Path, default=Path("run_feature_contract_v1"))
+    parser.add_argument("--project-root", type=Path, help="Migrated project containing workspace/ and data/uni/")
+    parser.add_argument("--run", type=Path, help="Replay directory (default: run_feature_contract_v1)")
+    parser.add_argument("--cache-root", type=Path, help="Migrated cache directory containing YYYY-MM-DD folders")
     parser.add_argument("--output", type=Path, default=Path("run_om29_diagnostics_v1"))
     parser.add_argument("--package", type=Path, help="Override the published preaug inference ZIP location")
-    parser.add_argument("--raw-root", type=Path, default=Path("/home/dt/pon-fault-prediction/data/uni"))
+    parser.add_argument("--raw-root", type=Path, help="UNI directory containing YYYYMM folders")
     parser.add_argument("--raw-samples", choices=range(4), type=int, default=2, help="0 disables raw probes")
     args = parser.parse_args()
     for name in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):

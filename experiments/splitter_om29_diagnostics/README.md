@@ -2,6 +2,29 @@
 
 适用于 10 月 30 日导出的 run_feature_contract_v1。只读取既有 A 模型、拓扑、全网榜单和缓存。结果写到独立目录。
 
+## 已有 Git 仓库的新服务器
+
+使用原实验 Python 环境，在包含 `data` 与 `workspace` 的项目根目录执行。示例假定仓库名为 `pon-fault-prediction`，代码在 `workspace/full_network_reverse_relation_store_bundle` 下的仓库中。已手动同步代码时，无需另装定时任务。
+
+```bash
+ROOT="$PWD"
+WORK="$ROOT/workspace/full_network_reverse_relation_store_bundle"
+SCRIPT="$WORK/pon-fault-prediction/experiments/splitter_om29_diagnostics/run_diagnostics.py"
+OUT="$WORK/run_om29_migrated_v1"
+python3 -u -B "$SCRIPT" smoke --project-root "$ROOT" --output "$OUT" --raw-samples 0
+```
+
+出现 `[done] mode=smoke events=4 objects=5 zero_targets=3 scores=125` 后，在同一终端运行完整诊断。保持同一版本、同一工作目录和同一组输入，复用前四条事件的检查点。在任务结束前请勿对该工作区执行 git pull。
+
+```bash
+nohup python3 -u -B "$SCRIPT" all --project-root "$ROOT" --output "$OUT" >> "$OUT.log" 2>&1 &
+tail -f "$OUT.log"
+```
+
+- `--project-root` 读取 `data/uni` 和 `workspace/full_network_reverse_relation_store_bundle`。分别在该工作目录和其 `pon-fault-prediction` 子目录查找 `run_feature_contract_v1` 与 `run_original_jun_aug_v2_1/cache`。若存在多份或已移动，请用 `--run`、`--cache-root` 指定唯一目录。`--cache-root` 应直接包含各 `YYYY-MM-DD` 子目录。模型位置改变时可传 `--package`，原始数据位置改变时可传 `--raw-root`。
+- 先核对原始导出文件摘要，再在内存中映射到新缓存路径。原回放清单保持只读，每个必需文件继续要求大小和纳秒修改时间一致。迁移导致 `mtime_ns` 不一致时，请保留错误与原件，核对迁移副本的来源和文件内容，不要直接改时间或修改回放清单。
+- `ranks` 不要求缓存或模型包，可使用单独的 `--output`。从旧版升级时请换用新输出目录。若要复现已有诊断，保留该次运行的代码版本和参数。
+
 ## 运行
 
 先按[服务器同步说明](../../docs/EXPERIMENT_SYNC.md)安装。在包含 run_feature_contract_v1 的工作目录使用原回放的虚拟环境，首次运行保存打印的版本路径。完整诊断需要 Python 3.11、NumPy、pandas、scikit-learn，读取 .lzo 时使用服务器上的 lzop。原回放环境为 Python 3.11.0、NumPy 2.4.6、pandas 3.0.5 和 sklearn 1.9.0。不同版本会在日志和审计中标明跨版本核验。
@@ -31,7 +54,7 @@ python3 -u -B "$OM29/run_diagnostics.py" smoke --raw-samples 0 --output run_om29
 
 - 默认 --run run_feature_contract_v1。读取其中 preaug_month_latest.json、scores/preaug/month、feature_contract.json、selection_audit.json、selection_commit.json 和 models/preaug/fit_audit.json。
 - 默认模型路径为 run_feature_contract_v1/inference_packages/preaug_7f6674b6f1be5009.zip。若已迁移，首次运行可用 --package 指向同一发布包。固定核对模型、拓扑和特征提取器字节摘要，使用原输入列顺序和预处理器。
-- 缓存按原 replay_manifest.csv 内绝对目录读取，核对文件大小、修改时间、时隙清单、数组形状和掩码。主窗口缺失会停止。续跑逐块核对实际读取的切片摘要。模型与主榜任一目标分数或主时刻第 50 名复算绝对误差超过 1e-10，或目标观测数有差异，停止发布本次报告。
+- 未指定项目根目录或新缓存目录时，按原 replay_manifest.csv 内绝对目录读取。核对文件大小、修改时间、时隙清单、数组形状和掩码。主窗口缺失会停止。续跑逐块核对实际读取的切片摘要。模型与主榜任一目标分数或主时刻第 50 名复算绝对误差超过 1e-10，或目标观测数有差异，停止发布本次报告。
 - 默认 --raw-root /home/dt/pon-fault-prediction/data/uni。读取 YYYYMM 下的 olt_YYYYMMDDhhmm_uni_port.csv.lzo 或 .csv，也支持直接存在该根目录。8/6 涉及 7 月 31 日。默认 --raw-samples 2，可设 0、1、2、3。0 跳过抽样。单进程、按块读取，每个选中的快照需要顺序解压或扫描一次。
 - 单独执行 ranks 只核验原榜单与目标轨迹，使用 Python 标准库。该模式无法验证缓存、raw 或特征归因。单元测试可用 `python3 -B "$OM29/test_diagnostics.py" -v` 运行。
 

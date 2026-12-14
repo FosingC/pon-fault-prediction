@@ -122,7 +122,12 @@ class Slices:
     def day(self, name, slots):
         rec = self.days[name]
         folder = Path(rec["folder"])
-        check(current_stamp(folder) == rec["files"], f"Replay cache stamp changed {folder}")
+        found = current_stamp(folder)
+        if found != rec["files"]:
+            changed = [f"{name}.{key}" for name, metadata in found.items()
+                       for key, value in metadata.items() if rec["files"].get(name, {}).get(key) != value]
+            raise ValueError(f"Replay cache stamp changed {folder} ({', '.join(changed)}). "
+                             "Verify the migration against the original cache. Do not edit replay_manifest.csv.")
         if name not in self.arrays:
             meta = read_json(folder / "manifest.json")
             valid = set(map(int, meta["source_slots"])) & set(map(int, meta["complete_slots"]))

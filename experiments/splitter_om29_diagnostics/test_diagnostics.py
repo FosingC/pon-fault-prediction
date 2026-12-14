@@ -1,9 +1,11 @@
 """Offline checks with small artificial data. No access to the project run is required."""
 import json
+import os
 import tempfile
 import unittest
 from datetime import datetime
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 
@@ -11,7 +13,7 @@ from diagnose import cohort_stats, snapshot, by_onu, older_presence
 from frozen_inputs import Slices, current_stamp
 from raw_check import inventory, sample_times, scan
 from replay_evidence import STEP, rank_summary
-from run_diagnostics import output_lock, restore, save_checkpoint
+from run_diagnostics import input_paths, output_lock, relocate_days, restore, save_checkpoint
 
 
 class DiagnosticTests(unittest.TestCase):
@@ -46,6 +48,54 @@ class DiagnosticTests(unittest.TestCase):
         path.write_text(path.read_text() + " ")
         with self.assertRaisesRegex(ValueError, "changed"):
             cache.verify()
+
+    def test_project_layout_does_not_merge_duplicate_runs(self):
+        project = self.root / "project"
+        bundle = project / "workspace/full_network_reverse_relation_store_bundle"
+        run = bundle / "run_feature_contract_v1"
+        run.mkdir(parents=True)
+        (run / "preaug_month_latest.json").touch()
+        args = SimpleNamespace(project_root=project, mode="ranks", run=None, cache_root=None, raw_root=None)
+        self.assertEqual(input_paths(args), (run.resolve(), (project / "data/uni").resolve(), None))
+        args.mode = "all"
+        with self.assertRaisesRegex(ValueError, "--cache-root"):
+            input_paths(args)
+        cache = bundle / "run_original_jun_aug_v2_1/cache"
+        cache.mkdir(parents=True)
+        self.assertEqual(input_paths(args)[2], cache.resolve())
+        another = bundle / "pon-fault-prediction/run_feature_contract_v1"
+        another.mkdir(parents=True)
+        (another / "preaug_month_latest.json").touch()
+        with self.assertRaisesRegex(ValueError, "--run"):
+            input_paths(args)
+        args.run, args.raw_root, args.cache_root = another, self.root / "raw", self.root / "cache"
+        self.assertEqual(input_paths(args), (another.resolve(), args.raw_root.resolve(), args.cache_root.resolve()))
+        args.project_root = args.run = args.raw_root = args.cache_root = None
+        self.assertEqual(input_paths(args), ((Path.cwd() / "run_feature_contract_v1").resolve(),
+                                             Path("/home/dt/pon-fault-prediction/data/uni").resolve(), None))
+
+    def test_migration_preserves_manifest_and_mtime_checks(self):
+        original = self.caches()
+        before = json.dumps(original.days)
+        dest = self.root / "migrated"
+        dest.mkdir()
+        for day in original.days:
+            (self.root / day).rename(dest / day)
+        relocated = relocate_days(original.days, dest)
+        self.assertEqual(before, json.dumps(original.days))
+        self.assertEqual(relocate_days(original.days, None), original.days)
+        cache = Slices(relocated, 3)
+        _, values, _, _ = cache.read(self.end, [0])
+        self.assertEqual(values.shape, (1, 120))
+        cache.verify()
+        day = "2026-08-02"
+        p = dest / day / "present.npy"
+        s = p.stat()
+        os.utime(p, ns=(s.st_atime_ns, s.st_mtime_ns + 2_000_000_000))
+        with self.assertRaisesRegex(ValueError, "present.npy.mtime_ns"):
+            cache.day(day, [0])
+        with self.assertRaisesRegex(ValueError, "Unexpected cache date"):
+            relocate_days({day: original.days["2026-08-01"]}, dest)
 
     def test_incomplete_prior_history_and_slice_verification(self):
         cache = self.caches()
