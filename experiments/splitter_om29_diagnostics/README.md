@@ -2,7 +2,33 @@
 
 适用于 10 月 30 日导出的 run_feature_contract_v1。只读取既有 A 模型、拓扑、全网榜单和缓存。结果写到独立目录。
 
-## 已有 Git 仓库的新服务器
+## 新服务器首次运行
+
+在已有仓库根目录逐行执行。每条命令独立成行，无需手动激活 Python 环境。首次安装前核实 Git 当前分支为 `main`。
+
+```bash
+cd /mnt/data/pon-fault-prediction/workspace/full_network_reverse_relation_store_bundle/pon-fault-prediction
+git pull --ff-only origin main
+bash experiments/splitter_om29_diagnostics/om29.sh setup
+bash experiments/splitter_om29_diagnostics/om29.sh smoke
+```
+
+`setup` 在 `$HOME/.venvs/pon-om29-py311` 新建独立环境，自动检查依赖和运行单元测试。脚本拒绝覆盖其他已有环境，可用 `OM29_VENV` 指定其他专用绝对路径。网络中断后可重新执行 setup。出现 `[ready] OM29 environment verified` 后方可运行 smoke。后续重新登录可用 `bash experiments/splitter_om29_diagnostics/om29.sh check` 核对解释器和版本。
+
+- 基础解释器需要 CPython 3.11 与 venv。自动查找 PATH、常用 pyenv 目录和已有 uv 解释器。也可运行 `OM29_PYTHON=/path/to/python3.11 bash experiments/splitter_om29_diagnostics/om29.sh setup`。若已装 uv 且允许下载解释器，可先用 `uv python install 3.11`。若系统没有对应 Python，先确认系统版本和允许使用的安装源。
+- 冻结记录的 Python 是 3.11.0，NumPy 是 2.4.6，pandas 是 3.0.5，scikit-learn 是 1.9.0。脚本固定这三个库，其他依赖按本次验证组合固定。Python 补丁版本不同会有跨版本提示，复算仍核对每个目标和最近决策的第 50 名分数。
+- 离线安装可先解压适用于本机的 wheel 包，进入 wheel 目录执行 `sha256sum -c SHA256SUMS` 验证，再从仓库根目录运行 `OM29_WHEELS="$HOME/om29_wheels" bash experiments/splitter_om29_diagnostics/om29.sh setup`。该目录应直接包含 .whl 文件。离线包未包含 Python 和 lzop。
+
+脚本默认使用 `/mnt/data/pon-fault-prediction` 下的工作目录和原始数据。smoke 关闭 raw 抽样，四条事件通过时日志含 `[done] mode=smoke events=4 objects=5 zero_targets=3 scores=125`。完整检查读取 .lzo 时需系统提供 lzop。确认 `command -v lzop` 返回程序路径后再启动。
+
+```bash
+nohup bash experiments/splitter_om29_diagnostics/om29.sh all >> ../run_om29_py311_v1.log 2>&1 &
+tail -f ../run_om29_py311_v1.log
+```
+
+日志和 `run_om29_py311_v1` 输出目录位于仓库的上一级。回传日志中 `[review]` 指定的 `om29_all_review_*.zip` 和日志即可。旧版实验目录不会被覆盖。运行中请保持同一代码版本。可用 `OM29_ROOT`、`OM29_OUT` 自定义项目根目录和输出位置，并在同一实验的每次执行中保持一致。
+
+## 已有 Python 环境时直接运行
 
 使用原实验 Python 环境，在包含 `data` 与 `workspace` 的项目根目录执行。示例假定仓库名为 `pon-fault-prediction`，代码在 `workspace/full_network_reverse_relation_store_bundle` 下的仓库中。已手动同步代码时，无需另装定时任务。
 
