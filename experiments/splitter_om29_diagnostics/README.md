@@ -13,20 +13,20 @@ bash experiments/splitter_om29_diagnostics/om29.sh setup
 bash experiments/splitter_om29_diagnostics/om29.sh smoke
 ```
 
-`setup` 在 `$HOME/.venvs/pon-om29-py311` 新建独立环境，自动检查依赖和运行单元测试。脚本拒绝覆盖其他已有环境，可用 `OM29_VENV` 指定其他专用绝对路径。网络中断后可重新执行 setup。出现 `[ready] OM29 environment verified` 后方可运行 smoke。后续重新登录可用 `bash experiments/splitter_om29_diagnostics/om29.sh check` 核对解释器和版本。
+`setup` 支持 CPython 3.11 和 3.12。首次运行优先检查当前 python3。Oracle Linux 10 的系统 Python 3.12 对应独立环境 `$HOME/.venvs/pon-om29-py312`。已有的 `pon-om29-py311` 可继续使用。若两个目录同时存在，请用 `export OM29_VENV="$HOME/.venvs/pon-om29-py312"` 明确指定本次环境。脚本拒绝覆盖其他环境。网络中断后可重新执行 setup。依赖检查和单元测试通过后会显示 `[ready] OM29 environment verified`。后续重新登录可用 `bash experiments/splitter_om29_diagnostics/om29.sh check` 查看版本。
 
-- 基础解释器需要 CPython 3.11 与 venv。自动查找 PATH、常用 pyenv 目录和已有 uv 解释器。也可运行 `OM29_PYTHON=/path/to/python3.11 bash experiments/splitter_om29_diagnostics/om29.sh setup`。若已装 uv 且允许下载解释器，可先用 `uv python install 3.11`。若系统没有对应 Python，先确认系统版本和允许使用的安装源。
-- 冻结记录的 Python 是 3.11.0，NumPy 是 2.4.6，pandas 是 3.0.5，scikit-learn 是 1.9.0。脚本固定这三个库，其他依赖按本次验证组合固定。Python 补丁版本不同会有跨版本提示，复算仍核对每个目标和最近决策的第 50 名分数。
-- 离线安装可先解压适用于本机的 wheel 包，进入 wheel 目录执行 `sha256sum -c SHA256SUMS` 验证，再从仓库根目录运行 `OM29_WHEELS="$HOME/om29_wheels" bash experiments/splitter_om29_diagnostics/om29.sh setup`。该目录应直接包含 .whl 文件。离线包未包含 Python 和 lzop。
+- 需要 venv 和 pip。可用 `OM29_PYTHON=/usr/bin/python3.12 bash experiments/splitter_om29_diagnostics/om29.sh setup` 指定基础解释器。脚本只在用户环境中安装依赖，不修改系统 Python。
+- 冻结记录的 Python 是 3.11.0，NumPy 是 2.4.6，pandas 是 3.0.5，scikit-learn 是 1.9.0。脚本固定这三个库，其他依赖按本次验证组合固定。Python 版本不同会有跨版本提示。请以 smoke 及完整诊断中每个目标分数、观测数及最近决策第 50 名分数复算校验为准。
+- 需要离线安装时，Python 3.12 请选择 cp312 Linux x86_64 包，解压到用户主目录。在 wheel 目录执行 `sha256sum -c SHA256SUMS` 核对后，从仓库根目录运行 `OM29_WHEELS="$HOME/om29_wheels312" bash experiments/splitter_om29_diagnostics/om29.sh setup`。该目录应直接包含 .whl 文件。离线包未包含 Python 和 lzop。
 
 脚本默认使用 `/mnt/data/pon-fault-prediction` 下的工作目录和原始数据。smoke 关闭 raw 抽样，四条事件通过时日志含 `[done] mode=smoke events=4 objects=5 zero_targets=3 scores=125`。完整检查读取 .lzo 时需系统提供 lzop。确认 `command -v lzop` 返回程序路径后再启动。
 
 ```bash
-nohup bash experiments/splitter_om29_diagnostics/om29.sh all >> ../run_om29_py311_v1.log 2>&1 &
-tail -f ../run_om29_py311_v1.log
+nohup bash experiments/splitter_om29_diagnostics/om29.sh all >> ../run_om29_py312_v1.log 2>&1 &
+tail -f ../run_om29_py312_v1.log
 ```
 
-日志和 `run_om29_py311_v1` 输出目录位于仓库的上一级。回传日志中 `[review]` 指定的 `om29_all_review_*.zip` 和日志即可。旧版实验目录不会被覆盖。运行中请保持同一代码版本。可用 `OM29_ROOT`、`OM29_OUT` 自定义项目根目录和输出位置，并在同一实验的每次执行中保持一致。
+以上为 Python 3.12 示例。日志和 `run_om29_py312_v1` 输出目录位于仓库的上一级。Python 3.11 默认使用 `run_om29_py311_v1`，请将日志路径中的 py312 也换成 py311。回传日志中 `[review]` 指定的 `om29_all_review_*.zip` 和日志即可。旧版实验目录不会被覆盖。运行中请保持同一代码版本。可用 `OM29_ROOT`、`OM29_OUT` 自定义项目根目录和输出位置，并在同一实验的每次执行中保持一致。
 
 ## 已有 Python 环境时直接运行
 
@@ -53,7 +53,7 @@ tail -f "$OUT.log"
 
 ## 运行
 
-先按[服务器同步说明](../../docs/EXPERIMENT_SYNC.md)安装。在包含 run_feature_contract_v1 的工作目录使用原回放的虚拟环境，首次运行保存打印的版本路径。完整诊断需要 Python 3.11、NumPy、pandas、scikit-learn，读取 .lzo 时使用服务器上的 lzop。原回放环境为 Python 3.11.0、NumPy 2.4.6、pandas 3.0.5 和 sklearn 1.9.0。不同版本会在日志和审计中标明跨版本核验。
+使用[服务器同步工具](../../docs/EXPERIMENT_SYNC.md)时，在包含 run_feature_contract_v1 的工作目录使用实验虚拟环境，首次运行保存打印的版本路径。完整诊断支持 Python 3.11 或 3.12，读取 .lzo 时使用服务器上的 lzop。原回放环境为 Python 3.11.0、NumPy 2.4.6、pandas 3.0.5 和 sklearn 1.9.0。不同版本会在日志和审计中标明跨版本核验。
 
 ```bash
 PON_CODE="$(readlink -f "$HOME/pon-code/current")"
