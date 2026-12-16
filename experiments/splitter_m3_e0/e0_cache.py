@@ -31,6 +31,14 @@ AGG = {n: op for n, op in METRICS.values()}
 SUMS = [n for n, op in AGG.items() if op == "sum"]
 NEEDED = {str((t-2*WEEK+timedelta(days=i)).date()) for t in ISSUES for i in range(14)}
 
+# The first eight-metric writer omitted scope_sha256 from cache_summary.json.
+# These are digests of the original sorted unique pon_key lists, not file bytes.
+# Counts only select a reference. They never authenticate a candidate CSV.
+HISTORICAL_SCOPE_DIGESTS = {
+    214: "cafaef25de9dd74f692e444261b476093728bb1de1b08196c1f3a6d1aeaa72ea",
+    279: "0690c9b0df5a4a1ec24882f9b0ecfe6820c0e5b9504bdd481e1a550a964d5d2c",
+}
+
 
 def stamp(p):
     stat = p.stat()
@@ -43,17 +51,33 @@ def unique_rows(path):
     return {r["day"]: r for r in rows}
 
 
-def v2_sources(root, scope_paths):
-    meta = get_json(root / "cache_summary.json")
-    check(meta["status"] == "complete", f"Unfinished cache: {root}")
-    for file in scope_paths:
+def resolve_v2_scope(meta, scope_paths, root):
+    count = int(meta["scope_pons"])
+    if "scope_sha256" in meta:
+        expected = meta["scope_sha256"]
+        check(isinstance(expected,str) and len(expected)==64, f"Invalid scope_sha256 in {root}")
+        method = "summary_sha256"
+    else:
+        expected = HISTORICAL_SCOPE_DIGESTS.get(count)
+        check(expected is not None, f"No scope_sha256 or frozen scope for {count} PONs in {root}")
+        method = "historical_csv_no_summary_hash"
+    for file in dict.fromkeys(scope_paths):
         if not file.is_file():
             continue
         scope = {r["pon_key"] for r in csvrows(file.read_bytes())}
-        if len(scope) == int(meta["scope_pons"]) and digest(sorted(scope)) == meta["scope_sha256"]:
-            break
-    else:
-        raise ValueError(f"Cache scope digest not matched for {root}. Supply --scope-csv.")
+        if len(scope)==count and digest(sorted(scope))==expected:
+            return scope, method, expected
+    raise ValueError(f"Cache scope digest not matched for {root} ({count} PONs, {method}). "
+                     "Supply the original --scope-csv.")
+
+
+def v2_sources(root, scope_paths):
+    meta = get_json(root / "cache_summary.json")
+    check(meta["status"] == "complete", f"Unfinished cache: {root}")
+    scope, method, fingerprint = resolve_v2_scope(meta, scope_paths, root)
+    if method == "historical_csv_no_summary_hash":
+        print(f"[cache8] {root.name} scope_sha256 absent; matched frozen {len(scope)}-PON list. "
+              "Checking observed PON keys before filtering each loaded day.",flush=True)
     rows = {}
     for day, r in unique_rows(root / "daily_cache_manifest.csv").items():
         if day not in NEEDED:
@@ -63,10 +87,12 @@ def v2_sources(root, scope_paths):
             continue
         proof = get_json(file.with_name(day+".json"))
         check(all(str(proof[k]) == r[k] for k in ("day", "sha256", "source_files", "signature",
-              "cache_bytes", "output_onu_rows")) and file.stat().st_size == int(r["cache_bytes"]),
+              "cache_bytes", "output_onu_rows")) and file.stat().st_size == int(r["cache_bytes"])
+              and int(proof.get("missing_snapshots",0))==0,
               "V2 day seal mismatch: " + day)
         rows[day] = dict(kind="v2", path=str(file), stamp=stamp(file), sha=r["sha256"],
-                         rows=int(r["output_onu_rows"]))
+                         rows=int(r["output_onu_rows"]), scope_verification=method,
+                         scope_digest=fingerprint, source_scope=sorted(scope))
     return scope, rows
 
 
@@ -182,13 +208,28 @@ def read_raw(source, when, index, olts, chunksize=120000):
     return final.row.to_numpy(int), final[COLS].to_numpy(float)
 
 
-def read_cache(item, day, index):
+def read_cache(item, day, index, coverage=None):
     p = Path(item["path"])
     check(stamp(p) == item["stamp"] and hashfile(p) == item["sha"], f"Cache changed {p}")
     # Project-owned pandas pickle caches only. Never accept pickle data from a review ZIP.
     df = pd.read_pickle(p, compression="gzip")
     check(stamp(p) == item["stamp"] and len(df) == item["rows"], f"Cache row count changed {day}")
     check(set(["pon_key","ont","sample_time"]+COLS) <= set(df.columns), "Incomplete metric schema")
+    if item["kind"]=="v2":
+        # Before restricting to training keys, check the source's entire scope, including
+        # keys outside the pilot and keys covered by another higher priority cache.
+        declared = set(item["source_scope"])
+        check(digest(sorted(declared))==item["scope_digest"], f"Scope changed for {day}")
+        pon = df.pon_key.drop_duplicates()
+        observed = set(pon.astype(str))
+        check(not pon.isna().any() and observed and observed <= declared,
+              f"Unexpected PON keys outside the verified cache scope: {day} {p}")
+        if coverage is not None:
+            coverage.append(dict(day=day,source=p.parent.parent.name,
+                                 scope_verification=item["scope_verification"],
+                                 scope_digest=item["scope_digest"],declared_pons=len(declared),
+                                 observed_pons=len(observed),assigned_pons=len(item["pons"]),
+                                 assigned_without_rows=len(set(item["pons"])-observed)))
     times = pd.to_datetime(df.sample_time, format="mixed", errors="raise")
     check(times.dt.tz is None and times.dt.normalize().eq(pd.Timestamp(day)).all()
           and times.dt.floor("15min").eq(times).all(), f"Cache time mismatch {day}")
@@ -261,10 +302,11 @@ def build_day(plan, keys, folder, key_sig, smoke=False):
     data = np.full((n, 96, len(COLS)), np.nan)
     seen = np.zeros((n, 96), dtype=np.uint8)
     sources = plan["caches"]
+    coverage = []
     for item in sources:
         covered = set(item["pons"])
         index = {p+"|"+ont: i for i,(p,ont) in enumerate(keys) if p in covered}
-        rows, slots, values = read_cache(item, day, index)
+        rows, slots, values = read_cache(item, day, index, coverage)
         seen[rows, slots] = 1
         data[rows, slots] = values
     nraw, nreuse = 0, 0
@@ -305,7 +347,7 @@ def build_day(plan, keys, folder, key_sig, smoke=False):
                 matched=int(seen.sum()), cached_pons=sum(len(x["pons"]) for x in sources),
                 raw_pons=len(pending), raw_matched=int(raw_counts.sum()),
                 raw_slots_without_match=int((raw_counts==0).sum()) if pending else 0,
-                slots=96, metrics=metric_audit(keys,data),
+                slots=96, metrics=metric_audit(keys,data),cache_scope=coverage,
                 finite={field:int(np.isfinite(data[:,:,j]).sum()) for j,field in enumerate(NAMES)})
     write_json(audit, info)
     return info, False

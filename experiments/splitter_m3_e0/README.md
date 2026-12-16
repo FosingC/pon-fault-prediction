@@ -50,6 +50,15 @@ nohup python3 -B experiments/splitter_m3_e0/run_m3.py run --workers 2 > "../m3_e
 - 可选 `--legacy-days` 为旧 35 指标缓存 checkpoints/days，`--legacy-plan` 为原 inputs_jan_apr_merge。旧格式无最初的日文件内容哈希，仅能依靠原清单、签名、大小和本次记录校验。所有 pickle 缓存只允许指定自有可信目录。
 - raw 目录默认 data/uni/YYYYMM，可用 `--raw-root` 指定 data/uni。原始 CSV 要求 system_time、system_name、gpon_uni_onu、gpon_uni_port 和 8 项指标。通过文件名时隙与匹配行时间核对，按文件大小和修改时间追踪变化。完全重复行去重，同一物理端口的冲突行停止。缺失日可从 raw 补齐。损坏或验证失败的缓存请定位原因，必要时用 `--raw-only` 和新输出。缺文件不补零，整时隙无匹配中止，ONU 无行、指标无值和数值零分开。原有缓存按其现有时间语义读取，无法倒查每条原始时间戳。
 
+### 旧版 8 指标缓存缺少 scope_sha256
+
+第一版缓存生成器没有把范围摘要写入 cache_summary.json。更新代码后仍用原来的 `start` 命令，勿手填哈希、删除缓存或切换为全量 raw。启动时若显示 `scope_sha256 absent; matched frozen`，说明已匹配旧版清单，日文件仍须校验。
+
+- 存在 scope_sha256 时，排序去重后的 PON 清单必须匹配该值。空值、格式错误或内容不符均中止。
+- 字段缺失时，仅读取能与原版 214 或 279 PON 清单的固定哈希完全匹配的范围。自动查找 inputs_feb_apr、inputs_jan_apr_training、inputs_jan_apr_merge 中的清单，找不到时尝试从原拓扑表提取唯一 pon_key。若目录已迁移，用 `--cache8` 和 `--scope-csv` 指定原始缓存及清单。PON 数相同不足以确认范围。
+- 核对日期、日清单、元数据、文件大小、文件 SHA-256、行数和 96 个时隙。读入后先核对当天整个缓存的 PON 均属于原清单，再取实验范围。清单内无记录的 PON 不补零。缺少原汇总哈希时，无法仅凭未出现的行证明该 PON 在建缓存时确实已纳入。已知缺口需结合原始采集核实。
+- preflight.csv 记录范围校验方式。读取完日缓存后，cache_scope_audit.csv 逐日记录原范围、当天有记录的 PON 数、本次分配数和其中无行的数量。audit.json 的 cache_pon_days_without_rows 按 PON 和日期计，不能当成故障数。旧版使用 historical_csv_no_summary_hash，新版使用 summary_sha256。
+
 ## 时间和指标
 
 统一按 UTC+8 本地业务时间，所有窗口左闭右开。周一 09:00 出榜，使用当天零点前 14 个完整日，预留 9 小时。验证登记时间距出榜 168 至不足 336 小时的 OM。登记时间可能迟于物理故障起点。

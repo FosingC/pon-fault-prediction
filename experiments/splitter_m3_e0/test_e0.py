@@ -279,15 +279,71 @@ class E0(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"slots"):
             try_read(f.iloc[:-1])
 
+    def test_old_summary_requires_frozen_keys_not_count(self):
+        scope = ["OLT|1|1","OLT|1|2"]
+        pin = source.digest(scope)
+        correct,wrong = self.root/"original.csv",self.root/"different.csv"
+        source.dump_csv(correct,[dict(pon_key=p) for p in reversed(scope)])
+        source.dump_csv(wrong,[dict(pon_key=p) for p in ["OLT|1|1","OLT|1|3"]])
+        def resolve(**extra):
+            return cache.resolve_v2_scope(dict(scope_pons=2,**extra),[wrong,correct],self.root)
+        with self.assertRaisesRegex(ValueError,"No scope_sha256"):
+            resolve()
+        with patch.dict(cache.HISTORICAL_SCOPE_DIGESTS,{2:pin}):
+            self.assertEqual(resolve(),(set(scope),"historical_csv_no_summary_hash",pin))
+            self.assertEqual(resolve(scope_sha256=pin)[1],"summary_sha256")
+            for value in ("",None,"0"*64):
+                with self.assertRaisesRegex(ValueError,"scope_sha256|scope digest"):
+                    resolve(scope_sha256=value)
+            with self.assertRaisesRegex(ValueError,"scope digest"):
+                cache.resolve_v2_scope({"scope_pons":2},[wrong],self.root)
+
+    def test_old_scope_ignores_missing_observations_but_rejects_unexpected_keys(self):
+        day = DAYS[0]
+        path = self.root/"days"/(day+".pkl.gz")
+        path.parent.mkdir()
+        df = pd.DataFrame(dict(pon_key="A",ont="1",sample_time=pd.date_range(day,periods=96,freq="15min")))
+        df[cache.COLS] = 1.
+        item = dict(kind="v2",path=str(path),source_scope=["A","B"],scope_digest=source.digest(["A","B"]),
+                    scope_verification="historical_csv_no_summary_hash",pons=["A","B"])
+        def save(data):
+            data.to_pickle(path,compression="gzip")
+            item.update(sha=source.hashfile(path),stamp=cache.stamp(path),rows=len(data))
+        coverage = []
+        save(df)
+        cache.read_cache(item,day,{"A|1":0},coverage)
+        self.assertEqual(coverage[0]["assigned_without_rows"],1)
+        self.assertEqual(coverage[0]["observed_pons"],1)
+        item["sha"] = "0"*64
+        with self.assertRaisesRegex(ValueError,"Cache changed"):
+            cache.read_cache(item,day,{"A|1":0},coverage)
+        save(pd.concat([df,df.iloc[:1].assign(pon_key="Z")],ignore_index=True))
+        with self.assertRaisesRegex(ValueError,"outside"):
+            cache.read_cache(item,day,{"A|1":0},coverage)
+
     def test_cache_start_two_workers_and_restart(self):
+        self._cache_start(False)
+
+    def test_legacy_summary_start_two_workers_and_restart(self):
+        keys = sorted({p for p,_ in fixture()[0]})
+        with patch.dict(cache.HISTORICAL_SCOPE_DIGESTS,{len(keys): source.digest(keys)}):
+            self._cache_start(True)
+
+    def _cache_start(self, legacy):
         keys, groups, links, guards = fixture()
-        cache8 = self.root/"cache8"
+        cache8 = self.root/"workspace/splitter_multimonth_pipeline/run_feb_apr_cache"
         folder = cache8/"days"
         folder.mkdir(parents=True)
         scope = sorted({p for p,_ in keys})
-        source.dump_csv(cache8/"scope_pons.csv",[dict(pon_key=p)for p in scope])
-        source.write_json(cache8/"cache_summary.json",dict(status="complete",scope_pons=len(scope),
-                                                          scope_sha256=source.digest(scope)))
+        scope_file = cache8.parent/"inputs_feb_apr/scope_pons.csv"
+        scope_file.parent.mkdir()
+        source.dump_csv(scope_file,[dict(pon_key=p)for p in scope])
+        meta = dict(status="complete",scope_pons=len(scope),missing_snapshots=0,required_days=28,
+                    cached_days=28,selected_days=28)
+        if not legacy:
+            meta["scope_sha256"] = source.digest(scope)
+        source.write_json(cache8/"cache_summary.json",meta)
+        original = source.hashfile(cache8/"cache_summary.json")
         rows = []
         for day in DAYS:
             path = folder/(day+".pkl.gz")
@@ -304,7 +360,7 @@ class E0(unittest.TestCase):
         source.dump_csv(cache8/"daily_cache_manifest.csv",rows)
         args = Namespace(project_root=self.root,validation=self.root/"validation",source=self.root/"source",
                          raw_root=None,topology=self.root/"old/topology.pkl",action="start",output=self.root/"out",
-                         raw_only=False,cache8=[cache8],scope_csv=None,legacy_days=None,workers=2)
+                         raw_only=False,cache8=None if legacy else [cache8],scope_csv=None,legacy_days=None,workers=2)
         topology = dict(keys=keys,candidates=list(groups.values()))
         with patch.object(app,"label_data",return_value=([dict(a=1)],links,source.calendar(),guards)), \
                 patch.object(app,"training",return_value=list(groups.values())), \
@@ -318,12 +374,19 @@ class E0(unittest.TestCase):
             app.execute(args)
         results = sorted(args.output.glob("*_review_*.zip"))
         self.assertEqual(len(results),2)
+        self.assertEqual(source.hashfile(cache8/"cache_summary.json"),original)
         manifests = []
         for archive in results:
             with zipfile.ZipFile(archive) as z:
                 audit = json.loads(z.read("audit.json"))
                 self.assertTrue(audit["complete"])
                 self.assertEqual(audit["raw_required"],0)
+                method = "historical_csv_no_summary_hash" if legacy else "summary_sha256"
+                self.assertEqual(audit["cache_scope_methods"],[method])
+                rows = source.csvrows(z.read("cache_scope_audit.csv"))
+                self.assertEqual(len(rows),28)
+                self.assertTrue(all(row["scope_verification"]==method and
+                                    row["assigned_without_rows"]=="0" for row in rows))
                 self.assertEqual(audit["weeks"][0]["mapped"],2)
                 manifest = json.loads(z.read("manifest.json"))
                 self.assertTrue(all(source.sha(z.read(f))==h for f,h in manifest.items()))

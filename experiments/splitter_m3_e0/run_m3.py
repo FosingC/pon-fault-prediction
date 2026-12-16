@@ -82,11 +82,17 @@ def discover(args, root):
             options.extend([d/"inputs_jan_apr_merge/union_scope_pons.csv",d/"inputs_jan_apr_merge/new_scope_pons.csv",
                             d/"inputs_feb_apr/scope_pons.csv",
                             d/"inputs_jan_apr_training/scope_pons.csv",path/"scope_pons.csv"])
+        # A copied project may retain the original topology but not the one-column CSV.
+        # Only the unique PON keys are used, under the same exact digest check.
+        for d in [path.parent] + bases:
+            options.extend([d/"inputs_jan_apr_merge/union_topology_keys.csv",
+                            d/"inputs_feb_apr/onu_topology_exact_api_primary.csv",
+                            d/"inputs_jan_apr_training/onu_topology_exact_api_primary.csv"])
         try:
             scope, days = v2_sources(path, options)
         except (ValueError,KeyError,OSError) as exc:
-            raise ValueError(f"Cannot verify {path}: {exc}. Specify a verified --cache8/--scope-csv "
-                             "or an independent --raw-only output.") from exc
+            raise ValueError(f"Cannot verify {path}: {exc}. Check the original cache and PON list. "
+                             "No input files were modified.") from exc
         sources.append((scope, days))
         print(f"[cache8] {path} scope={len(scope)} complete_days={len(days)}")
     if args.legacy_days:
@@ -122,6 +128,8 @@ def inspect_plan(plans):
         sources = plan["raw"]
         absent = [i for i,x in enumerate(sources) if x is None]
         rows.append(dict(day=plan["day"],cached_pons=sum(len(c["pons"]) for c in plan["caches"]),
+                         scope_verification="|".join(c.get("scope_verification",c.get("kind","unknown"))
+                                                     for c in plan["caches"]),
                          raw_pons=len(plan["raw_pons"]),raw_files=len(sources)-len(absent),
                          raw_bytes=sum(x["stamp"]["size"] for x in sources if x),
                          missing_slots=json.dumps(absent),missing_count=len(absent)))
@@ -302,6 +310,11 @@ def execute(args):
                 print("[smoke] completed; no weekly result has been produced")
                 return
             results = extract(plans,scope,output,args.workers,key_sig)
+            coverage = [dict(sorted(row.items())) for r in results for row in r["cache_scope"]]
+            if coverage:
+                dump_csv(dest/"cache_scope_audit.csv",coverage)
+                audit["cache_scope_methods"] = sorted({r["scope_verification"] for r in coverage})
+                audit["cache_pon_days_without_rows"] = sum(r["assigned_without_rows"] for r in coverage)
             for p in plans:
                 for x in p["caches"]+p["raw"]:
                     info = Path(x["path"]).stat()
